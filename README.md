@@ -16,11 +16,11 @@ iOS 15 runs on every iPhone from the iPhone 6s (2015) onwards and every iPad fro
 
 ## What it does
 
-- **Practice timer and credits.** Assigned pieces earn 1 credit per 10 minutes. Anything else earns 1 credit per 60 minutes. Leftover minutes carry over. Daily goal, streak, and charts of time per day and per piece.
+- **Practice timer and achievement points.** Assigned pieces earn 1 credit per 10 minutes. Anything else earns 1 credit per 60 minutes. Leftover minutes carry over. Daily goal, streak, and charts of time per day and per piece.
 - **Record and compare.** Record (or import) a reference track and your own take. TuneTwin lines them up and scores notes/chords, timing, speed and (for single-note instruments) tuning, and marks the spots to practise.
 - **Targets and sections.** Each piece has a target score, a target date and named sections. The progress report shows whether you're on track.
 - **Progress report.** Opens Mail with the report filled in, or shares it to Messages, WhatsApp and other apps.
-- **Multiple instruments.** Piano, ukulele, guitar, violin, voice, each with separate credits and hours.
+- **Multiple instruments.** Piano, ukulele, guitar, violin, voice, each with separate achievement points and hours.
 - **Private by design.** Audio is analysed on the device (FFT chroma/pitch features + dynamic time warping). Nothing is uploaded; there is no server and no account.
 
 ## Project layout

@@ -1,6 +1,6 @@
 # Releasing a new version (and the update popup)
 
-When TuneTwin starts, it reads `version.json` and, if that file lists a newer **build** than the app itself, shows a popup asking the user to update. Updating never touches the user's data: pieces, practice history, credits, gems and recordings live on the device (the app's private Library folder, or the browser's storage on the web).
+When TuneTwin starts, it reads `version.json` and, if that file lists a newer **build** than the app itself, shows a popup asking the user to update. Updating never touches the user's data. On iPhone and iPad the first launch of a new build also saves a copy of the data file first (`Library/tunetwin-data-backup-build-N.json`, last three kept), as a safety net: pieces, practice history, credits, gems and recordings live on the device (the app's private Library folder, or the browser's storage on the web).
 
 - **Web:** "Update now" reloads the page to get the new files.
 - **iPhone, iPad, Android:** "Update now" opens the App Store or Google Play page. The popup only appears once the store link is filled in.

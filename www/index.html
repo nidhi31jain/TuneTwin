@@ -321,6 +321,77 @@ textarea{font:16px var(--font);border:1px solid var(--line);border-radius:12px;b
 .confetti i{position:absolute;top:-20px;font-style:normal;font-size:22px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
 .tunote.win{animation:winpop .6s ease}@keyframes winpop{40%{transform:scale(1.25);color:var(--green)}}
+/* ---------- compact Home: fits one iPad screen ---------- */
+[data-screen="home"]{padding-top:2px}
+[data-screen="home"] .today-date{font-size:12px}
+[data-screen="home"] .hello{font-size:clamp(24px,4vw,30px);margin:0}
+[data-screen="home"] .gempill{min-height:34px;font-size:14px}
+[data-screen="home"] .sample{margin-top:8px;padding:8px 12px;font-size:13px}
+[data-screen="home"] .banner{margin-top:8px;padding:10px 14px}
+[data-screen="home"] .hero{margin-top:10px;padding:14px 18px;border-radius:22px;gap:12px}
+[data-screen="home"] .hero .eyebrow{font-size:11.5px}
+[data-screen="home"] .hero h2{font-size:clamp(19px,3.2vw,24px);margin:2px 0 3px}
+[data-screen="home"] .hero .meta{font-size:13px}
+[data-screen="home"] .hero .status{font-size:12.5px;padding:2px 10px;margin-top:4px}
+[data-screen="home"] .hero .row{margin-top:8px}
+[data-screen="home"] .hero button{min-height:36px;font-size:14px;padding:0 12px}
+[data-screen="home"] .ring{width:84px;height:84px}
+[data-screen="home"] .ring b{font-size:24px}
+[data-screen="home"] .tiles{gap:10px;margin-top:10px}
+@media(min-width:700px){[data-screen="home"] .tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+[data-screen="home"] .tile{min-height:118px;padding:13px 14px;border-radius:20px}
+[data-screen="home"] .tile .ic{width:34px;height:34px;border-radius:11px}
+[data-screen="home"] .tile .ic svg{width:19px;height:19px}
+[data-screen="home"] .tile .tbig{font-size:23px;margin-top:6px}
+[data-screen="home"] .tile .nm{font-size:14.5px;margin-top:3px}
+[data-screen="home"] .tile .sub{font-size:11.5px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.duo .examcard{margin-top:0;min-height:62px;padding:10px 12px;gap:10px;border-radius:18px}
+.duo .examcard .ic{width:36px;height:36px;font-size:19px;border-radius:11px}
+.duo .examcard b{font-size:14.5px}.duo .examcard small{font-size:11.5px}
+.duo .examcard .chev{font-size:22px}
+@media(max-width:480px){.duo .examcard small,.duo .examcard .chev{display:none}}
+.homeh{font-size:16px;margin:14px 0 0;color:var(--mute);font-weight:700}
+[data-screen="home"] .tools{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+[data-screen="home"] .tool{min-height:0;padding:10px 8px;align-items:center;text-align:center;border-radius:16px}
+[data-screen="home"] .tool .ti{font-size:24px;margin-bottom:4px}
+[data-screen="home"] .tool b{font-size:13px}
+[data-screen="home"] .tool small{display:none}
+@media(min-width:700px){[data-screen="home"] .tool small{display:block;font-size:11px}}
+#homeVer{display:none}
+.topdate{font-size:13px;color:var(--mute);font-weight:600;white-space:nowrap}
+.appbar .gempill{min-height:34px;padding:0 12px;font-size:14px;flex:none}
+.timerrow{display:flex;align-items:center;flex-wrap:wrap;gap:6px 20px;margin:14px 0 6px}
+.timerrow .clock{margin:0}
+.timerrow .tbtns{flex-wrap:wrap}
+.credhero{background:radial-gradient(120% 140% at 100% 0%,#ffb63d 0%,#e2700f 48%,#5a2905 100%);box-shadow:0 14px 40px rgba(226,112,15,.32);margin-top:6px;padding:16px 20px}
+.credhero .creditBig{background:none;-webkit-text-fill-color:#fff;color:#fff;font-size:clamp(52px,9vw,72px);margin:2px 0}
+.credhero .creditBig small{-webkit-text-fill-color:rgba(255,255,255,.85);color:rgba(255,255,255,.85)}
+.credhero .ring{width:96px;height:96px}.credhero .ring b{font-size:24px}.credhero .ring b small{font-size:9.5px}
+.ctiles{margin-top:10px}
+@media(min-width:700px){.ctiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ctiles .tile{min-height:96px;padding:13px 14px;border-radius:20px;justify-content:flex-end}
+.ctiles .tile .tbig{display:block;font:800 22px var(--round)}.ctiles .tile .nm{font-size:14px;font-weight:750;margin-top:2px}.ctiles .tile .sub{font-size:11.5px;opacity:.88}
+.ccards{gap:12px}.ccards .panel{padding:16px}
+.ccards .milestones{display:flex;overflow-x:auto;gap:10px;padding-bottom:4px;scrollbar-width:none}
+.ccards .milestones::-webkit-scrollbar{display:none}
+.ccards .badge{flex:none;width:86px;padding:10px 6px}.ccards .badge .medal{width:44px;height:44px;font-size:14px}
+@media(max-width:600px){.credhero .ring{position:static;width:84px;height:84px}.credhero{grid-template-columns:minmax(0,1fr) auto}}
+.settabs{display:flex;width:100%;margin:4px 0 14px;overflow-x:auto}
+.settabs button{flex:1 0 auto}
+[data-screen="profile"] [data-tab]{margin-top:0}
+[data-screen="profile"] [data-tab] + [data-tab]{margin-top:16px}
+.tabhide{display:none!important}
+.tabbar button{white-space:nowrap;font-size:10.5px;letter-spacing:-.1px}
+.bkfolder{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sunk);border-radius:14px;padding:12px 14px;margin-top:10px}
+.pmodal{position:fixed;top:0;left:0;right:0;bottom:0;z-index:97;background:rgba(10,11,16,.55);display:grid;place-items:center}
+.pmcard{background:var(--paper);border-radius:24px;padding:26px 30px;text-align:center;min-width:240px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.pring{width:140px;height:140px;position:relative;margin:0 auto}.pring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pring svg circle#pArc{transition:stroke-dasharray .2s ease}
+.pring b{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;place-items:center;font:800 32px var(--round)}
+.themebtn{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--ink);background:transparent;flex:none;display:grid;place-items:center}
+.themebtn span{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);transition:transform .35s ease}
+.themebtn.isdark span{transform:rotate(180deg)}
 .hidden{display:none!important}
 body.no-gems .gems-ui{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
@@ -355,7 +426,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <li><i style="background:linear-gradient(140deg,#7357ff,#3a8dff)"><svg width="20" height="20"><use href="#i-wave"/></svg></i>Record yourself and compare with the original</li>
       <li><i style="background:linear-gradient(140deg,#0fae96,#36c873)"><svg width="20" height="20"><use href="#i-clock"/></svg></i>Track every minute you practise</li>
       <li><i style="background:linear-gradient(140deg,#ff7a59,#ff4f8b)"><svg width="20" height="20"><use href="#i-notes"/></svg></i>Prepare several pieces for your exam</li>
-      <li><i style="background:linear-gradient(140deg,#f7a325,#f76b1c)"><svg width="20" height="20"><use href="#i-star"/></svg></i>Earn credits for the hours you play</li>
+      <li><i style="background:linear-gradient(140deg,#f7a325,#f76b1c)"><svg width="20" height="20"><use href="#i-star"/></svg></i>Earn achievement points for the hours you play</li>
     </ul>
     <label class="f">Your name<input type="text" id="wName" autocomplete="name" placeholder="e.g. Nidhi"></label>
     <label class="f">Email<input type="email" id="wEmail" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="you@example.com"></label>
@@ -372,6 +443,9 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <button class="iconbtn hidden" id="backBtn" aria-label="Back to Home"><svg width="22" height="22"><use href="#i-back"/></svg>Home</button>
     <img class="brandmark" id="brandMark" src="icon-180.png" alt="">
     <div class="ttl" id="appTitle">TuneTwin</div>
+    <span class="topdate" id="topDate"></span>
+    <button class="gempill gems-ui" data-go="credits" aria-label="Gems">💎 <b id="gemCount">0</b></button>
+    <button class="themebtn" id="themeBtn" aria-label="Switch between light and dark"><span></span></button>
     <button class="avatar" id="avatarBtn" aria-label="Profile and settings">?</button>
   </div>
 </header>
@@ -380,22 +454,24 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
 <!-- ===================== HOME ===================== -->
 <section class="screen" data-screen="home">
-  <div class="today-date" id="todayDate"></div>
-  <div class="row" style="justify-content:space-between;align-items:flex-end"><h1 class="hello" id="hello">Hello</h1><button class="gempill gems-ui" data-go="credits" aria-label="Gems">💎 <b id="gemCount">0</b></button></div>
+  <div class="hidden"><span id="todayDate"></span><h1 id="hello">Hello</h1></div>
   <div class="chips" id="insts" role="tablist" aria-label="Instrument"></div>
   <div class="notice" id="saveNote"></div>
-  <div class="sample hidden" id="sampleNote">You’re looking at <b>sample data</b> so you can see how everything works. Nothing here is saved. Add your first piece or start the timer to begin your own record.</div>
+  <div class="sample hidden" id="sampleNote"><b>Sample data</b> so you can explore. Add your first piece to start your own record.</div>
   <button class="banner hidden" id="timerBanner" data-go="time"><span class="dot"></span><span id="bannerTxt">Timer running</span><span class="clk" id="bannerClk">0:00</span></button>
+  <button class="banner hidden" id="bkRemind" data-go="profile" data-settab="data" style="background:var(--blue-bg);color:var(--blue)"><span>☁️</span><span id="bkRemindTxt">Back up your progress to iCloud Drive or Google Drive</span><span class="clk" style="font-size:16px">›</span></button>
   <div class="hero" id="hero"></div>
   <div class="tiles">
     <button class="tile t-learn" data-go="learn"><span class="ic"><svg><use href="#i-wave"/></svg></span><span><span class="tbig" id="tlBig">–</span><span class="nm" style="display:block">Learn a piece</span><span class="sub" id="tlSub" style="display:block">Record &amp; compare</span></span></button>
     <button class="tile t-time" data-go="time"><span class="ic"><svg><use href="#i-clock"/></svg></span><span><span class="tbig" id="ttBig">0 min</span><span class="nm" style="display:block">Practice time</span><span class="sub" id="ttSub" style="display:block">Today</span></span></button>
     <button class="tile t-pieces" data-go="pieces"><span class="ic"><svg><use href="#i-notes"/></svg></span><span><span class="tbig" id="tpBig">0</span><span class="nm" style="display:block">My pieces</span><span class="sub" id="tpSub" style="display:block">Assigned &amp; exam pieces</span></span></button>
-    <button class="tile t-credits" data-go="credits"><span class="ic"><svg><use href="#i-star"/></svg></span><span><span class="tbig" id="tcBig">0</span><span class="nm" style="display:block">Credits</span><span class="sub" id="tcSub" style="display:block">0 h played</span></span></button>
+    <button class="tile t-credits" data-go="credits"><span class="ic"><svg><use href="#i-star"/></svg></span><span><span class="tbig" id="tcBig">0</span><span class="nm" style="display:block">Achievements</span><span class="sub" id="tcSub" style="display:block">0 h played</span></span></button>
   </div>
-  <button class="examcard" data-go="exam"><span class="ic">🎓</span><span><b>Mock exam</b><small>Play your pieces one after another, like the real thing</small></span><span class="chev">›</span></button>
-  <button class="examcard repcard" data-go="progress"><span class="ic">📜</span><span><b>Progress report</b><small>Your certificate of practice: share it or export it as a PDF</small></span><span class="chev">›</span></button>
-  <h2 style="margin:24px 0 0">Tools &amp; games</h2>
+  <div class="duo">
+    <button class="examcard" data-go="exam"><span class="ic">🎓</span><span><b>Mock exam</b><small>Play your pieces back to back</small></span><span class="chev">›</span></button>
+    <button class="examcard repcard" data-go="progress"><span class="ic">📜</span><span><b>Progress report</b><small>Share or export as PDF</small></span><span class="chev">›</span></button>
+  </div>
+  <h2 class="homeh">Tools &amp; games</h2>
   <div class="tools">
     <button class="tool" data-go="notegame"><span class="ti">🎼</span><b>Note Quest</b><small>Learn to read notes fast</small></button>
     <button class="tool" data-go="tuner"><span class="ti">🎸</span><b>Tuner</b><small>Guitar, ukulele, violin, any instrument</small></button>
@@ -519,14 +595,16 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <h2>Practice timer</h2>
     <label class="f">What are you playing?<select id="tPiece"></select></label>
     <label class="f hidden" id="tInstWrap" style="margin-top:10px">Instrument<select id="tInst"></select></label>
-    <div class="clock" id="tClock" aria-live="off">0:00:00</div>
-    <div class="earn" id="tEarn"></div>
-    <div class="row" style="margin-top:14px">
-      <button id="tStart" class="go">▶ Start</button>
-      <button id="tPause" class="hidden">❚❚ Pause</button>
-      <button id="tStop" class="primary hidden">■ Stop &amp; save</button>
-      <button id="tDiscard" class="hidden">Discard</button>
+    <div class="timerrow">
+      <div class="clock" id="tClock" aria-live="off">0:00:00</div>
+      <div class="row tbtns">
+        <button id="tStart" class="go">▶ Start</button>
+        <button id="tPause" class="hidden">❚❚ Pause</button>
+        <button id="tStop" class="primary hidden">■ Stop &amp; save</button>
+        <button id="tDiscard" class="hidden">Discard</button>
+      </div>
     </div>
+    <div class="earn" id="tEarn"></div>
     <div class="notice" id="tNote"></div>
     <p class="small mute" id="appToday" style="margin:4px 0 0"></p>
   </div>
@@ -603,25 +681,32 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
 <!-- ===================== CREDITS ===================== -->
 <section class="screen hidden" data-screen="credits">
-  <div class="today">
-    <div class="panel">
-      <h2>Your credits</h2>
-      <div class="creditBig" id="cTotal">0<small>credits</small></div>
-      <div class="small mute" id="cRule" style="margin-top:6px">Assigned pieces: 1 credit per 10 min · Anything else: 1 credit per 60 min</div>
-      <div class="mini" id="cMini"></div>
+  <div class="hero credhero">
+    <div>
+      <div class="eyebrow" id="cRule">Achievement points</div>
+      <div class="creditBig" id="cTotal">0<small>points</small></div>
+      <div class="meta" id="cHeroMeta"></div>
     </div>
+    <div class="ring" id="cRing" aria-label="Today against your daily goal"></div>
+  </div>
+  <div class="tiles ctiles" id="cMini"></div>
+  <div class="grid2 sec ccards">
     <div class="panel">
-      <h2>Progress to your next credit</h2>
+      <h3>Next point</h3>
       <div class="meter" id="cGoal"></div>
       <div class="meter" id="cNextA"></div>
       <div class="meter" id="cNextF"></div>
-      <div class="row small mute" style="margin-top:16px">Daily goal <input type="number" id="goalIn" min="5" max="240" step="5" style="width:6em" aria-label="Daily goal in minutes"> min</div>
+      <div class="row small mute" style="margin-top:12px">Daily goal <input type="number" id="goalIn" min="5" max="240" step="5" style="width:5.5em" aria-label="Daily goal in minutes"> min</div>
+    </div>
+    <div class="panel">
+      <h3>Hour medals</h3>
+      <p class="small mute" id="msLead" style="margin:2px 0 8px">Every hour you play counts towards your next medal.</p>
+      <div class="milestones" id="milestones"></div>
     </div>
   </div>
   <div class="panel sec gems-ui" id="gemsPanel">
-    <h2>💎 Gems</h2>
-    <div class="creditBig gem" id="gTotal">0<small>gems</small></div>
-    <div class="small mute" id="gWeek" style="margin-top:6px"></div>
+    <div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">💎 Gems</h2><span class="small mute" id="gWeek"></span></div>
+    <div class="creditBig gem" id="gTotal" style="font-size:44px;margin-top:4px">0<small>gems</small></div>
     <div class="grid2" style="margin-top:16px">
       <div><h3>Gems by tool</h3><div class="bars" id="gBy" style="margin-top:8px"></div><h3 style="margin-top:16px">Time on tools, last 30 days</h3><div class="bars" id="gTime" style="margin-top:8px"></div></div>
       <div><h3>Recent gems</h3><div id="gRecent"></div></div>
@@ -635,19 +720,14 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       </ul>
     </details>
   </div>
-  <div class="panel sec">
-    <h2>Hour milestones</h2>
-    <p class="small mute" id="msLead">Every hour you play counts towards your next medal.</p>
-    <div class="milestones" id="milestones"></div>
-  </div>
-  <div class="panel sec">
-    <h2>How credits work</h2>
-    <div class="rules">
-      <div class="rule"><span class="chip star">★ Assigned piece</span><b style="margin-top:8px">1 credit / 10 min</b><span class="small mute">60 minutes = 6 credits</span></div>
-      <div class="rule"><span class="chip">Anything else</span><b style="margin-top:8px">1 credit / 60 min</b><span class="small mute">Free play, improvising, other pieces</span></div>
+  <details class="panel sec">
+    <summary style="cursor:pointer;font-weight:700">How achievement points work</summary>
+    <div class="rules" style="margin-top:12px">
+      <div class="rule"><span class="chip star">★ Assigned piece</span><b style="margin-top:8px">1 point / 10 min</b><span class="small mute">60 minutes = 6 points</span></div>
+      <div class="rule"><span class="chip">Anything else</span><b style="margin-top:8px">1 point / 60 min</b><span class="small mute">Free play, improvising, other pieces</span></div>
     </div>
     <p class="small mute" style="margin-top:12px">Leftover minutes carry over to your next session.</p>
-  </div>
+  </details>
 </section>
 
 <!-- ===================== PROGRESS REPORT ===================== -->
@@ -784,7 +864,8 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
 <!-- ===================== PROFILE ===================== -->
 <section class="screen hidden" data-screen="profile">
-  <div class="panel">
+  <div class="seg settabs" id="setTabs" role="tablist" aria-label="Settings sections"><button data-v="profile" role="tab">👤 Profile</button><button data-v="practice" role="tab">⚙️ Practice</button><button data-v="data" role="tab">☁️ Data</button><button data-v="help" role="tab">💬 Help</button></div>
+  <div class="panel" data-tab="profile">
     <h2>Your details</h2>
     <p class="small mute">Used only so the TuneTwin team can ask for your feedback. Practice data never leaves this device.</p>
     <div class="editor" style="gap:12px">
@@ -795,25 +876,51 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div class="notice" id="pNote"></div>
     </div>
   </div>
-  <div class="panel sec">
+  <div class="panel sec" data-tab="profile">
+    <h2>Appearance</h2>
+    <div class="seg" id="themeSeg"><button data-v="system">Auto</button><button data-v="light">☀️ Light</button><button data-v="dark">🌙 Dark</button></div>
+    <p class="small mute" style="margin-top:8px">Auto follows your iPad’s setting. The ◐ button at the top switches between light and dark.</p>
+  </div>
+  <div class="panel sec" data-tab="practice">
     <h2>Practice timer</h2>
     <label class="chk"><input type="checkbox" id="sPause"> <span>Pause the timer when I switch to another app, and carry on when I come back</span></label>
+    <label class="chk"><input type="checkbox" id="sGems"> <span><b style="color:var(--ink)">💎 Gems</b>: earn gems in Note Quest, ear training, the tuner and the metronome. Turning this off hides gems everywhere; gems you’ve earned are kept.</span></label>
     <p class="small mute">TuneTwin logs practice by itself while you <b>record</b> or <b>listen</b>, for the piece you’re working on. Keeping the app open doesn’t count. You can also use the timer on the Practice screen for practice without recording.</p>
   </div>
-  <div class="panel sec">
+  <div class="panel sec" data-tab="data">
     <h2>Sample &amp; reset</h2>
     <label class="chk"><input type="checkbox" id="sSample"> <span>Show the sample piece (Twinkle Twinkle) while I have no pieces of my own</span></label>
     <div class="row" style="margin-top:6px"><button class="danger" id="sReset">Reset everything</button></div>
-    <p class="small mute" style="margin-top:8px">Deletes every piece, take, practice session, credit and saved recording on this device and starts fresh. Your name and email are kept. Download a backup first if you might want it back.</p>
+    <p class="small mute" style="margin-top:8px">Deletes every piece, take, practice session, achievement point and saved recording on this device and starts fresh. Your name and email are kept. Download a backup first if you might want it back.</p>
     <div class="notice" id="sNote"></div>
   </div>
-  <div class="panel sec">
-    <h2>Backup</h2>
-    <p class="small mute">Your data lives on this device. Save a backup to iCloud Drive or Google Drive now and then.</p>
-    <div class="row" id="backup"><button id="bkSave">Download backup</button><label class="btn">Restore backup<input type="file" id="bkLoad" accept=".json,application/json"></label></div>
+  <div class="panel sec" data-tab="data">
+    <h2>☁️ Backup</h2>
+    <p class="small">Your data stays on this device. Keep copies in <b>iCloud Drive</b>, <b>Google Drive</b> or any folder in Files. Nothing is uploaded unless you choose to.</p>
+    <div class="bkfolder" id="bkFolderRow">
+      <div style="min-width:0"><div class="small mute">Backup folder</div><b id="bkFolder" style="overflow-wrap:anywhere">Not chosen</b></div>
+      <button id="bkPick">📁 Choose folder</button>
+    </div>
+    <div id="bkAutoRow" class="hidden" style="margin-top:12px">
+      <div class="small mute" style="margin-bottom:6px">Automatic backup to this folder</div>
+      <div class="seg" id="bkAuto"><button data-v="off">Off</button><button data-v="daily">Daily</button><button data-v="weekly">Weekly</button><button data-v="monthly">Monthly</button></div>
+      <p class="small mute" id="bkNext" style="margin:8px 0 0"></p>
+    </div>
+    <label class="chk"><input type="checkbox" id="bkMedia" checked> <span>Include recordings (originals and saved takes)</span></label>
+    <div class="row" id="backup"><button class="go" id="bkSave">☁️ Back up now</button><button id="bkRestoreLatest" class="hidden">↺ Restore latest</button><label class="btn">Restore from a file<input type="file" id="bkLoad" accept=".json,.tunetwin,application/json"></label></div>
+    <p class="small" id="bkLast" style="margin-top:10px;font-weight:600"></p>
     <div class="small mute notice" id="bkNote"></div>
+    <details style="margin-top:8px"><summary class="small" style="cursor:pointer;font-weight:700">How backups work</summary>
+      <ul class="small" style="margin:8px 0 0;padding-left:1.2em">
+        <li><b>Choose folder</b> once: pick or create a folder such as “TuneTwin” in iCloud Drive or Google Drive (Google Drive shows in Files once its app is installed). TuneTwin remembers it.</li>
+        <li><b>Automatic backup</b>: iPhones and iPads don’t let apps run on a timer, so TuneTwin backs up when you open it and a backup is due (daily, weekly or monthly). The last 10 backups are kept in the folder.</li>
+        <li><b>Back up now</b> saves straight to the folder, or opens the share sheet if no folder is chosen.</li>
+        <li><b>Restore latest</b> brings back the newest backup from the folder; <b>Restore from a file</b> lets you pick any backup. A restore replaces what’s on this device.</li>
+      </ul>
+      <p class="small mute" style="margin-top:8px">Your iPad’s own iCloud Backup (Settings › your name › iCloud › iCloud Backup) also includes TuneTwin’s data automatically.</p>
+    </details>
   </div>
-  <div class="panel sec" id="fbPanel">
+  <div class="panel sec" id="fbPanel" data-tab="help">
     <h2>Feedback &amp; questions</h2>
     <p class="small mute">Ask a question, report a problem or suggest a feature. It goes straight to the TuneTwin team.</p>
     <div class="seg" id="fbType"><button data-v="idea">💡 Feature idea</button><button data-v="question">❓ Question</button><button data-v="problem">🐞 Problem</button></div>
@@ -822,11 +929,11 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <div class="row"><button class="go" id="fbSend">Send</button></div>
     <div class="notice" id="fbNote" role="status"></div>
   </div>
-  <div class="panel sec">
+  <div class="panel sec" data-tab="help">
     <h2>Help</h2>
     <div class="row"><button id="tourAgain">🧭 Take the tour</button><a class="btn" href="guide.html">How to use TuneTwin</a><a class="btn" href="privacy.html">Privacy</a></div>
   </div>
-  <div class="panel sec">
+  <div class="panel sec" data-tab="help">
     <h2>About</h2>
     <div class="row" style="gap:14px"><img src="icon-180.png" alt="" style="width:56px;height:56px;border-radius:14px"><div><b style="font-size:18px">TuneTwin</b><div class="small mute" id="aboutLine">Version</div></div></div>
     <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">What’s new in this version</summary>
@@ -849,7 +956,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <label class="f">Target score<input type="number" id="edTarget" min="40" max="100" step="1" value="85"></label>
       <label class="f">Target date<input type="date" id="edDate"></label>
     </div>
-    <label class="chk"><input type="checkbox" id="edAssigned" checked> <span><b style="color:var(--ink)">Assigned</b> by my teacher. Practising it earns 1 credit per 10 minutes.</span></label>
+    <label class="chk"><input type="checkbox" id="edAssigned" checked> <span><b style="color:var(--ink)">Assigned</b> by my teacher. Practising it earns 1 achievement point per 10 minutes.</span></label>
     <div>
       <h3>Original recording</h3>
       <p class="small mute">The music you’re learning from: upload it, record it, or add a YouTube / Vimeo link. You can change it later on the Learn screen.</p>
@@ -889,11 +996,12 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <h2 id="updTitle" style="margin:0">A new version is available</h2>
     <p class="small" id="updText" style="margin:8px 0 0"></p>
     <ul class="small" id="updNotes" style="margin:10px 0 0;padding-left:1.2em"></ul>
-    <p class="small mute" style="margin:10px 0 0">Your pieces, practice history, credits and recordings are kept.</p>
+    <p class="small mute" style="margin:10px 0 0">Your pieces, practice history, achievement points and recordings are kept.</p>
     <div class="row" style="margin-top:16px"><button class="go" id="updNow">Update now</button><button id="updLater">Later</button></div>
   </div>
 </div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+<div class="pmodal hidden" id="pModal" role="dialog" aria-modal="true" aria-live="polite"><div class="pmcard"><div class="pring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--sunk)" stroke-width="12"/><circle id="pArc" cx="60" cy="60" r="52" fill="none" stroke="var(--blue)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 327"/></svg><b id="pPct">0%</b></div><div id="pTxt" style="font-weight:600;margin-top:10px"></div></div></div>
 <div class="tour hidden" id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
   <div class="tourspot" id="tourSpot"></div>
   <div class="tourcard" id="tourCard">
@@ -910,7 +1018,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <button data-go="learn"><svg><use href="#i-wave"/></svg>Learn</button>
     <button data-go="time"><svg><use href="#i-clock"/></svg>Practice</button>
     <button data-go="pieces"><svg><use href="#i-notes"/></svg>Pieces</button>
-    <button data-go="credits"><svg><use href="#i-star"/></svg>Credits</button>
+    <button data-go="credits"><svg><use href="#i-star"/></svg>Achievements</button>
   </div>
 </nav>
 
@@ -1165,8 +1273,11 @@ const APP_VERSION = '1.0.0', APP_BUILD = '1';
 // Feature flags: switch features on or off in one place. Turning a feature off only hides it;
 // the user's data is kept, so turning it back on restores everything (e.g. gems already earned).
 const FEATURES = {
-  gems: true, // 💎 gems for the tools (Note Quest, ear training, tuner, metronome)
+  // 💎 gems for the tools (Note Quest, ear training, tuner, metronome). Users switch them on/off in Settings › Practice;
+  // GEMS_DEFAULT is used until they choose. Gems already earned are kept while switched off.
+  get gems() { try { return typeof S.settings.gemsOn === 'boolean' ? S.settings.gemsOn : GEMS_DEFAULT; } catch (e) { return GEMS_DEFAULT; } }
 };
+const GEMS_DEFAULT = true;
 // Where the app checks for a newer version on start (www/version.json, published by GitHub Pages).
 // See docs/RELEASING.md before changing the version.
 const UPDATE_URL = 'https://nidhi31jain.github.io/TuneTwin/version.json';
@@ -1197,6 +1308,17 @@ function fileSave() {
       .catch(() => note('Could not save just now. Your last change may not be stored.', true));
   }, 250);
 }
+// The first time a new version starts, keep a copy of the data file (last three kept) before anything else runs.
+async function backupBeforeUpdate(d) {
+  try {
+    const from = (d.settings || {}).lastBuild || '0';
+    await FS.writeFile({ path: `tunetwin-data-backup-build-${from}.json`, directory: 'LIBRARY', encoding: 'utf8', data: JSON.stringify(d), recursive: true });
+    const list = await FS.readdir({ path: '', directory: 'LIBRARY' });
+    const backups = (list.files || []).map(f => typeof f === 'string' ? { name: f, mtime: 0 } : f).filter(f => /^tunetwin-data-backup-build-/.test(f.name)).sort((a, b) => (b.mtime || 0) - (a.mtime || 0));
+    for (const old of backups.slice(3)) await FS.deleteFile({ path: old.name, directory: 'LIBRARY' });
+  } catch (e) { console.warn('TuneTwin: backup before update failed', e); }
+  S.settings.lastBuild = APP_BUILD; fileSave();
+}
 async function shareFile(name, text, title) {
   const w = await FS.writeFile({ path: name, directory: 'CACHE', encoding: 'utf8', data: text, recursive: true });
   await SHARE.share({ title, files: [w.uri] });
@@ -1224,12 +1346,13 @@ const saveSettings = () => writeDoc('settings', S.settings);
 async function deletePiece(pid) { S.pieces = S.pieces.filter(p => p.id !== pid); delete S.takes[pid]; await removeDoc('p-' + pid); await removeDoc('t-' + pid); }
 function useLocal(why) { S.mode = 'local'; lsLoad(); note(why); afterLoad(); }
 let loadedOnce = false;
-function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); setTimeout(checkForUpdate, 1500); syncSignup(); if (S.settings.welcomeDone || S.settings.profile) maybeTour(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
+function afterLoad() { applyTheme(); pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); setTimeout(checkForUpdate, 1500); syncSignup(); bkInit(); if (S.settings.welcomeDone || S.settings.profile) maybeTour(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
 async function initStore() {
   if (NATIVE && FS) {
     S.mode = 'local';
     const d = await fileLoad();
     if (d) applyData(d); else { lsLoad(); if (S.pieces.length || Object.keys(S.logs).length) fileSave(); }
+    if (d && (d.settings || {}).lastBuild !== APP_BUILD) await backupBeforeUpdate(d);
     note(''); afterLoad(); return;
   }
   const C = window.claude;
@@ -1319,8 +1442,8 @@ function renderTimerOptions() {
   const asg = list.filter(p => p.assigned), oth = list.filter(p => !p.assigned);
   const t = T(), prev = t ? (t.pieceId || 'free') : $('tPiece').value;
   let h = '';
-  if (asg.length) h += `<optgroup label="Assigned — 1 credit / 10 min">${asg.map(p => `<option value="${esc(p.id)}">★ ${esc(p.title)}</option>`).join('')}</optgroup>`;
-  h += `<optgroup label="Not assigned — 1 credit / 60 min">${oth.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}<option value="free">Free play / something else</option></optgroup>`;
+  if (asg.length) h += `<optgroup label="Assigned — 1 point / 10 min">${asg.map(p => `<option value="${esc(p.id)}">★ ${esc(p.title)}</option>`).join('')}</optgroup>`;
+  h += `<optgroup label="Not assigned — 1 point / 60 min">${oth.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}<option value="free">Free play / something else</option></optgroup>`;
   $('tPiece').innerHTML = h;
   const has = v => [...$('tPiece').options].some(o => o.value === v);
   if (!t && S.cur && S.cur !== 'sample' && S.cur !== timerFollow && has(S.cur)) { $('tPiece').value = S.cur; timerFollow = S.cur; }
@@ -1347,9 +1470,9 @@ function tickTimer() {
   const tg = t ? { assigned: t.assigned, label: t.label } : timerTarget();
   const base = realSessions().filter(x => S.inst === 'all' || x.instrument === (t ? t.instrument : tg.instrument));
   const before = creditCalc(base).total, after = creditCalc(base.concat([{ mins: ms / 60000, assigned: tg.assigned }])).total;
-  const rate = tg.assigned ? '★ Assigned: 1 credit every 10 min' : 'Not assigned: 1 credit every 60 min';
+  const rate = tg.assigned ? '★ Assigned: 1 point every 10 min' : 'Not assigned: 1 point every 60 min';
   renderBanner();
-  $('tEarn').innerHTML = t ? `${esc(rate)} · <b>${after - before} credit${after - before === 1 ? '' : 's'}</b> earned so far` : esc(rate);
+  $('tEarn').innerHTML = t ? `${esc(rate)} · <b>${after - before} point${after - before === 1 ? '' : 's'}</b> earned so far` : esc(rate);
 }
 $('tPiece').addEventListener('change', syncTimerUI);
 async function startTimer(auto) {
@@ -1384,7 +1507,7 @@ $('tStop').addEventListener('click', async () => {
   const logged = await logTimer();
   if (!logged) { $('tNote').textContent = 'Less than a minute, so nothing was logged.'; return; }
   const got = creditCalc(realSessions().filter(x => x.instrument === t.instrument)).total - before;
-  $('tNote').textContent = `Saved ${fmtMin(logged)} on ${t.label}. You earned ${got} credit${got === 1 ? '' : 's'}.`;
+  $('tNote').textContent = `Saved ${fmtMin(logged)} on ${t.label}. You earned ${got} achievement point${got === 1 ? '' : 's'}.`;
 });
 async function addSession(s) {
   const month = isoDay(s.at).slice(0, 7);
@@ -1402,12 +1525,19 @@ function renderCredits() {
   const ss = instSessions(), c = creditCalc(ss), goal = S.settings.dailyGoal || 20;
   const dm = dayMinutes(ss), td = dm[isoDay(Date.now())] || { a: 0, f: 0 }, todayMin = td.a + td.f + (T() && (S.inst === 'all' || T().instrument === S.inst) ? elapsedMs() / 60000 : 0);
   const weekStart = today0().getTime() - 6 * DAY, wk = ss.filter(s => new Date(s.at).getTime() >= weekStart).reduce((a, s) => a + s.mins, 0);
-  $('cTotal').innerHTML = c.total + `<small>credit${c.total === 1 ? '' : 's'}${S.inst === 'all' ? '' : ' · ' + esc(instLabel(S.inst))}</small>`;
-  $('cMini').innerHTML = [[fmtHrs(c.aMin + c.fMin) + ' h', 'Total played'], [fmtMin(wk), 'Last 7 days'], [goalStreak(ss, goal), 'Days in a row at goal']]
-    .map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  const streak = goalStreak(ss, goal);
+  $('cRule').textContent = 'Achievement points' + (S.inst === 'all' ? '' : ' · ' + instLabel(S.inst));
+  $('cTotal').innerHTML = c.total + `<small>point${c.total === 1 ? '' : 's'}</small>`;
+  $('cHeroMeta').textContent = `${fmtHrs(c.aMin + c.fMin)} h played · ${Math.ceil(c.toA)} min to your next point on an assigned piece`;
+  const pct = clamp(todayMin / goal, 0, 1), C = 2 * Math.PI * 52;
+  $('cRing').innerHTML = `<svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12"/><circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}"/></svg><b><span>${Math.round(todayMin)}<small>/ ${goal} min</small></span></b>`;
+  const tiles = [['t-learn', fmtHrs(c.aMin + c.fMin) + ' h', 'Total played', 'all time'], ['t-time', fmtMin(wk), 'Last 7 days', 'practice time'], ['t-pieces', streak + (streak === 1 ? ' day' : ' days'), 'Streak', 'in a row at goal']];
+  if (FEATURES.gems) tiles.push(['t-credits', gemTotal() + ' 💎', 'Gems', 'from the tools']);
+  else tiles.push(['t-credits', (MEDALS.filter(m => (c.aMin + c.fMin) / 60 >= m).length) + ' of ' + MEDALS.length, 'Medals', 'hour milestones']);
+  $('cMini').innerHTML = tiles.map(([cls, big, nm, sub]) => `<div class="tile ${cls}"><span><span class="tbig">${esc(big)}</span><span class="nm" style="display:block">${esc(nm)}</span><span class="sub" style="display:block">${esc(sub)}</span></span></div>`).join('');
   meter($('cGoal'), 'Today vs daily goal', `${Math.round(todayMin)} / ${goal} min`, todayMin / goal, todayMin >= goal ? 'var(--blue)' : 'var(--amber)');
-  meter($('cNextA'), `★ Assigned · ${c.aC} credit${c.aC === 1 ? '' : 's'} from ${fmtMin(c.aMin)}`, `${Math.ceil(c.toA)} min to next`, 1 - c.toA / A_RATE, 'var(--blue)');
-  meter($('cNextF'), `Other playing · ${c.fC} credit${c.fC === 1 ? '' : 's'} from ${fmtMin(c.fMin)}`, `${Math.ceil(c.toF)} min to next`, 1 - c.toF / F_RATE, 'var(--soft)');
+  meter($('cNextA'), `★ Assigned · ${c.aC} point${c.aC === 1 ? '' : 's'} from ${fmtMin(c.aMin)}`, `${Math.ceil(c.toA)} min to next`, 1 - c.toA / A_RATE, 'var(--blue)');
+  meter($('cNextF'), `Other playing · ${c.fC} point${c.fC === 1 ? '' : 's'} from ${fmtMin(c.fMin)}`, `${Math.ceil(c.toF)} min to next`, 1 - c.toF / F_RATE, 'var(--soft)');
   $('goalIn').value = goal;
 }
 const daySvg = $('daySvg');
@@ -1491,6 +1621,7 @@ const colourVs = (v, target) => v >= target ? 'var(--blue)' : v >= target - 15 ?
 function renderInsts() {
   const set = new Set(['piano']); S.pieces.forEach(p => set.add(p.instrument)); realSessions().forEach(s => set.add(s.instrument));
   const list = [...set]; if (list.length > 1) list.push('all');
+  $('insts').classList.toggle('hidden', list.length < 2);
   if (!list.includes(S.inst)) S.inst = 'piano';
   $('insts').innerHTML = list.map(k => `<button role="tab" data-i="${k}" class="${k === S.inst ? 'cur' : ''}" aria-selected="${k === S.inst}">${k === 'all' ? 'All instruments' : esc(instLabel(k))}</button>`).join('');
 }
@@ -1552,12 +1683,63 @@ function renderTakes() {
   const takes = curTakes().slice().reverse();
   if (!takes.length) { $('takes').innerHTML = '<p class="mute small">No takes yet for this piece.</p>'; return; }
   const secName = id => id === 'all' ? 'Whole piece' : (secList(p).find(s => s.id === id) || { name: 'Old section' }).name;
-  $('takes').innerHTML = `<table class="stack"><thead><tr><th>When</th><th>Covered</th><th class="n">Score</th><th class="n">Notes</th><th class="n">Timing</th><th></th></tr></thead><tbody>${takes.slice(0, 30).map(t => `<tr><td>${esc(fmtShort(t.at))}</td><td>${esc(secName(t.scope))}</td><td class="n"><b>${esc(Math.round(t.overall))}</b></td><td class="n">${esc(Math.round(t.notes))}%</td><td class="n">${esc(Math.round(t.timing))}%</td><td class="n">${p.sample ? '' : `<button data-del="${esc(t.id)}">Delete</button>`}</td></tr>`).join('')}</tbody></table>`;
+  const when = t => new Date(t.at).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  $('takes').innerHTML = `<table class="stack"><thead><tr><th>When</th><th>Covered</th><th class="n">Score</th><th class="n">Notes</th><th class="n">Timing</th><th class="n">Listen</th><th></th></tr></thead><tbody>${takes.slice(0, 30).map(t => `<tr><td>${esc(when(t))}${t.exam ? ' <span class="chip goal">mock exam</span>' : ''}</td><td>${esc(secName(t.scope))}</td><td class="n"><b>${esc(Math.round(t.overall))}</b></td><td class="n">${esc(Math.round(t.notes))}%</td><td class="n">${esc(Math.round(t.timing))}%</td><td class="n"><span class="row" style="justify-content:flex-end;gap:6px;flex-wrap:nowrap"><button class="listen" data-tp="${esc(t.id)}" aria-label="Play this take" disabled>▶</button><button data-tstop="${esc(t.id)}" aria-label="Stop" disabled>■</button></span></td><td class="n">${p.sample ? '' : `<button data-del="${esc(t.id)}">Delete</button>`}</td></tr>`).join('')}</tbody></table>`;
+  decorateTakes();
 }
 $('takes').addEventListener('click', async e => {
   const b = e.target.closest('[data-del]'); if (!b) return;
   if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Delete'; }, 3000); return; }
+  if (TP.id === b.dataset.del) takeStop();
+  idb.del('take-' + b.dataset.del);
   S.takes[S.cur] = (S.takes[S.cur] || []).filter(t => t.id !== b.dataset.del); renderReport(); renderMail(); await saveTakes(S.cur);
+});
+// ---- listening to saved takes: ▶ play / ❚❚ pause / ▶ resume, ■ stop ----
+const TP = { el: null, id: null, url: null };
+async function decorateTakes() {
+  const keys = new Set(await idb.keys());
+  document.querySelectorAll('#takes [data-tp]').forEach(b => {
+    const has = keys.has('take-' + b.dataset.tp);
+    b.disabled = !has; b.title = has ? '' : 'No recording saved for this take';
+    const st = document.querySelector(`#takes [data-tstop="${b.dataset.tp}"]`);
+    if (!has) { b.textContent = '–'; b.setAttribute('aria-label', 'No recording saved for this take'); }
+    if (st) st.disabled = !(has && TP.id === b.dataset.tp);
+  });
+  takeButtons();
+}
+function takeButtons() {
+  document.querySelectorAll('#takes [data-tp]').forEach(b => {
+    if (b.disabled && b.textContent === '–') return;
+    const mine = TP.id === b.dataset.tp, playing = mine && TP.el && !TP.el.paused;
+    b.textContent = playing ? '❚❚' : '▶'; b.classList.toggle('on', mine);
+    b.setAttribute('aria-label', playing ? 'Pause' : mine ? 'Resume' : 'Play this take');
+    const st = document.querySelector(`#takes [data-tstop="${b.dataset.tp}"]`); if (st) st.disabled = !mine;
+  });
+}
+function takeStop() {
+  if (TP.el) { TP.el.pause(); TP.el.removeAttribute('src'); try { TP.el.load(); } catch (e) {} }
+  if (TP.url) { URL.revokeObjectURL(TP.url); TP.url = null; }
+  if (TP.id) actEnd();
+  TP.id = null; takeButtons();
+}
+async function takePlay(id) {
+  if (TP.id === id && TP.el) {
+    if (TP.el.paused) { TP.el.play().catch(() => {}); actResume(); } else { TP.el.pause(); actPause(); }
+    takeButtons(); return;
+  }
+  stopListen(); stopPlay(); takeStop();
+  const hit = await idb.get('take-' + id); if (!hit) { status2('No recording was saved for this take.', true); return; }
+  let blob = hit.blob;
+  if (!blob && hit.notes && hit.notes.length) { const x = renderPiano(hit.notes), buf = getCtx().createBuffer(1, x.length, SR); buf.getChannelData(0).set(x); blob = wavBlob(buf); }
+  if (!blob) return;
+  if (!TP.el) { TP.el = new Audio(); TP.el.setAttribute('playsinline', ''); TP.el.onended = () => takeStop(); TP.el.onpause = TP.el.onplay = () => takeButtons(); }
+  TP.url = URL.createObjectURL(blob); TP.el.src = TP.url; TP.id = id; actBegin(S.cur);
+  TP.el.play().catch(() => { status2('Could not play this take.', true); takeStop(); });
+  takeButtons();
+}
+$('takes').addEventListener('click', e => {
+  const p = e.target.closest('[data-tp]'); if (p && !p.disabled) { takePlay(p.dataset.tp); return; }
+  const s = e.target.closest('[data-tstop]'); if (s && !s.disabled) takeStop();
 });
 const progSvg = $('progSvg');
 function drawProgress() {
@@ -1592,7 +1774,8 @@ function renderScope() {
 function renderSample() { $('sampleNote').classList.toggle('hidden', !isSample() && S.cur !== 'sample'); }
 function renderAll() {
   renderInsts(); renderPieces(); renderReport(); renderScope(); renderTimerOptions(); renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMail(); renderSample();
-  renderLearnPicker(); renderLearnMode(); renderOriginalControls(); renderMilestones(); renderGems(); renderHome(); renderProfile(); renderSettings(); renderTempo(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup(); if (screen === 'progress') renderCert(); if (screen === 'notegame') nqRenderSetup(); if (screen === 'tuner' && !TU.mic) { TU.inst = null; renderTuner(); }
+  document.body.classList.toggle('no-gems', !FEATURES.gems);
+  renderLearnPicker(); renderLearnMode(); renderOriginalControls(); renderMilestones(); renderGems(); renderBackupInfo(); renderHome(); renderProfile(); renderSettings(); renderTempo(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup(); if (screen === 'progress') renderCert(); if (screen === 'notegame') nqRenderSetup(); if (screen === 'tuner' && !TU.mic) { TU.inst = null; renderTuner(); }
   $('demo').classList.toggle('hidden', S.cur !== 'sample');
   $('compare').textContent = S.cur === 'sample' ? 'Compare (sample)' : 'Compare & save';
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
@@ -1624,7 +1807,7 @@ function reportText(d) {
     `Time practised: ${fmtMin(d.mins)} on ${d.dcount} of ${d.days} days`,
     `  Assigned pieces: ${fmtMin(d.am)} · Other playing: ${fmtMin(d.fm)}`,
     `Daily goal (${d.goal} min) met on ${d.goalDays} day${d.goalDays === 1 ? '' : 's'}`,
-    `Credits earned: ${d.earned} (total so far: ${d.total})`, `Recording & listening: ${fmtMin(d.appMins)}`, '', 'Pieces:'];
+    `Achievement points earned: ${d.earned} (total so far: ${d.total})`, `Recording & listening: ${fmtMin(d.appMins)}`, '', 'Pieces:'];
   d.pieces.forEach(x => {
     lines.push(`• ${x.p.title}${x.p.assigned ? ' (assigned)' : ''}: score ${x.est == null ? '–' : x.est} / target ${x.p.targetScore || 85}${x.p.targetDate ? ' by ' + fmtDate(parseDay(x.p.targetDate)) : ''} · ${x.st.label}`);
     lines.push(`  ${fmtMin(x.pm)} practised · ${x.takesIn} take${x.takesIn === 1 ? '' : 's'} recorded · Sections: ${x.secs.join(', ')}`);
@@ -1643,7 +1826,7 @@ function reportHtml(d) {
 <tr><td style="${td}">Time practised</td><td style="${td};text-align:right"><b>${esc(fmtMin(d.mins))}</b> on ${d.dcount} of ${d.days} days</td></tr>
 <tr><td style="${td}">Assigned pieces / other</td><td style="${td};text-align:right">${esc(fmtMin(d.am))} / ${esc(fmtMin(d.fm))}</td></tr>
 <tr><td style="${td}">Daily goal (${d.goal} min) met</td><td style="${td};text-align:right">${d.goalDays} day${d.goalDays === 1 ? '' : 's'}</td></tr>
-<tr><td style="${td}">Credits earned</td><td style="${td};text-align:right"><b>${d.earned}</b> (total ${d.total})</td></tr>
+<tr><td style="${td}">Achievement points earned</td><td style="${td};text-align:right"><b>${d.earned}</b> (total ${d.total})</td></tr>
 <tr><td style="${td}">Recording &amp; listening</td><td style="${td};text-align:right">${esc(fmtMin(d.appMins))}</td></tr></table>
 <h3 style="margin:0 0 8px">Pieces</h3>
 <table style="border-collapse:collapse;width:100%"><tr style="background:#f4f6fb"><th style="${td};text-align:left">Piece</th><th style="${td};text-align:right">Score / target</th><th style="${td};text-align:left">Status</th><th style="${td};text-align:right">Time</th></tr>
@@ -1844,7 +2027,9 @@ function decode(ab) { const c = getCtx(); return new Promise((res, rej) => { con
 const idb = {
   open() { return new Promise((res, rej) => { try { const r = indexedDB.open('tunetwin', 1); r.onupgradeneeded = () => r.result.createObjectStore('refs'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
   async put(k, v) { try { const d = await this.open(); await new Promise((res, rej) => { const t = d.transaction('refs', 'readwrite'); t.objectStore('refs').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch (e) {} },
-  async get(k) { try { const d = await this.open(); return await new Promise(res => { const q = d.transaction('refs').objectStore('refs').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
+  async get(k) { try { const d = await this.open(); return await new Promise(res => { const q = d.transaction('refs').objectStore('refs').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } },
+  async del(k) { try { const d = await this.open(); await new Promise(res => { const t = d.transaction('refs', 'readwrite'); t.objectStore('refs').delete(k); t.oncomplete = res; t.onerror = res; }); } catch (e) {} },
+  async keys() { try { const d = await this.open(); return await new Promise(res => { const q = d.transaction('refs').objectStore('refs').getAllKeys(); q.onsuccess = () => res(q.result || []); q.onerror = () => res([]); }); } catch (e) { return []; } }
 };
 async function loadTrack(which, blob, name, fromCache, preNotes) {
   try {
@@ -1873,7 +2058,7 @@ function resetBench() {
   $('refPlay').disabled = $('userPlay').disabled = $('compare').disabled = true;
   $('results').classList.add('hidden'); status2(''); renderNotes(); changingOriginal = false; renderOriginalControls();
 }
-function stopPlay() { if (playing) { try { playing.stop(); } catch (e) {} playing = null; } playerFinish(); }
+function stopPlay() { if (playing) { try { playing.stop(); } catch (e) {} playing = null; } playerFinish(); if (TP.id) takeStop(); }
 function playBuf(buf, t0 = 0, t1 = null) {
   stopPlay(); const c = getCtx(); c.resume && c.resume();
   const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
@@ -1985,6 +2170,8 @@ $('compare').addEventListener('click', async () => {
     if (!p.sample) {
       const s = r.scores, take = { id: uid(), at: new Date().toISOString(), scope, overall: s.overall, notes: Math.round(s.notes), timing: Math.round(s.timing), tuning: s.tuning == null ? null : Math.round(s.tuning), speed: Math.round(s.speed), sec: scoreSections(p, r, scope) };
       const arr = S.takes[p.id] = (S.takes[p.id] || []).concat(take); if (arr.length > 400) arr.splice(0, arr.length - 400);
+      const ut = tracks.user;
+      if (ut) idb.put('take-' + take.id, ut.midiNotes && !ut.blob ? { name: ut.name, notes: ut.notes } : { name: ut.name, blob: ut.blob || wavBlob(ut.buf) });
       renderReport(); renderMail(); await saveTakes(p.id);
       status2('Saved to your progress. Tap any block in the strip to hear that spot.');
     } else status2('Sample comparison (not saved). Tap any block in the strip to hear that spot.');
@@ -2034,43 +2221,81 @@ if (!window.claude) {
   $('mailHint').textContent = 'Opens your email app with the report filled in, addressed to the people above. Check it and press Send there.';
 }
 function showBackup() { $('backup').classList.toggle('hidden', S.mode !== 'local'); }
-$('bkSave').addEventListener('click', async () => {
-  const json = JSON.stringify({ app: 'tunetwin', v: 1, saved: new Date().toISOString(), pieces: S.pieces, takes: S.takes, logs: S.logs, settings: Object.assign({}, S.settings, { timer: null }) }, null, 1);
-  const name = 'tunetwin-backup-' + isoDay(Date.now()) + '.json';
-  if (NATIVE && FS && SHARE) {
-    try { await shareFile(name, json, 'TuneTwin backup'); $('bkNote').textContent = 'Save the backup to Files › iCloud Drive (or Google Drive) to keep it safe.'; }
-    catch (e) { if (!/cancel/i.test((e && e.message) || '')) $('bkNote').textContent = 'Could not create the backup file.'; }
-    return;
+// Full backup: practice data plus (optionally) every saved recording, as one file the user saves to iCloud Drive / Google Drive / Files.
+const blobToB64 = blob => new Promise((res, rej) => { const f = new FileReader(); f.onload = () => res(String(f.result).split(',')[1] || ''); f.onerror = () => rej(f.error); f.readAsDataURL(blob); });
+async function buildBackup(withMedia, onPct) {
+  const out = { app: 'tunetwin', v: 2, saved: new Date().toISOString(), version: APP_VERSION, pieces: S.pieces, takes: S.takes, logs: S.logs, settings: Object.assign({}, S.settings, { timer: null }), media: {} };
+  if (withMedia) {
+    const keys = (await idb.keys()).filter(k => /^(ref|take)-/.test(k));
+    for (let ki = 0; ki < keys.length; ki++) {
+      const k = keys[ki]; if (onPct) onPct((ki + 1) / keys.length);
+      const v = await idb.get(k); if (!v) continue;
+      const m = { name: v.name || '' };
+      if (v.notes) m.notes = v.notes;
+      if (v.blob) { m.type = v.blob.type || 'audio/mp4'; m.b64 = await blobToB64(v.blob); }
+      out.media[k] = m;
+    }
   }
-  const blob = new Blob([json], { type: 'application/json' });
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
-  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
-  $('bkNote').textContent = 'Backup downloaded. Keep it somewhere safe, such as iCloud Drive or Google Drive.';
-});
-$('bkLoad').addEventListener('change', async e => {
-  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  return out;
+}
+function renderBackupInfo() {
+  const last = S.settings.lastBackup, hasData = S.pieces.length || realSessions().length;
+  $('bkLast').textContent = last ? `Last backup: ${new Date(last).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })}` : 'No backup yet.';
+  $('bkMedia').checked = S.settings.bkMedia !== false;
+  const f = BK.folder;
+  $('bkFolder').textContent = f ? `${f.place} › ${f.name}` : 'Not chosen';
+  $('bkPick').textContent = f ? 'Change' : '📁 Choose folder';
+  $('bkAutoRow').classList.toggle('hidden', !f); $('bkRestoreLatest').classList.toggle('hidden', !f);
+  segSet('bkAuto', S.settings.autoBackup || 'off');
+  const nx = nextBackupAt();
+  $('bkNext').textContent = !S.settings.autoBackup ? 'Turn on to back up automatically when you open TuneTwin.' : nx <= Date.now() + 3600e3 ? 'Next backup: the next time you open TuneTwin.' : `Next backup: around ${new Date(nx).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' })}, when you open TuneTwin.`;
+  const old = (!last || Date.now() - new Date(last).getTime() > 30 * DAY) && !(BK.folder && S.settings.autoBackup);
+  $('bkRemind').classList.toggle('hidden', !(hasData && old && S.mode === 'local'));
+  $('bkRemindTxt').textContent = last ? `Last backup ${fmtShort(last)}: back up to iCloud Drive or Google Drive` : 'Back up your progress to iCloud Drive or Google Drive';
+}
+$('bkSave').addEventListener('click', async () => {
+  const note = m => { $('bkNote').textContent = m; }, withMedia = $('bkMedia').checked;
+  progOpen('Preparing your backup…');
   try {
-    const d = JSON.parse(await f.text());
-    if ((d.app !== 'tunetwin' && d.app !== 'practice-progress') || !Array.isArray(d.pieces)) throw 0;
-    S.pieces = d.pieces; S.takes = d.takes || {}; S.logs = d.logs || {}; S.settings = Object.assign({ recipients: [], dailyGoal: 20, timer: null }, d.settings || {}, { timer: null });
-    lsSave(); pickCurrent(); renderAll(); $('bkNote').textContent = 'Backup from ' + fmtDate(d.saved) + ' restored.';
-  } catch (err) { $('bkNote').textContent = 'That file isn’t a TuneTwin backup.'; }
+    const json = JSON.stringify(await buildBackup(withMedia, p => progSet(p * 85, 'Packing your recordings…')));
+    const name = bkName(), mb = (json.length / 1048576).toFixed(1);
+    progSet(90, BK.folder ? `Saving to ${BK.folder.name}…` : 'Saving…');
+    if (BK.plugin && BK.folder) {
+      await BK.plugin.writeFile({ name, data: json, keep: 10 });
+      progSet(100, 'Backed up ✓'); await sleep(600); progClose();
+      note(`Saved to ${BK.folder.place} › ${BK.folder.name} (${mb} MB).`);
+    } else if (NATIVE && FS && SHARE) {
+      progClose();
+      const w = await FS.writeFile({ path: name, directory: 'CACHE', encoding: 'utf8', data: json, recursive: true });
+      await SHARE.share({ title: 'TuneTwin backup', files: [w.uri], dialogTitle: 'Save your TuneTwin backup' });
+      note(`Backup ready (${mb} MB). Make sure you chose Save to Files › iCloud Drive or Google Drive.`);
+    } else {
+      progClose();
+      const blob = new Blob([json], { type: 'application/json' }), a = document.createElement('a');
+      a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      note(`Backup downloaded (${mb} MB).`);
+    }
+    S.settings.lastBackup = new Date().toISOString(); await saveSettings(); renderBackupInfo();
+  } catch (e) { progClose(); if (/cancel|abort/i.test((e && (e.message || e.name)) || '')) note('Backup cancelled.'); else note('Could not save the backup. If you chose a folder, check it’s still available.'); }
 });
 
+
 // ================= app shell: screens, home, credits medals =================
-const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Settings', exam: 'Mock exam', progress: 'Progress report', tuner: 'Tuner', notegame: 'Note Quest', ear: 'Ear training', metro: 'Metronome' };
+const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Achievements', profile: 'Settings', exam: 'Mock exam', progress: 'Progress report', tuner: 'Tuner', notegame: 'Note Quest', ear: 'Ear training', metro: 'Metronome' };
 let screen = 'home';
 function show(name) {
   if (!TITLES[name]) name = 'home';
   screen = name;
   document.querySelectorAll('.screen').forEach(el => el.classList.toggle('hidden', el.dataset.screen !== name));
   document.querySelectorAll('.tabbar [data-go]').forEach(b => { const on = b.dataset.go === name; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
-  $('appTitle').textContent = TITLES[name];
+  $('appTitle').textContent = name === 'home' ? $('hello').textContent : TITLES[name];
+  $('topDate').classList.toggle('hidden', name !== 'home');
   $('backBtn').classList.toggle('hidden', name === 'home'); $('brandMark').classList.toggle('hidden', name !== 'home');
   window.scrollTo(0, 0);
   if (name === 'learn') { renderLearnMode(); renderVideo(); } else unloadVideo();
   if (name === 'exam' && !EX.running) renderExamSetup();
   if (name === 'progress') renderCert();
+  if (name === 'profile') renderSetTabs();
   if (name !== 'tuner') tunerStop(); else renderTuner();
   if (name !== 'notegame') nqEnd(true); else nqRenderSetup();
   if (name === 'ear') earRender();
@@ -2080,15 +2305,23 @@ function show(name) {
 const route = () => location.hash.replace(/^#\/?/, '') || 'home';
 function go(name) { if (route() === name) show(name); else location.hash = '/' + name; }
 window.addEventListener('hashchange', () => show(route()));
-document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); if (b.dataset.go === 'learn') learnMode = b.dataset.learn === 'work' && curPiece() ? 'work' : 'pick'; go(b.dataset.go); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); if (b.dataset.go === 'profile') setTab = b.dataset.settab || 'profile'; if (b.dataset.go === 'learn') learnMode = b.dataset.learn === 'work' && curPiece() ? 'work' : 'pick'; go(b.dataset.go); } });
 $('backBtn').addEventListener('click', () => go('home'));
-$('avatarBtn').addEventListener('click', () => go('profile'));
+$('avatarBtn').addEventListener('click', () => { setTab = 'profile'; go('profile'); });
+let setTab = 'profile';
+function renderSetTabs() {
+  segSet('setTabs', setTab);
+  document.querySelectorAll('[data-screen="profile"] [data-tab]').forEach(el => el.classList.toggle('tabhide', el.dataset.tab !== setTab));
+}
+$('setTabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; setTab = b.dataset.v; renderSetTabs(); window.scrollTo(0, 0); });
 
 function firstName() { const pr = S.settings.profile; return pr && pr.name ? pr.name.trim().split(/\s+/)[0] : ''; }
 function renderHome() {
   const h = new Date().getHours(), n = firstName();
-  $('hello').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (n ? ', ' + n : '');
-  $('todayDate').textContent = new Date().toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' });
+  const greet = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (n ? ', ' + n : '');
+  $('hello').textContent = greet;
+  $('topDate').textContent = new Date().toLocaleDateString('en-IE', innerWidth < 520 ? { day: 'numeric', month: 'short' } : { weekday: 'short', day: 'numeric', month: 'short' });
+  if (screen === 'home') $('appTitle').textContent = greet;
   $('avatarBtn').textContent = n ? n[0].toUpperCase() : '☺';
   // hero: the piece being prepared now
   const p = curPiece();
@@ -2206,9 +2439,11 @@ $('pRemove').addEventListener('click', async () => {
 // ================= settings: auto-log, pause on leave, sample, reset =================
 function renderSettings() {
   $('sPause').checked = S.settings.pauseOnLeave !== false;
+  $('sGems').checked = FEATURES.gems;
   $('sSample').checked = !S.settings.hideSample;
 }
 $('sPause').addEventListener('change', async e => { S.settings.pauseOnLeave = e.target.checked; await saveSettings(); });
+$('sGems').addEventListener('change', async e => { S.settings.gemsOn = e.target.checked; await saveSettings(); renderAll(); toast(e.target.checked ? '💎 Gems are on' : 'Gems are off'); });
 $('sSample').addEventListener('change', async e => { S.settings.hideSample = !e.target.checked; pickCurrent(); resetBench(); renderAll(); await saveSettings(); });
 $('sReset').addEventListener('click', async () => {
   const b = $('sReset');
@@ -2268,7 +2503,7 @@ async function onForeground() {
       if (m) $('tNote').textContent = `Saved ${fmtMin(m)} from before your break.`;
     } else { delete t.autoPaused; t.running = true; t.startedAt = Date.now(); syncTimerUI(); await saveSettings(); }
   }
-  tickTimer(); renderCredits(); renderHome(); renderAppToday();
+  tickTimer(); renderCredits(); renderHome(); renderAppToday(); maybeAutoBackup();
 }
 document.addEventListener('visibilitychange', async () => {
   if (document.hidden) {
@@ -2462,6 +2697,7 @@ async function exFinish() {
         if (!p.sample) {
           const take = { id: uid(), at, scope: 'all', exam: true, overall: sc.overall, notes: Math.round(sc.notes), timing: Math.round(sc.timing), tuning: sc.tuning == null ? null : Math.round(sc.tuning), speed: Math.round(sc.speed), sec: scoreSections(p, an, 'all') };
           S.takes[p.id] = (S.takes[p.id] || []).concat(take); await saveTakes(p.id);
+          await idb.put('take-' + take.id, { name: 'Mock exam ' + p.title, blob: r.blob });
         }
       }
     } catch (e) { item.why = 'Could not read the recording'; }
@@ -3049,7 +3285,7 @@ function certSvg(d, icon) {
     [fmtMin(d.mins), 'Time practised', `${d.dcount} of ${d.days} days`, '#4b5bd6'],
     [d.goalDays + ' days', 'Daily goal met', `goal ${d.goal} min a day`, '#21a87a'],
     [d.streak + ' days', 'Current streak', 'in a row at goal', '#ff6b4a'],
-    [String(d.earned), 'Credits earned', `${d.total} in total`, '#f29b1f'],
+    [String(d.earned), 'Points earned', `${d.total} in total`, '#f29b1f'],
     [fmtHrs(d.hrs * 60) + ' h', 'Total hours', 'played, all time', '#4b5bd6'],
     [`${d.medals} of ${MEDALS.length}`, 'Hour medals', d.next ? `next at ${d.next} h` : 'all earned', '#c9a227'],
     [String(d.takesN), 'Takes recorded', 'compared with the original', '#7357ff'],
@@ -3595,7 +3831,7 @@ $('fbSend').addEventListener('click', async () => {
 });
 
 // ================= version & what's new =================
-const WHATS_NEW = ['Home dashboard with tiles, mock exam and progress report', 'Learn a piece: original from a file, a recording or a YouTube/Vimeo video; record and compare', 'Music notes written out by on-device AI, with note values and a moving bar line', 'Loop any section, slow the original down without changing pitch, metronome', 'Mock exam mode with a result sheet', 'Progress report certificate: share or export as PDF', 'Tools: tuner, Note Quest note-reading game, ear training and metronome', 'Practice logged while recording or listening; credits and hour medals', 'Guided tour, feedback and settings'];
+const WHATS_NEW = ['Home dashboard with tiles, mock exam and progress report', 'Learn a piece: original from a file, a recording or a YouTube/Vimeo video; record and compare', 'Music notes written out by on-device AI, with note values and a moving bar line', 'Loop any section, slow the original down without changing pitch, metronome', 'Mock exam mode with a result sheet', 'Progress report certificate: share or export as PDF', 'Tools: tuner, Note Quest note-reading game, ear training and metronome', 'Practice logged while recording or listening; achievement points and hour medals', 'Guided tour, feedback and settings'];
 $('whatsNew').innerHTML = WHATS_NEW.map(t => `<li>${esc(t)}</li>`).join('');
 $('homeVer').textContent = `TuneTwin ${APP_VERSION} (build ${APP_BUILD})`;
 document.body.classList.toggle('no-gems', !FEATURES.gems);
@@ -3635,11 +3871,11 @@ const TOUR = [
   { sel: '.t-learn', t: 'Learn a piece', x: 'Add the original, record yourself and compare. TuneTwin writes out the notes and shows where your notes and timing differ.' },
   { sel: '.t-time', t: 'Practice time', x: 'The timer, your daily chart and practice log. Time also counts automatically while you record or listen.' },
   { sel: '.t-pieces', t: 'My pieces', x: 'All your pieces with goals like exams, targets and progress. Tap one to make it the piece you’re preparing.' },
-  { sel: '.t-credits', t: 'Credits & medals', x: 'Earn credits for practice (faster on assigned pieces) and medals for every hour milestone.' },
+  { sel: '.t-credits', t: 'Achievements', x: 'Earn achievement points for practice (faster on assigned pieces) and medals for every hour milestone.' },
   { sel: '[data-screen="home"] .examcard:not(.repcard)', t: 'Mock exam', x: 'Play your pieces one after another like the real exam, then get a result sheet.' },
   { sel: '[data-screen="home"] .repcard', t: 'Progress report', x: 'A certificate of your practice to share with your teacher or export as a PDF.' },
   { sel: '.tools', t: 'Tools & games', x: 'A tuner, the Note Quest note-reading game, ear training and a metronome.' },
-  { sel: '.tabbar', t: 'Get around', x: 'Use the tabs at the bottom to jump between Home, Learn, Practice, Pieces and Credits.' },
+  { sel: '.tabbar', t: 'Get around', x: 'Use the tabs at the bottom to jump between Home, Learn, Practice, Pieces and Achievements.' },
   { sel: '#avatarBtn', t: 'Settings & help', x: 'Your details, backup, the guide, feedback and this tour live here. Happy practising! 🎶' }
 ];
 let tourI = 0, tourTok = 0;
@@ -3669,7 +3905,7 @@ $('tourAgain').addEventListener('click', startTour);
 window.addEventListener('resize', () => { if (!$('tour').classList.contains('hidden')) tourShow(); });
 
 // ================= gems 💎 and tool stats =================
-// Gems reward skill work in the tools (separate from practice credits). Every tool session is logged for stats and the report.
+// Gems reward skill work in the tools (separate from achievement points). Every tool session is logged for stats and the report.
 const TOOL_NAMES = { nq: 'Note Quest', ear: 'Ear training', tuner: 'Tuner', metro: 'Metronome' };
 function gemsList() { return S.settings.gems || []; }
 function gemTotal(from) { return gemsList().filter(g => !from || new Date(g.at).getTime() >= from).reduce((a, g) => a + g.n, 0); }
@@ -3846,6 +4082,123 @@ async function midiToTrack(which, notes, name) {
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
   status2(tracks.ref && tracks.user ? `${notes.length} notes recorded from the piano. Press ▶ Listen, then Compare.` : `${notes.length} notes recorded from the piano.`);
 }
+
+// ================= backup folder, automatic backups, restore with progress =================
+const BK = { plugin: NATIVE && CAP.registerPlugin ? CAP.registerPlugin('TTBackup') : null, folder: null, busy: false };
+const BK_EVERY = { daily: 1, weekly: 7, monthly: 30 };
+function progOpen(txt) { $('pModal').classList.remove('hidden'); progSet(0, txt); }
+function progSet(pct, txt) {
+  const p = Math.max(0, Math.min(100, Math.round(pct))), C = 2 * Math.PI * 52;
+  $('pArc').setAttribute('stroke-dasharray', `${(C * p / 100).toFixed(1)} ${C.toFixed(1)}`);
+  $('pPct').textContent = p + '%'; if (txt) $('pTxt').textContent = txt;
+}
+function progClose() { $('pModal').classList.add('hidden'); }
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function bkInit() {
+  if (!BK.plugin) { $('bkFolderRow').classList.add('hidden'); renderBackupInfo(); return; }
+  try { const r = await BK.plugin.folderInfo(); BK.folder = r && r.name ? r : null; } catch (e) { BK.folder = null; }
+  renderBackupInfo(); maybeAutoBackup();
+}
+function bkName() { const d = new Date(), z = n => String(n).padStart(2, '0'); return `TuneTwin-backup-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}${z(d.getMinutes())}.json`; }
+function nextBackupAt() { const every = BK_EVERY[S.settings.autoBackup]; if (!every) return null; const last = S.settings.lastBackup ? new Date(S.settings.lastBackup).getTime() : 0; return last ? last + every * DAY : Date.now(); }
+async function maybeAutoBackup() {
+  if (!BK.plugin || !BK.folder || BK.busy || S.mode !== 'local' || isSample()) return;
+  const due = nextBackupAt(); if (due == null || Date.now() < due - 3600e3) return;
+  BK.busy = true;
+  try {
+    const json = JSON.stringify(await buildBackup(S.settings.bkMedia !== false));
+    await BK.plugin.writeFile({ name: bkName(), data: json, keep: 10 });
+    S.settings.lastBackup = new Date().toISOString(); await saveSettings();
+    toast(`☁️ Backed up to ${BK.folder.name}`);
+  } catch (e) { toast(`Automatic backup couldn’t reach ${BK.folder.name}`); $('bkNote').textContent = 'The last automatic backup failed. Check the folder is still available, or choose it again.'; }
+  BK.busy = false; renderBackupInfo();
+}
+$('bkPick').addEventListener('click', async () => {
+  if (!BK.plugin) return;
+  try {
+    const r = await BK.plugin.pickFolder(); BK.folder = r && r.name ? r : BK.folder;
+    toast(`📁 Backups will be saved to ${BK.folder.name}`);
+    $('bkNote').textContent = 'Folder saved. Choose how often to back up automatically, or tap Back up now.';
+  } catch (e) { if (!/cancel/i.test(String(e && (e.message || e)))) $('bkNote').textContent = 'Could not use that folder.'; }
+  renderBackupInfo();
+});
+$('bkAuto').addEventListener('click', async e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  S.settings.autoBackup = b.dataset.v === 'off' ? '' : b.dataset.v; await saveSettings(); renderBackupInfo();
+  if (S.settings.autoBackup) { toast(`☁️ Automatic backup: ${b.textContent.toLowerCase()}`); maybeAutoBackup(); }
+});
+$('bkMedia').addEventListener('change', e => { S.settings.bkMedia = e.target.checked; saveSettings(); });
+// restore with a progress circle: reading 0–30%, checking 30–36%, data, then each recording up to 96%, done 100%
+async function restoreBackup(getText) {
+  progOpen('Reading the backup…');
+  try {
+    const text = await getText(p => progSet(p * 30));
+    progSet(32, 'Checking the backup…'); await sleep(120);
+    const d = JSON.parse(text);
+    if ((d.app !== 'tunetwin' && d.app !== 'practice-progress') || !Array.isArray(d.pieces)) throw new Error('not a backup');
+    progSet(36, 'Restoring your practice data…'); await sleep(120);
+    S.pieces = d.pieces; S.takes = d.takes || {}; S.logs = d.logs || {};
+    const keepLocal = { autoBackup: S.settings.autoBackup, bkMedia: S.settings.bkMedia };
+    S.settings = Object.assign({ recipients: [], dailyGoal: 20, timer: null }, d.settings || {}, keepLocal, { timer: null });
+    const media = Object.entries(d.media || {}); let n = 0;
+    for (let i = 0; i < media.length; i++) {
+      const [k, m] = media[i], v = { name: m.name || '' };
+      if (m.notes) v.notes = m.notes;
+      if (m.b64) v.blob = new Blob([b64ToBytes(m.b64)], { type: m.type || 'audio/mp4' });
+      if (v.blob || v.notes) { await idb.put(k, v); n++; }
+      progSet(36 + 60 * (i + 1) / media.length, `Restoring recordings: ${i + 1} of ${media.length}`);
+    }
+    progSet(98, 'Finishing…'); lsSave(); pickCurrent(); resetBench(); renderAll(); loadCachedRef();
+    progSet(100, 'Restored ✓'); await sleep(800); progClose();
+    $('bkNote').textContent = `Backup from ${fmtDate(d.saved)} restored${n ? ` with ${n} recording${n === 1 ? '' : 's'}` : ''}.`;
+  } catch (err) { progClose(); $('bkNote').textContent = /not a backup|JSON/i.test(String(err && err.message)) ? 'That file isn’t a TuneTwin backup.' : 'Could not restore that backup.'; }
+}
+const readFileProgress = (file) => onP => new Promise((res, rej) => { const r = new FileReader(); r.onprogress = e => { if (e.lengthComputable) onP(e.loaded / e.total); }; r.onload = () => res(String(r.result)); r.onerror = () => rej(r.error); r.readAsText(file); });
+$('bkLoad').addEventListener('change', e => { const f = e.target.files[0]; e.target.value = ''; if (f) restoreBackup(readFileProgress(f)); });
+$('bkRestoreLatest').addEventListener('click', async () => {
+  const b = $('bkRestoreLatest');
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again: replaces this device’s data'; setTimeout(() => { b.dataset.armed = ''; b.textContent = '↺ Restore latest'; }, 4000); return; }
+  b.dataset.armed = ''; b.textContent = '↺ Restore latest';
+  try {
+    const list = (await BK.plugin.listFiles()).files || [];
+    if (!list.length) { $('bkNote').textContent = `No TuneTwin backups in ${BK.folder.name} yet.`; return; }
+    restoreBackup(async onP => { onP(0.2); const r = await BK.plugin.readFile({ name: list[0].name }); onP(1); return r.data; });
+  } catch (e) { $('bkNote').textContent = 'Could not open the backup folder. Choose it again.'; }
+});
+
+// ================= appearance: auto / light / dark =================
+const THEME_PLUGIN = NATIVE && CAP.registerPlugin ? CAP.registerPlugin('TTTheme') : null;
+function themeMode() { return S.settings.theme || 'system'; }
+function themeIsDark() {
+  const m = themeMode();
+  if (m !== 'system') return m === 'dark';
+  return !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+}
+// Rewrites the page's prefers-color-scheme rules so a manual choice wins over the system setting.
+function applyTheme() {
+  const m = themeMode();
+  for (const sh of document.styleSheets) {
+    let rules; try { rules = sh.cssRules; } catch (e) { continue; }
+    for (const r of rules) {
+      if (!r.media) continue;
+      if (r.__tt == null) { if (!/prefers-color-scheme/.test(r.media.mediaText)) { r.__tt = ''; continue; } r.__tt = r.media.mediaText; }
+      if (!r.__tt) continue;
+      const wantsDark = /dark/.test(r.__tt);
+      r.media.mediaText = m === 'system' ? r.__tt : ((m === 'dark') === wantsDark ? 'all' : 'not all');
+    }
+  }
+  document.documentElement.style.colorScheme = m === 'system' ? 'light dark' : m;
+  if (THEME_PLUGIN) THEME_PLUGIN.set({ mode: m }).catch(() => {});
+  const dark = m === 'system' ? !!(window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) : m === 'dark';
+  $('themeBtn').classList.toggle('isdark', dark);
+  $('themeBtn').setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+  segSet('themeSeg', m);
+  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = dark ? '#0a0b10' : '#f3f4f9';
+}
+async function setTheme(m) { S.settings.theme = m; applyTheme(); await saveSettings(); }
+$('themeBtn').addEventListener('click', () => setTheme(themeIsDark() ? 'light' : 'dark'));
+$('themeSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (b) setTheme(b.dataset.v); });
+if (window.matchMedia) { const mq = matchMedia('(prefers-color-scheme: dark)'); const f = () => { if (themeMode() === 'system') applyTheme(); }; mq.addEventListener ? mq.addEventListener('change', f) : mq.addListener(f); }
 
 pickCurrent(); renderAll(); show(route());
 midiInit();
