@@ -6,196 +6,219 @@
 <meta name="color-scheme" content="light dark">
 <title>TuneTwin — How to use it</title>
 <style>
-:root{color-scheme:light dark;--bg:#ffffff;--paper:#f4f6fb;--ink:#16161d;--mute:#5d6273;--line:#d5dcec;--blue:#2b59c3;--soft:#a9b8de;--red:#d92f25}
-@media(prefers-color-scheme:dark){:root{--bg:#14151b;--paper:#1c1e27;--ink:#eceef5;--mute:#a3a8ba;--line:#2f3342;--blue:#7ea2ff;--soft:#4a5578;--red:#ff6b5f}}
+:root{color-scheme:light dark;--bg:#f3f4f9;--paper:#fff;--sunk:#eceef5;--ink:#11131a;--mute:#6a7084;--line:#e1e4ee;--blue:#4b5bd6;--red:#e5484d;
+--shadow:0 1px 2px rgba(17,19,26,.04),0 6px 24px rgba(17,19,26,.07);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0b10;--paper:#15171f;--sunk:#1d2029;--ink:#eef0f7;--mute:#9399ae;--line:#262935;--blue:#8d9cff;--red:#ff6b6b;--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;min-width:0}
-/* keep scrolled content from showing through the status bar / notch */
-body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:1000;pointer-events:none}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:hidden;
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--font);overflow-x:hidden;-webkit-tap-highlight-color:transparent;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-.wrap{max-width:860px;margin:0 auto;padding:clamp(24px,4vw,56px) max(5vw,16px) 64px}
-h1{font-size:clamp(34px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800;text-wrap:balance}
-h2{font-size:26px;line-height:1.15;margin:48px 0 12px;font-weight:800;scroll-margin-top:72px}
-h3{font-size:19px;margin:24px 0 6px}
-p,li{max-width:68ch}.mute{color:var(--mute)}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:60}
 a{color:var(--blue)}
-.cta{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;margin:8px 8px 0 0}
-.cta.alt{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-nav{display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:24px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg)}
-nav a{flex:none;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 12px;border-radius:99px;background:var(--paper)}
-@media(min-width:900px){nav{position:sticky;top:0;z-index:2}}
-ol.steps{list-style:none;counter-reset:s;padding:0;margin:16px 0;display:grid;gap:12px}
-ol.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 16px;max-width:none}
-ol.steps li::before{content:counter(s);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--ink);color:var(--bg);font-weight:800}
-.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
-.box.warn{border-left:4px solid var(--red)}
-table{border-collapse:collapse;width:100%;font-size:16px;margin:12px 0}
-th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:600}
-td.n{text-align:right;white-space:nowrap;font-weight:700}
-.key{display:inline-block;padding:0 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);font-weight:600;font-size:15px;white-space:nowrap}
-.sw{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
-details{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}
+.wrap{max-width:820px;margin:0 auto;padding:12px max(4vw,18px) 64px}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.hero{border-radius:26px;padding:26px;color:#fff;margin:8px 0 18px;background:radial-gradient(120% 140% at 100% 0%,#5b5cf0 0%,#2a2f8f 45%,#141738 100%);box-shadow:0 14px 40px rgba(42,47,143,.3)}
+.hero img{width:60px;height:60px;border-radius:15px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.hero h1{font-size:clamp(30px,6vw,40px);line-height:1.1;margin:14px 0 6px;letter-spacing:-.02em}
+.hero p{margin:0;opacity:.88;max-width:56ch}
+nav{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none;position:sticky;top:env(safe-area-inset-top);background:var(--bg);z-index:5}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;font-size:14px;font-weight:600;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:99px;background:var(--paper);box-shadow:var(--shadow)}
+.card{background:var(--paper);border-radius:22px;padding:22px;box-shadow:var(--shadow);margin-top:18px;scroll-margin-top:calc(env(safe-area-inset-top) + 60px)}
+h2{font-size:24px;line-height:1.2;margin:0 0 10px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+h2 .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:#fff;flex:none}
+h2 .ic svg{width:22px;height:22px}
+h3{font-size:18px;margin:20px 0 6px}
+p,li{max-width:68ch}.mute{color:var(--mute)}
+ul{padding-left:1.2em}li{margin:4px 0}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:14px 0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--sunk);border-radius:16px;padding:12px 14px;max-width:none;margin:0}
+ol.steps li::before{content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#7357ff,#3a8dff);color:#fff;font-weight:800;font-size:15px}
+.key{display:inline-block;padding:0 9px;border-radius:8px;background:var(--sunk);font-weight:650;font-size:15px;white-space:nowrap}
+ol.steps .key,.tip .key,details .key{background:var(--paper);box-shadow:0 1px 2px rgba(17,19,26,.12)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.tile{border-radius:18px;padding:14px;color:#fff;font-weight:700;min-height:92px;display:flex;flex-direction:column;justify-content:space-between}
+.tile span{font-weight:500;font-size:14px;opacity:.9}
+.t1,.ic.t1{background:linear-gradient(140deg,#7357ff,#3a8dff)}.t2,.ic.t2{background:linear-gradient(140deg,#0fae96,#36c873)}
+.t3,.ic.t3{background:linear-gradient(140deg,#ff7a59,#ff4f8b)}.t4,.ic.t4{background:linear-gradient(140deg,#f7a325,#f76b1c)}.t0{background:linear-gradient(140deg,#5b5cf0,#2a2f8f)}
+table{border-collapse:collapse;width:100%;font-size:16px;margin:10px 0}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+.tip{background:var(--sunk);border-radius:14px;padding:12px 16px;margin:14px 0;font-size:16px}
+.tip.warn{border-left:4px solid var(--red)}
+.sw{display:inline-block;width:12px;height:12px;border-radius:4px;vertical-align:-1px;margin-right:4px}
+details{background:var(--sunk);border-radius:14px;padding:12px 16px;margin:10px 0}
 summary{cursor:pointer;font-weight:700;min-height:28px}
 .scroll{overflow-x:auto}
-@media(max-width:600px){body{font-size:16px}table{font-size:14px}}
+@media(max-width:560px){body{font-size:16px}table{font-size:14px}.card{padding:18px}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+</svg>
 <div class="wrap">
-  <p class="mute" style="margin:0 0 6px;font-weight:600">TuneTwin · Guide</p>
-  <h1>How to use TuneTwin</h1>
-  <p>TuneTwin helps you practise with purpose. It times your practice and rewards it with credits. It compares a recording of you with a reference track and shows exactly where your notes or timing drift. Each piece gets a target score and date, and a report you can email to your teacher.</p>
-  <a class="cta" href="index.html">Open TuneTwin</a><a class="cta alt" href="#quick-start">Quick start</a>
+  <a class="back" href="index.html">‹ Back to TuneTwin</a>
+  <div class="hero">
+    <img src="icon-180.png" alt="">
+    <h1>How to use TuneTwin</h1>
+    <p>TuneTwin helps you practise with purpose. Time every minute, earn credits, prepare several pieces for your exam, and record yourself to hear exactly how close you are to the original.</p>
+  </div>
 
   <nav aria-label="Sections">
-    <a href="#quick-start">Quick start</a><a href="#timer">Timer &amp; credits</a><a href="#pieces">Pieces &amp; targets</a>
-    <a href="#takes">Recording a take</a><a href="#results">Reading results</a><a href="#report">Progress report</a>
-    <a href="#email">Emailing a report</a><a href="#instruments">Instruments</a><a href="#data">Your data</a><a href="#tips">Tips</a><a href="#help">Troubleshooting</a>
+    <a href="#start">Getting started</a><a href="#home">Home</a><a href="#learn">Learn a piece</a><a href="#time">Practice time</a>
+    <a href="#pieces">My pieces</a><a href="#credits">Credits</a><a href="#report">Reports</a><a href="#profile">Profile &amp; backup</a><a href="#tips">Tips</a><a href="#help">Help</a>
   </nav>
 
-  <h2 id="quick-start">Quick start</h2>
-  <ol class="steps">
-    <li><div><b>Create a piece.</b> Press <span class="key">+ New piece</span>. Give it a name, choose the instrument (Piano to start), set a target score (85 is a good goal) and a target date. Tick <b>Assigned</b> if your teacher set it.</div></li>
-    <li><div><b>Start the timer.</b> In <b>Practice timer</b>, choose what you’re playing and press <span class="key">▶ Start</span>. Press <span class="key">■ Stop &amp; save</span> when you finish. Your credits update straight away.</div></li>
-    <li><div><b>Add the reference track.</b> Under <b>Record a take</b>, press <span class="key">Upload</span> to choose an audio or video file, or <span class="key">● Record</span> to record it (for example, your teacher playing it).</div></li>
-    <li><div><b>Add your take.</b> Record yourself playing the same music, or upload a recording you made with Voice Memos.</div></li>
-    <li><div><b>Compare.</b> Choose whether you played the whole piece or one section, then press <span class="key">Compare &amp; save</span>. You get a score, a coloured map of where things slipped, and your progress report updates.</div></li>
-  </ol>
-  <div class="box">Until you add your first piece or practice session, the app shows <b>sample data</b> so you can explore it. Nothing in the sample is saved, and it disappears once you start.</div>
+  <section class="card" id="start">
+    <h2>Getting started</h2>
+    <ol class="steps">
+      <li><div><b>Say hello.</b> The first time you open TuneTwin, you can enter your name and email. Tick the box if it’s OK for us to email you in a few months to ask what you think. Or press <span class="key">Skip for now</span>. You can change this later in Profile.</div></li>
+      <li><div><b>Add your first piece.</b> Go to <b>My pieces</b> and tap <span class="key">+ Add a piece</span>. Give it a name, choose what you’re preparing for (such as <b>Exam</b>), and set a target score and date.</div></li>
+      <li><div><b>Practise with the timer.</b> Open <b>Practice time</b>, press <span class="key">▶ Start</span>, and play. Press <span class="key">■ Stop &amp; save</span> when you finish. Credits are added straight away.</div></li>
+      <li><div><b>Record and compare.</b> Open <b>Learn a piece</b>, add the original recording, record yourself, then press <span class="key">Compare &amp; save</span>.</div></li>
+    </ol>
+    <div class="tip">Until you add your own piece or practice, TuneTwin shows <b>sample data</b> (“Twinkle Twinkle”) so you can explore. It isn’t saved and disappears once you start.</div>
+  </section>
 
-  <h3>Get the app</h3>
-  <p><b>iPhone and iPad:</b> install TuneTwin from the App Store. <b>In a web browser:</b> open the website, then on iPhone or iPad tap Share › <b>Add to Home Screen</b>, or on Android tap ⋮ › <b>Add to Home screen</b>.</p>
+  <section class="card" id="home">
+    <h2><span class="ic t0"><svg><use href="#i-home"/></svg></span>The Home screen</h2>
+    <p>Home shows everything at a glance:</p>
+    <ul>
+      <li><b>Preparing now</b> card: the piece you’re working towards, its current score (the ring), target, days left, and whether you’re on track. Tap <span class="key">▶ Practise</span> or <span class="key">● Record a take</span> to jump straight in.</li>
+      <li><b>Four tiles</b>, one for each part of the app:</li>
+    </ul>
+    <div class="tiles">
+      <div class="tile t1">Learn a piece<span>Your last score</span></div>
+      <div class="tile t2">Practice time<span>Today’s minutes and streak</span></div>
+      <div class="tile t3">My pieces<span>How many, and how many for exam</span></div>
+      <div class="tile t4">Credits<span>Credits and hours played</span></div>
+    </div>
+    <p>The <b>tab bar</b> at the bottom takes you to the same places from anywhere. While the timer runs, a green banner on Home shows the time; tap it to go back to the timer.</p>
+    <p>If you play more than one instrument, chips under the greeting switch between them (for example <span class="key">Piano</span>, <span class="key">Guitar</span>, <span class="key">All instruments</span>). Each instrument has its own pieces, time and credits.</p>
+  </section>
 
-  <h2 id="timer">Practice timer and credits</h2>
-  <p>The timer builds discipline: every minute counts towards credits and a daily goal.</p>
-  <ul>
-    <li><span class="key">▶ Start</span> begins timing. <span class="key">❚❚ Pause</span> pauses for a break, and <span class="key">▶ Resume</span> carries on.</li>
-    <li><span class="key">■ Stop &amp; save</span> logs the session. Sessions under a minute aren’t logged.</li>
-    <li><span class="key">Discard</span> throws a session away (tap twice to confirm).</li>
-    <li>If you close the page, the timer keeps running and picks up where it left off when you come back.</li>
-    <li>Forgot to start it? Open <b>Add time I forgot to log</b>, enter the minutes and date, and press <span class="key">Add session</span>. These sessions are marked <i>manual</i> in your log.</li>
-  </ul>
-  <h3>How credits work</h3>
-  <div class="scroll"><table>
-    <thead><tr><th>What you play</th><th>Credit rate</th><th>Example</th></tr></thead>
-    <tbody>
-      <tr><td>★ An <b>assigned</b> piece</td><td>1 credit every <b>10 minutes</b></td><td>60 min = <b>6 credits</b></td></tr>
-      <tr><td>Anything else: a piece that isn’t assigned, free play, improvising</td><td>1 credit every <b>60 minutes</b></td><td>60 min = <b>1 credit</b></td></tr>
-    </tbody>
-  </table></div>
-  <p>Leftover minutes carry over to your next session. For example, two 5-minute sessions on an assigned piece add up to 1 credit. The credits panel shows how many minutes are left until your next credit of each type.</p>
-  <h3>The credits panel</h3>
-  <ul>
-    <li><b>Credits</b>: your total for the instrument you’re viewing.</li>
-    <li><b>Total played</b>, <b>Last 7 days</b>, and <b>Days in a row at goal</b> (your streak).</li>
-    <li><b>Today vs daily goal</b>: change the goal (default 20 min) at the bottom of the panel.</li>
-    <li><b>Practice time, last 14 days</b>: a bar per day. <span class="sw" style="background:var(--blue)"></span>blue = assigned pieces, <span class="sw" style="background:var(--soft)"></span>light = other playing, red dashed line = your daily goal.</li>
-    <li><b>What you played, last 30 days</b>: time per piece, and what share went on assigned pieces.</li>
-  </ul>
+  <section class="card" id="learn">
+    <h2><span class="ic t1"><svg><use href="#i-wave"/></svg></span>Learn a piece: record &amp; compare</h2>
+    <p>Choose the piece at the top, then follow the three steps.</p>
+    <ol class="steps">
+      <li><div><b>Original piece.</b> Press <span class="key">Upload</span> to pick an audio or video file (MP3, M4A, WAV, MP4, MOV, Voice Memos), or <span class="key">● Record</span> to record it, for example your teacher playing. TuneTwin remembers it on this device, so you only add it once.</div></li>
+      <li><div><b>My playing.</b> Press <span class="key">● Record</span> and play, then <span class="key">■ Stop</span>. Or upload a recording you made earlier. Tick <b>Play the original while I record</b> to play along (use headphones).</div></li>
+      <li><div><b>Compare.</b> Choose <b>Whole piece</b> or one section in “This take covers”, then press <span class="key">Compare &amp; save</span>. It takes a few seconds and runs entirely on your device.</div></li>
+    </ol>
+    <h3>Reading your result</h3>
+    <ul>
+      <li><b>Score /100</b>: the overall match (70% notes, 30% timing).</li>
+      <li><b>Notes matched</b>: how much of the time you played the same notes. On piano, chords are compared by their harmony.</li>
+      <li><b>Steady timing</b>: how often your pulse stayed steady. Playing slower while learning is fine: timing is judged against your own average speed.</li>
+      <li><b>Speed vs original</b>: 100% is the original speed; 80% means a bit slower.</li>
+      <li><b>Tuning</b> (violin, voice, guitar, ukulele): in cents, where 100 cents is a semitone. +15¢ is slightly sharp.</li>
+    </ul>
+    <p><b>Your marked take</b> is a strip of blocks, each about one second: <span class="sw" style="background:#4b5bd6"></span>matched, <span class="sw" style="background:#e09b12"></span>close or a timing slip, <span class="sw" style="background:#e5484d"></span>different notes, grey = rest. Tap a block to hear the original and then your version.</p>
+    <p><b>Spots to practise</b> lists the weakest moments with <span class="key">▶ Hear both</span>. <b>Your tempo</b> shows your speed over time: above the shaded band is rushing, below is dragging.</p>
+  </section>
 
-  <h2 id="pieces">Pieces, targets and sections</h2>
-  <p>Press <span class="key">+ New piece</span> to add one, or <span class="key">Edit piece</span> to change the one you’re viewing.</p>
-  <ul>
-    <li><b>Target score</b>: the score you’re aiming for (40–100). 85 means “very close to the reference”.</li>
-    <li><b>Target date</b>: when you want to reach it, for example your next lesson, exam or concert.</li>
-    <li><b>Assigned</b>: tick it if your teacher set the piece. Assigned pieces earn credits six times faster.</li>
-  </ul>
-  <h3>Sections</h3>
-  <p>Split a piece into sections (Intro, Verse, Bars 1–8 and so on) to see which parts need work. Each section has a start and end time <b>in the reference track</b>, written as minutes:seconds (for example <span class="key">0:45</span>).</p>
-  <ul>
-    <li>Press <span class="key">+ Add section</span> and type the name, start and end.</li>
-    <li>Or enter the reference length and a number, and press <span class="key">Split evenly</span>. You can rename the parts afterwards.</li>
-    <li>Leave sections empty to score the piece as a whole.</li>
-  </ul>
-  <p>Tip: play the reference track and note the time where each section starts.</p>
-  <p><b>Deleting a piece</b> also deletes its takes. Your practice time and credits are kept.</p>
+  <section class="card" id="time">
+    <h2><span class="ic t2"><svg><use href="#i-clock"/></svg></span>Practice time</h2>
+    <ul>
+      <li>Choose <b>What are you playing?</b>, then <span class="key">▶ Start</span>. <span class="key">❚❚ Pause</span> for a break, <span class="key">▶ Resume</span> to carry on.</li>
+      <li><span class="key">■ Stop &amp; save</span> logs the session. Sessions under a minute aren’t logged. <span class="key">Discard</span> (tap twice) throws it away.</li>
+      <li>The timer keeps going if you leave the app, and picks up when you come back.</li>
+      <li>Forgot to start it? Open <b>Add time I forgot to log</b>, enter minutes and date, and press <span class="key">Add session</span>. These show as <i>manual</i> in your log.</li>
+    </ul>
+    <p><b>Last 14 days</b> shows a bar per day: dark = assigned pieces, light = other playing, red dashed line = your daily goal. <b>What you played</b> shows time per piece over 30 days. The <b>Practice log</b> lists every session; tap <span class="key">Delete</span> twice to remove a mistake.</p>
+  </section>
 
-  <h2 id="takes">Recording a take</h2>
-  <h3>1 · Reference track</h3>
-  <p>The music you’re trying to match: a recording of your teacher, a backing track, or a performance you like. <span class="key">Upload</span> accepts MP3, M4A, WAV, AAC, and video files such as MP4 and MOV. <span class="key">● Record</span> records it through the microphone. After the first time, the reference is <b>remembered on that device</b> for the piece, so you don’t need to load it again.</p>
-  <h3>2 · Your take</h3>
-  <p>Record yourself, or upload a recording. Tick <b>Play the reference while I record</b> to play along. Use headphones so the reference doesn’t leak into your recording.</p>
-  <h3>3 · What did you play?</h3>
-  <p>Choose <b>Whole piece</b> or a single section. If you choose a section, play only that section. The app compares it with that part of the reference and updates only that section’s score.</p>
-  <p>Press <span class="key">Compare &amp; save</span>. It takes a few seconds. Everything runs on your device, and no audio is uploaded anywhere.</p>
-
-  <h2 id="results">Reading the results</h2>
-  <ul>
-    <li><b>Score /100</b>: the overall match, made of 70% notes and 30% timing.</li>
-    <li><b>Notes &amp; chords matched</b>: how much of the time you played the same notes. On piano, chords are compared by their harmony.</li>
-    <li><b>Steady timing</b>: how often your pulse stayed steady. You can play slower than the reference while learning; timing is judged against <i>your own</i> average speed.</li>
-    <li><b>Speed vs reference</b>: 100% is the reference speed; 80% means you played a bit slower.</li>
-    <li><b>Tuning</b> (ukulele, guitar, violin, voice): in cents, where 100 cents is a semitone. +15¢ means slightly sharp.</li>
-  </ul>
-  <h3>Your marked take</h3>
-  <p>Each block is about one second of the reference. <span class="sw" style="background:var(--blue)"></span>matched, <span class="sw" style="background:#c98400"></span>close or a timing slip, <span class="sw" style="background:var(--red)"></span>different notes, grey = rest. <b>Tap a block</b> to hear the reference, then your version of that spot.</p>
-  <h3>Spots to practise and your tempo</h3>
-  <p>The app lists the worst moments (different notes, rushed or dragged), each with <span class="key">▶ Hear both</span>. The tempo chart shows your speed over time: above the shaded band means rushing, below means dragging.</p>
-
-  <h2 id="report">The progress report</h2>
-  <p>Every piece has its own report at the top of the page.</p>
-  <ul>
-    <li><b>Current estimate</b>: your expected whole-piece score, built from the latest score of each section and weighted by section length.</li>
-    <li><b>Score over time</b>: the blue line is your estimate after each take. Dots are single takes (filled = whole piece, hollow = one section). The red dashed lines are your target score and date. A dotted line projects where you’re heading.</li>
-    <li><b>Sections</b>: the latest score per section, the red tick is the target, and ▲/▼ is the change since your first take.</li>
-  </ul>
-  <h3>What the status means</h3>
-  <div class="scroll"><table>
-    <tbody>
-      <tr><td><b>On track</b></td><td>At your current rate of improvement you’ll reach the target before the target date.</td></tr>
+  <section class="card" id="pieces">
+    <h2><span class="ic t3"><svg><use href="#i-notes"/></svg></span>My pieces</h2>
+    <p>Keep every piece you’re learning here, such as the three pieces for your next exam.</p>
+    <ul>
+      <li><b>Tap a piece card</b> to make it the piece you’re <b>preparing now</b>. Home, the timer and Learn a piece all use it.</li>
+      <li>Each card shows the goal (Exam, Concert, Lesson, Competition), target, number of takes, a progress bar with a red target mark, the status and the current score.</li>
+      <li><span class="key">+ Add a piece</span> creates a new one; <span class="key">✎ Edit this piece</span> changes the selected one.</li>
+    </ul>
+    <h3>Piece settings</h3>
+    <ul>
+      <li><b>Preparing for</b>: Exam, Concert, Lesson, Competition or just learning.</li>
+      <li><b>Target score</b> (40–100): 85 means very close to the original. <b>Target date</b>: your exam or concert day.</li>
+      <li><b>Assigned</b>: tick it if your teacher set the piece. Assigned pieces earn credits six times faster.</li>
+      <li><b>Sections</b> (optional): split the piece into parts such as Intro or Bars 1–8, using start and end times in the original (m:ss). Or enter the length and press <span class="key">Split evenly</span>. You can then record one section at a time.</li>
+    </ul>
+    <h3>The progress report</h3>
+    <p>Below the cards, the selected piece shows its current estimate, days to target, score over time (with a dotted line projecting where you’re heading), the latest score for each section, and category averages.</p>
+    <div class="scroll"><table>
+      <tr><th>Status</th><th>What it means</th></tr>
+      <tr><td><b>On track</b></td><td>At your current rate you’ll reach the target before the date.</td></tr>
       <tr><td><b>Behind</b></td><td>You’ll get there, but after the date. It tells you how many points a week you need.</td></tr>
       <tr><td><b>Target reached</b></td><td>You’re at or above the target. Keep it there, or raise the bar.</td></tr>
-      <tr><td><b>Getting started</b></td><td>You need takes on at least three different days before a finish date can be projected.</td></tr>
+      <tr><td><b>Getting started</b></td><td>Record takes on three different days so a finish date can be projected.</td></tr>
       <tr><td><b>Not improving yet</b></td><td>Scores have been flat. Focus on the weakest section.</td></tr>
-    </tbody>
-  </table></div>
+    </table></div>
+    <div class="tip">Deleting a piece also deletes its takes. Your practice time and credits are kept.</div>
+  </section>
 
-  <h2 id="email">Emailing a progress report</h2>
-  <ol class="steps">
-    <li><div>Type the email addresses in <b>Send to</b>, separated by commas. They’re remembered for next time.</div></li>
-    <li><div>Choose the <b>Period</b>: last 7, 14 or 30 days. The preview shows exactly what will be sent: time practised, credits earned, daily goals met, and each piece’s score, target and status.</div></li>
-    <li><div>Send it. Press <span class="key">Open in my email app</span>; your email app opens with the report filled in, and you press Send there. Or press <span class="key">Share…</span> to send it with Messages, WhatsApp or any other app.</div></li>
-  </ol>
-  <p>Reports are only sent when you press the button. <span class="key">Copy text</span> copies the report so you can paste it into WhatsApp or anywhere else.</p>
+  <section class="card" id="credits">
+    <h2><span class="ic t4"><svg><use href="#i-star"/></svg></span>Credits &amp; medals</h2>
+    <div class="scroll"><table>
+      <tr><th>What you play</th><th>Credit rate</th><th>Example</th></tr>
+      <tr><td>★ An <b>assigned</b> piece</td><td>1 credit every <b>10 minutes</b></td><td>60 min = <b>6 credits</b></td></tr>
+      <tr><td>Anything else (other pieces, free play, improvising)</td><td>1 credit every <b>60 minutes</b></td><td>60 min = <b>1 credit</b></td></tr>
+    </table></div>
+    <p>Leftover minutes carry over, so two 5-minute sessions on an assigned piece make 1 credit. The Credits screen shows your total, hours played, the last 7 days, your <b>streak</b> (days in a row at your goal) and how many minutes until your next credit.</p>
+    <p>Set your <b>daily goal</b> (20 minutes to start) at the bottom of “Progress to your next credit”.</p>
+    <p><b>Hour medals</b> are awarded at 1, 5, 10, 25, 50, 100, 250, 500 and 1000 hours of practice. The next medal shows how far along you are.</p>
+  </section>
 
-  <h2 id="instruments">Instruments</h2>
-  <p>The app starts with Piano. To add another instrument, create a piece and choose Ukulele, Guitar, Violin, Voice or Other. Each instrument gets its own tab at the top, with its own pieces, practice time, credits and reports. <b>All instruments</b> shows everything together.</p>
-  <p>Piano is scored on notes, chords and timing. Single-note instruments (violin, voice, ukulele melodies) also get a <b>tuning</b> score.</p>
+  <section class="card" id="report">
+    <h2>Sending a progress report</h2>
+    <p>At the bottom of <b>My pieces</b>:</p>
+    <ol class="steps">
+      <li><div>Type your teacher’s email (or several, separated by commas). It’s remembered for next time.</div></li>
+      <li><div>Choose the period: last 7, 14 or 30 days. The preview shows exactly what will be sent: time practised, credits earned, goals met, and each piece’s score, target and status.</div></li>
+      <li><div>Press <span class="key">Open in my email app</span> and press Send in Mail. Or <span class="key">Share…</span> to send it with Messages, WhatsApp or any app, or <span class="key">Copy text</span>.</div></li>
+    </ol>
+  </section>
 
-  <h2 id="data">Where your data is kept</h2>
-  <div class="scroll"><table>
-    <thead><tr><th></th><th>iPhone &amp; iPad app</th><th>Website version</th></tr></thead>
-    <tbody>
-      <tr><td>Scores, time, credits</td><td>Saved on this device, included in your iCloud or computer backup</td><td>Saved in <b>this browser only</b></td></tr>
-      <tr><td>Reference tracks</td><td>Remembered on this device</td><td>Remembered in this browser</td></tr>
-      <tr><td>Email</td><td>Opens Mail, or Share to any app</td><td>Opens your email app</td></tr>
-      <tr><td>Record button</td><td>Works (allow the microphone)</td><td>Works (allow the microphone)</td></tr>
-    </tbody>
-  </table></div>
-  <div class="box warn"><b>Back up now and then.</b> Deleting the app deletes its data, and browsers (especially Safari) can clear a website’s data if you don’t visit for a while. Under <b>Practice log</b>, press <span class="key">Download backup</span> and save the file to iCloud Drive or Google Drive. Use <span class="key">Restore backup</span> to bring it back, or to move to a new phone. A restore replaces what’s on the device.</div>
+  <section class="card" id="profile">
+    <h2><span class="ic t0"><svg><use href="#i-user"/></svg></span>Profile, privacy &amp; backup</h2>
+    <p>Tap the round button with your initial (top right).</p>
+    <ul>
+      <li><b>Your details</b>: change your name, email, or whether we may email you for feedback. <span class="key">Remove my details</span> (tap twice) deletes them from TuneTwin’s records.</li>
+      <li><b>Backup</b>: <span class="key">Download backup</span> creates a file you can save to iCloud Drive or Google Drive. <span class="key">Restore backup</span> brings it back, or moves your progress to a new phone. A restore replaces what’s on the device.</li>
+    </ul>
+    <div class="tip warn"><b>Back up now and then.</b> Your pieces, practice and recordings are stored only on this device. Deleting the app deletes them.</div>
+    <p class="mute">All audio analysis happens on your device and recordings are never uploaded. Read the <a href="privacy.html">privacy policy</a>.</p>
+  </section>
 
-  <h2 id="tips">Tips for good comparisons</h2>
-  <ul>
-    <li>Play the <b>same section</b> as the reference, from start to finish. Silence at the start and end is trimmed automatically.</li>
-    <li>Use a <b>quiet room</b>, keep the phone about a metre from the instrument, and play one instrument at a time.</li>
-    <li>Make sure the reference is in the <b>same key</b> as your music.</li>
-    <li>Learning slowly is fine: timing is judged against your own steady pulse. Watch <b>Speed vs reference</b> climb towards 100% over the weeks.</li>
-    <li>Recordings up to 6 minutes work. For long pieces, practise and record by section.</li>
-    <li>Scores are a guide for <b>where to practise</b>, not an exam mark.</li>
-  </ul>
+  <section class="card" id="tips">
+    <h2>Tips for good comparisons</h2>
+    <ul>
+      <li>Play the <b>same section</b> as the original, from start to finish. Silence at the start and end is trimmed automatically.</li>
+      <li>Use a <b>quiet room</b>, keep the phone about a metre from the instrument, and play one instrument at a time.</li>
+      <li>Make sure the original is in the <b>same key</b> as your music.</li>
+      <li>Learning slowly is fine. Watch <b>Speed vs original</b> climb towards 100% over the weeks.</li>
+      <li>Recordings up to 6 minutes work. For long pieces, add sections and record one at a time.</li>
+      <li>Scores show <b>where to practise</b>. They’re a guide, not an exam mark.</li>
+    </ul>
+  </section>
 
-  <h2 id="help">Troubleshooting</h2>
-  <details><summary>The Record button says the microphone is blocked</summary><p>In the app, open <b>Settings › TuneTwin</b> and turn on <b>Microphone</b>. On the website, allow microphone access when your browser asks; if you said no before, change it in the browser’s site settings. You can always record with <b>Voice Memos</b> (iPhone) or any recorder app, then tap ••• › <b>Save to Files</b> and use <span class="key">Upload</span>.</p></details>
-  <details><summary>“Could not read that file”</summary><p>Try an M4A, MP3 or WAV file. Some phone formats (such as AMR) aren’t supported by browsers. Voice Memos files (M4A) work.</p></details>
-  <details><summary>The score seems wrong or very low</summary><p>Check that you played the same section and key as the reference, and that “This take covers” is set correctly. Background music or talking also confuses the comparison.</p></details>
-  <details><summary>My reference track is gone</summary><p>Reference tracks are remembered per device and browser. On a new device, choose the file again once.</p></details>
-  <details><summary>I forgot to stop the timer</summary><p>If a session is over 3 hours, the app asks you to confirm. Press <span class="key">Discard</span> and add the real time with <b>Add time I forgot to log</b>.</p></details>
-  <details><summary>Can I delete a mistake?</summary><p>Yes. Practice sessions and takes each have a <span class="key">Delete</span> button (tap twice to confirm).</p></details>
+  <section class="card" id="help">
+    <h2>Troubleshooting</h2>
+    <details><summary>Record says the microphone is blocked</summary><p>Open <b>Settings › TuneTwin</b> on your iPhone or iPad and turn on <b>Microphone</b>. You can also record in <b>Voice Memos</b>, tap ••• › <b>Save to Files</b>, and use <span class="key">Upload</span>.</p></details>
+    <details><summary>I can’t hear the original</summary><p>Turn up the volume. If headphones are connected, sound goes to them.</p></details>
+    <details><summary>“Could not read that file”</summary><p>Try an M4A, MP3 or WAV file. Some formats (such as AMR) aren’t supported. Voice Memos files work.</p></details>
+    <details><summary>The score seems wrong or very low</summary><p>Check you played the same section and key as the original, and that “This take covers” is set correctly. Background music or talking also confuses the comparison.</p></details>
+    <details><summary>My original recording is gone</summary><p>Originals are remembered per device. On a new device, add the file again once.</p></details>
+    <details><summary>I forgot to stop the timer</summary><p>Sessions over 3 hours ask you to confirm. Press <span class="key">Discard</span> and add the real time with <b>Add time I forgot to log</b>.</p></details>
+    <details><summary>Can I delete a mistake?</summary><p>Yes. Practice sessions and takes each have a <span class="key">Delete</span> button (tap twice to confirm).</p></details>
+    <p style="margin-top:16px">Still stuck, or have an idea? Email <a href="mailto:vjain143@gmail.com?subject=TuneTwin%20help">vjain143@gmail.com</a>.</p>
+  </section>
 
-  <p class="mute" style="margin-top:48px">Privacy: all audio analysis happens on your device. No recordings are uploaded.</p>
-  <a class="cta" href="index.html">Back to TuneTwin</a>
+  <p style="text-align:center;margin-top:28px"><a class="back" href="index.html">‹ Back to TuneTwin</a></p>
 </div>
 </body>
 </html>
