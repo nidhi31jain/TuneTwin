@@ -322,6 +322,7 @@ textarea{font:16px var(--font);border:1px solid var(--line);border-radius:12px;b
 @keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
 .tunote.win{animation:winpop .6s ease}@keyframes winpop{40%{transform:scale(1.25);color:var(--green)}}
 .hidden{display:none!important}
+body.no-gems .gems-ui{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
 @media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 @media(max-width:600px){.cats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) 2.6em 3.2em;font-size:14px}.bar.wide{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em}
@@ -380,7 +381,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <!-- ===================== HOME ===================== -->
 <section class="screen" data-screen="home">
   <div class="today-date" id="todayDate"></div>
-  <div class="row" style="justify-content:space-between;align-items:flex-end"><h1 class="hello" id="hello">Hello</h1><button class="gempill" data-go="credits" aria-label="Gems">💎 <b id="gemCount">0</b></button></div>
+  <div class="row" style="justify-content:space-between;align-items:flex-end"><h1 class="hello" id="hello">Hello</h1><button class="gempill gems-ui" data-go="credits" aria-label="Gems">💎 <b id="gemCount">0</b></button></div>
   <div class="chips" id="insts" role="tablist" aria-label="Instrument"></div>
   <div class="notice" id="saveNote"></div>
   <div class="sample hidden" id="sampleNote">You’re looking at <b>sample data</b> so you can see how everything works. Nothing here is saved. Add your first piece or start the timer to begin your own record.</div>
@@ -617,7 +618,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div class="row small mute" style="margin-top:16px">Daily goal <input type="number" id="goalIn" min="5" max="240" step="5" style="width:6em" aria-label="Daily goal in minutes"> min</div>
     </div>
   </div>
-  <div class="panel sec" id="gemsPanel">
+  <div class="panel sec gems-ui" id="gemsPanel">
     <h2>💎 Gems</h2>
     <div class="creditBig gem" id="gTotal">0<small>gems</small></div>
     <div class="small mute" id="gWeek" style="margin-top:6px"></div>
@@ -705,7 +706,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div class="big" id="nqFinal" style="margin-top:6px">0</div>
       <div id="nqFinalTxt" style="font-weight:600"></div>
       <div id="nqFinalSpeed" class="small" style="margin-top:4px"></div>
-      <div id="nqFinalGems" style="margin-top:8px;font-weight:700;color:#7c4dff"></div>
+      <div id="nqFinalGems" class="gems-ui" style="margin-top:8px;font-weight:700;color:#7c4dff"></div>
       <h3 style="margin-top:16px">Notes to review</h3>
       <div id="nqMissed" class="small"></div>
       <div class="row" style="margin-top:16px"><button class="go" id="nqAgain">▶ Play again</button><button id="nqSettings">Change settings</button></div>
@@ -882,6 +883,16 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   </div>
 </div>
 
+<!-- new version available -->
+<div class="sheet hidden" id="updateBand" style="z-index:95">
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="updTitle">
+    <h2 id="updTitle" style="margin:0">A new version is available</h2>
+    <p class="small" id="updText" style="margin:8px 0 0"></p>
+    <ul class="small" id="updNotes" style="margin:10px 0 0;padding-left:1.2em"></ul>
+    <p class="small mute" style="margin:10px 0 0">Your pieces, practice history, credits and recordings are kept.</p>
+    <div class="row" style="margin-top:16px"><button class="go" id="updNow">Update now</button><button id="updLater">Later</button></div>
+  </div>
+</div>
 <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 <div class="tour hidden" id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
   <div class="tourspot" id="tourSpot"></div>
@@ -1151,6 +1162,14 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // ================= app config =================
 const APP_VERSION = '1.0.0', APP_BUILD = '1';
+// Feature flags: switch features on or off in one place. Turning a feature off only hides it;
+// the user's data is kept, so turning it back on restores everything (e.g. gems already earned).
+const FEATURES = {
+  gems: true, // 💎 gems for the tools (Note Quest, ear training, tuner, metronome)
+};
+// Where the app checks for a newer version on start (www/version.json, published by GitHub Pages).
+// See docs/RELEASING.md before changing the version.
+const UPDATE_URL = 'https://nidhi31jain.github.io/TuneTwin/version.json';
 // Where feedback emails go. Set it with: npm run set-support -- you@example.com (or edit this line).
 const SUPPORT_EMAIL = '';
 // Google Apps Script web-app URL that appends sign-ups to your Google Sheet.
@@ -1205,7 +1224,7 @@ const saveSettings = () => writeDoc('settings', S.settings);
 async function deletePiece(pid) { S.pieces = S.pieces.filter(p => p.id !== pid); delete S.takes[pid]; await removeDoc('p-' + pid); await removeDoc('t-' + pid); }
 function useLocal(why) { S.mode = 'local'; lsLoad(); note(why); afterLoad(); }
 let loadedOnce = false;
-function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); syncSignup(); if (S.settings.welcomeDone || S.settings.profile) maybeTour(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
+function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); setTimeout(checkForUpdate, 1500); syncSignup(); if (S.settings.welcomeDone || S.settings.profile) maybeTour(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
 async function initStore() {
   if (NATIVE && FS) {
     S.mode = 'local';
@@ -3039,7 +3058,7 @@ function certSvg(d, icon) {
     [pct + '%', 'On assigned pieces', fmtMin(d.am) + ' assigned', '#ff4f8b'],
     [String(d.exams.length), 'Mock exams', d.examBest >= 0 ? `best ${d.examBest}` : 'none yet', '#2a2f8f'],
     [`${d.onTrack} of ${d.pieces.length}`, 'Pieces on track', `${d.reached} at target`, '#21a87a'],
-    [d.gems + ' 💎', 'Gems earned', `${d.gemsAll} in total`, '#7c4dff'],
+    ...(FEATURES.gems ? [[d.gems + ' 💎', 'Gems earned', `${d.gemsAll} in total`, '#7c4dff']] : []),
     [fmtMin(d.nqSecs / 60), 'Note Quest', `${d.nqRounds} round${d.nqRounds === 1 ? '' : 's'}`, '#4b5bd6'],
     [d.nqAcc == null ? '–' : d.nqAcc + '%', 'Note-reading accuracy', d.nqSpeed ? `${d.nqSpeed.toFixed(1)} s per note` : 'no rounds yet', '#21a87a'],
     [d.earAvg == null ? '–' : d.earAvg + '/10', 'Ear training', `${d.earRounds} round${d.earRounds === 1 ? '' : 's'} · ${fmtMin(d.toolSecs / 60)} on tools`, '#ff6b4a']
@@ -3579,6 +3598,35 @@ $('fbSend').addEventListener('click', async () => {
 const WHATS_NEW = ['Home dashboard with tiles, mock exam and progress report', 'Learn a piece: original from a file, a recording or a YouTube/Vimeo video; record and compare', 'Music notes written out by on-device AI, with note values and a moving bar line', 'Loop any section, slow the original down without changing pitch, metronome', 'Mock exam mode with a result sheet', 'Progress report certificate: share or export as PDF', 'Tools: tuner, Note Quest note-reading game, ear training and metronome', 'Practice logged while recording or listening; credits and hour medals', 'Guided tour, feedback and settings'];
 $('whatsNew').innerHTML = WHATS_NEW.map(t => `<li>${esc(t)}</li>`).join('');
 $('homeVer').textContent = `TuneTwin ${APP_VERSION} (build ${APP_BUILD})`;
+document.body.classList.toggle('no-gems', !FEATURES.gems);
+
+// ================= update check =================
+// On start, read version.json. If it lists a newer build, show a popup asking to update:
+// the web version reloads to get the new files; the app opens its App Store / Google Play page.
+// Data lives on the device (app Library folder / browser storage), so updating keeps everything.
+async function checkForUpdate() {
+  if (navigator.onLine === false) return;
+  try {
+    const r = await fetch((NATIVE ? UPDATE_URL : 'version.json') + '?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    const v = await r.json();
+    if (!v || !(Number(v.build) > Number(APP_BUILD))) return;
+    const p = platformName(), storeUrl = p === 'ios' ? v.iosUrl : p === 'android' ? v.androidUrl : '';
+    if (NATIVE && !storeUrl) return; // the new build isn't in the store yet
+    showUpdate(v, storeUrl, !!v.minBuild && Number(APP_BUILD) < Number(v.minBuild));
+  } catch (e) { /* offline or no version file: skip quietly */ }
+}
+function showUpdate(v, storeUrl, force) {
+  const store = platformName() === 'ios' ? 'the App Store' : 'Google Play', notes = Array.isArray(v.notes) ? v.notes : [];
+  $('updTitle').textContent = `TuneTwin ${v.version || ''} is available`;
+  $('updText').textContent = `You have version ${APP_VERSION}. ` + (NATIVE ? `Update from ${store} to get the latest features and fixes.` : 'Reload to get the latest features and fixes.');
+  $('updNotes').innerHTML = notes.map(t => `<li>${esc(t)}</li>`).join('');
+  $('updNotes').classList.toggle('hidden', !notes.length);
+  $('updLater').classList.toggle('hidden', force); // a required update can't be skipped
+  $('updNow').onclick = () => { if (storeUrl) window.open(storeUrl, '_blank'); else location.replace(location.pathname + '?v=' + encodeURIComponent(v.build)); };
+  $('updateBand').classList.remove('hidden');
+}
+$('updLater').addEventListener('click', () => $('updateBand').classList.add('hidden'));
 
 // ================= guided tour =================
 const TOUR = [
@@ -3628,7 +3676,7 @@ function gemTotal(from) { return gemsList().filter(g => !from || new Date(g.at).
 function toolLog() { return S.settings.toolLog || []; }
 function logTool(e) { const l = S.settings.toolLog = toolLog(); l.push(Object.assign({ at: new Date().toISOString() }, e)); if (l.length > 2000) l.splice(0, l.length - 2000); }
 function awardGems(n, why, tool) {
-  if (n <= 0) return;
+  if (!FEATURES.gems || n <= 0) return;
   const g = S.settings.gems = gemsList(); g.push({ at: new Date().toISOString(), n, why, tool }); if (g.length > 1500) g.splice(0, g.length - 1500);
   toast(`+${n} 💎 ${why}`); renderGemPill();
 }
@@ -3660,7 +3708,7 @@ function nqStats() {
 function renderNqStats() {
   const st = nqStats();
   if (!st.rounds) { $('nqStats').innerHTML = '<p class="small mute">Play a round to see your time, accuracy and speed here.</p>'; return; }
-  const k = [[fmtMin(st.secs / 60), 'Time played'], [st.rounds, 'Rounds'], [st.acc + '%', 'Accuracy'], [st.avgS ? st.avgS.toFixed(1) + ' s' : '–', 'Per note'], [st.gems + ' 💎', 'Gems earned']];
+  const k = [[fmtMin(st.secs / 60), 'Time played'], [st.rounds, 'Rounds'], [st.acc + '%', 'Accuracy'], [st.avgS ? st.avgS.toFixed(1) + ' s' : '–', 'Per note']].concat(FEATURES.gems ? [[st.gems + ' 💎', 'Gems earned']] : []);
   let html = `<div class="cats" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr));margin-top:6px">${k.map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>`;
   // speed vs accuracy over recent rounds
   const R = st.recent, W = 520, H = 170, L = 34, Rr = 40, T = 14, B = 26, n = R.length;
