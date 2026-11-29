@@ -11,195 +11,519 @@
 <title>TuneTwin</title>
 <script src="capacitor.js"></script>
 <style>
-/* VOICE: a calm, encouraging music teacher — precise but kind, a little bit of reward.
-   IDEA: a practice notebook: staff paper, a stopwatch on the music stand, blue ink for what matched, red pen for the target.
-   PICTURE: the big running clock beside the credits tally, then the progress chart climbing to the target line.
-   COLOUR and TYPE: paper white, ink black, staff blue, one red pen accent; Figtree throughout.
-   LAYOUT: instrument chips, today (timer + credits), practice time, pieces + report, record a take, send report, logs. */
+/* TuneTwin — app shell design.
+   Home dashboard with four gradient tiles, an iOS-style tab bar, cards with soft shadows,
+   system fonts (SF Pro on Apple devices), light and dark themes. Works back to iOS 15 WebKit. */
 :root{color-scheme:light dark;
---bg:#ffffff;--paper:#f4f6fb;--ink:#16161d;--mute:#5d6273;--line:#d5dcec;--blue:#2b59c3;
---soft:#a9b8de;--red:#d92f25;--amber:#c98400;
---blue-bg:rgba(43,89,195,.15);--amber-bg:rgba(201,132,0,.18);--red-bg:rgba(217,47,37,.14);
---font:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
-@media(prefers-color-scheme:dark){:root{--bg:#14151b;--paper:#1c1e27;--ink:#eceef5;--mute:#a3a8ba;--line:#2f3342;--blue:#7ea2ff;
---soft:#4a5578;--red:#ff6b5f;--amber:#f2b53a;--blue-bg:rgba(126,162,255,.15);--amber-bg:rgba(242,181,58,.18);--red-bg:rgba(255,107,95,.14)}}
+--bg:#f3f4f9;--paper:#ffffff;--sunk:#eceef5;--ink:#11131a;--mute:#6a7084;--line:#e1e4ee;
+--blue:#4b5bd6;--soft:#b8c1f2;--red:#e5484d;--amber:#e09b12;--green:#21a87a;
+--blue-bg:rgba(75,91,214,.12);--amber-bg:rgba(224,155,18,.16);--red-bg:rgba(229,72,77,.12);--green-bg:rgba(33,168,122,.14);
+--shadow:0 1px 2px rgba(17,19,26,.04),0 6px 24px rgba(17,19,26,.07);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,system-ui,sans-serif;
+--round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+--tab:64px}
+@media(prefers-color-scheme:dark){:root{--bg:#0a0b10;--paper:#15171f;--sunk:#1d2029;--ink:#eef0f7;--mute:#9399ae;--line:#262935;
+--blue:#8d9cff;--soft:#414b8a;--red:#ff6b6b;--amber:#f5bf4f;--green:#4fd1a0;
+--blue-bg:rgba(141,156,255,.14);--amber-bg:rgba(245,191,79,.16);--red-bg:rgba(255,107,107,.14);--green-bg:rgba(79,209,160,.14);
+--shadow:0 1px 2px rgba(0,0,0,.4),0 8px 28px rgba(0,0,0,.35)}}
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:hidden;-webkit-tap-highlight-color:transparent;
-padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--font);overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) calc(var(--tab) + env(safe-area-inset-bottom) + 16px) env(safe-area-inset-left)}
 @supports(overflow:clip){body{overflow-x:clip}}
-.band{padding:clamp(18px,3vw,36px) max(5vw,16px);max-width:1240px;margin:0 auto}
-.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;border-radius:11px;flex:none}
-.band+.band{padding-top:6px}
-h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
-h2{font-size:22px;margin:0 0 10px;font-weight:800}h3{font-size:17px;margin:0 0 4px}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:60;pointer-events:none}
+a{color:var(--blue)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(30px,5vw,40px);line-height:1.1;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:21px;margin:0 0 12px;font-weight:750;letter-spacing:-.01em}h3{font-size:16px;margin:0 0 4px;font-weight:700}
 p{margin:0 0 10px;max-width:68ch}.mute{color:var(--mute)}.small{font-size:14px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-button,.btn{font:600 15px var(--font);-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;position:relative}
+.stack-v{display:grid;gap:16px}
+/* ---------- app bar ---------- */
+.appbar{position:sticky;top:env(safe-area-inset-top);z-index:50;background:var(--bg);background:rgba(243,244,249,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px)}
+@media(prefers-color-scheme:dark){.appbar{background:rgba(10,11,16,.84)}}
+.appbar .wrap{display:flex;align-items:center;gap:10px;height:56px}
+.appbar .ttl{flex:1;font-weight:750;font-size:18px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brandmark{width:32px;height:32px;border-radius:9px;flex:none}
+.iconbtn{min-height:40px;min-width:40px;padding:0 10px;border:0;background:transparent;color:var(--blue);font:600 17px var(--font);display:inline-flex;align-items:center;gap:2px;cursor:pointer;border-radius:12px}
+.avatar{width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;font:700 15px var(--font);color:#fff;background:linear-gradient(135deg,#6a5cff,#3aa0ff);cursor:pointer;flex:none}
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:0 env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+background:rgba(255,255,255,.88);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.tabbar{background:rgba(21,23,31,.88)}}
+.tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:var(--tab)}
+.tabbar button{border:0;background:transparent;color:var(--mute);font:600 11px var(--font);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;min-height:0;padding:0}
+.tabbar button svg{width:25px;height:25px}
+.tabbar button.on{color:var(--blue)}
+/* ---------- screens ---------- */
+.screen{padding-top:8px;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.sec{margin-top:22px}
+.lead{font-size:15px;color:var(--mute);margin:-4px 0 14px}
+/* ---------- controls ---------- */
+button,.btn{font:600 15px var(--font);min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;position:relative;-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;transition:transform .12s ease,opacity .12s}
+button:active,.btn:active{transform:scale(.97)}
 button:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 .btn input{position:absolute;width:1px;height:1px;opacity:0}
 .primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.go{background:var(--blue);color:#fff;border-color:var(--blue);font-size:17px;padding:0 26px}
-.danger{color:var(--red);border-color:var(--red)}
+.go{background:linear-gradient(135deg,#5b5cf0,#3a8dff);color:#fff;border:0;font-size:17px;padding:0 26px;box-shadow:0 6px 18px rgba(75,91,214,.35)}
+.danger{color:var(--red);border-color:var(--red);background:transparent}
+.link{border:0;background:transparent;color:var(--blue);padding:0 8px}
 .rec{border-color:var(--red);color:var(--red)}.rec.on{background:var(--red);color:#fff}
-input[type=text],input[type=number],input[type=date],input[type=email],select,textarea{font:16px var(--font);min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
-label.chk input{width:20px;height:20px;flex:none}
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea{font:16px var(--font);min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:12px;background:var(--sunk);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--mute) 50%),linear-gradient(135deg,var(--mute) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+label.f{display:grid;gap:5px;font-size:14px;color:var(--mute);font-weight:500}
+label.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+label.chk input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 .notice{font-size:14px;color:var(--mute);margin-top:8px;min-height:20px}.notice.err{color:var(--red)}
-.chips,.pieces{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
-.chips button,.pieces button{flex:none}.chips button.cur,.pieces button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
-.chip.star{color:var(--blue);border-color:var(--blue)}
-.sample{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:10px}
-.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
-.today{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
-.clock{font-size:clamp(56px,9vw,92px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:12px 0 6px}
-.clock.run{color:var(--blue)}
+.chips,.pchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:36px;border-radius:99px;padding:0 16px;font-size:14px}
+.chips button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--sunk);color:var(--mute);white-space:nowrap}
+.chip.star{color:var(--blue);background:var(--blue-bg)}
+.chip.goal{color:#c2410c;background:rgba(255,122,89,.15)}
+@media(prefers-color-scheme:dark){.chip.goal{color:#ffab91}}
+.sample{background:var(--blue-bg);border-radius:14px;padding:12px 16px;font-size:14px;margin-top:12px}
+.panel{background:var(--paper);border-radius:22px;padding:20px;box-shadow:var(--shadow)}
+.panel+.panel{margin-top:16px}
+/* ---------- home ---------- */
+.hello{margin:6px 0 2px}.today-date{color:var(--mute);font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+.hero{margin-top:16px;border-radius:26px;padding:22px;color:#fff;background:radial-gradient(120% 140% at 100% 0%,#5b5cf0 0%,#2a2f8f 45%,#141738 100%);box-shadow:0 14px 40px rgba(42,47,143,.35);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;overflow:hidden;position:relative}
+.hero .eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.hero h2{color:#fff;font-size:clamp(22px,4vw,30px);margin:4px 0 6px;line-height:1.15}
+.hero .meta{opacity:.85;font-size:14px}
+.hero .row{margin-top:14px}
+.hero button{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);color:#fff}
+.hero button.solid{background:#fff;color:#2a2f8f;border-color:#fff}
+.ring{width:112px;height:112px;position:relative;flex:none}.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;place-items:center;font:800 32px var(--round);line-height:1}
+.ring b small{display:block;font-size:11px;font-weight:600;opacity:.8;text-align:center;margin-top:2px}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+@media(min-width:820px){.tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tile{position:relative;border:0;border-radius:24px;padding:18px;min-height:172px;color:#fff;text-align:left;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;overflow:hidden;box-shadow:0 10px 26px rgba(17,19,26,.14)}
+.tile::after{content:"";position:absolute;width:160px;height:160px;border-radius:50%;right:-50px;top:-60px;background:rgba(255,255,255,.14)}
+.tile .ic{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.22);display:grid;place-items:center}
+.tile .ic svg{width:24px;height:24px}
+.tile .tbig{display:block;font:800 30px var(--round);line-height:1;margin-top:10px;letter-spacing:-.02em}
+.tile .nm{font-size:17px;font-weight:750;margin-top:6px}
+.tile .sub{font-size:13px;opacity:.88;margin-top:2px;font-weight:500}
+.t-learn{background:linear-gradient(140deg,#7357ff,#3a8dff)}
+.t-time{background:linear-gradient(140deg,#0fae96,#36c873)}
+.t-pieces{background:linear-gradient(140deg,#ff7a59,#ff4f8b)}
+.t-credits{background:linear-gradient(140deg,#f7a325,#f76b1c)}
+.banner{margin-top:14px;display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:18px;padding:14px 16px;background:var(--green-bg);color:var(--green);font-weight:650;text-align:left;justify-content:flex-start}
+.banner .dot{width:10px;height:10px;border-radius:50%;background:var(--green);flex:none;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.banner .clk{margin-left:auto;font:800 18px var(--round);font-variant-numeric:tabular-nums}
+/* ---------- timer & credits ---------- */
+.today{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.clock{font:800 clamp(60px,12vw,96px)/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.03em;margin:16px 0 8px}
+.clock.run{background:linear-gradient(135deg,#0fae96,#36c873);-webkit-background-clip:text;background-clip:text;color:transparent}
 .earn{font-size:15px;min-height:24px}
-.creditBig{font-size:clamp(56px,8vw,80px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
-.creditBig small{font-size:20px;color:var(--mute);font-weight:600;margin-left:6px}
-.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
-.kpi{border-top:3px solid var(--line);padding-top:8px}.kpi b{display:block;font-size:28px;line-height:1.1;white-space:nowrap}.kpi span{font-size:14px;color:var(--mute)}
-.meter{margin-top:12px}.meter .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
-.meter .lab b{color:var(--ink);font-weight:600}
-.track{position:relative;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;margin-top:4px;overflow:visible}
+.creditBig{font:800 clamp(60px,10vw,88px)/1 var(--round);font-variant-numeric:tabular-nums;letter-spacing:-.03em;background:linear-gradient(135deg,#f7a325,#f76b1c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.creditBig small{font:600 18px var(--font);color:var(--mute);-webkit-text-fill-color:var(--mute);margin-left:8px;letter-spacing:0}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.kpi{background:var(--sunk);border-radius:14px;padding:12px}.kpi b{display:block;font:800 24px/1.1 var(--round);white-space:nowrap}.kpi span{font-size:13px;color:var(--mute)}
+.meter{margin-top:14px}.meter .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.meter .lab b{color:var(--ink);font-weight:650}
+.track{position:relative;height:10px;background:var(--sunk);border-radius:99px;margin-top:6px;overflow:visible}
 .track i{position:absolute;top:0;bottom:0;left:0;border-radius:99px}
-.track em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--red)}
+.track em{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:var(--red)}
+.milestones{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-top:6px}
+.badge{border-radius:18px;padding:14px 8px;text-align:center;background:var(--sunk);color:var(--mute)}
+.badge .medal{width:52px;height:52px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;font:800 17px var(--round);background:var(--line);color:var(--mute)}
+.badge.got{background:var(--paper);box-shadow:var(--shadow);color:var(--ink)}
+.badge.got .medal{background:linear-gradient(135deg,#ffd36a,#f7a325);color:#5a3500;box-shadow:0 4px 12px rgba(247,163,37,.4)}
+.badge.next .medal{background:conic-gradient(var(--blue) var(--p,0%),var(--line) 0);color:var(--ink);position:relative}
+.badge.next .medal span{position:absolute;top:5px;left:5px;right:5px;bottom:5px;border-radius:50%;background:var(--sunk);display:grid;place-items:center}
+.badge small{font-size:12px;font-weight:600}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.rule{border-radius:16px;padding:14px;background:var(--sunk)}.rule b{font:800 22px var(--round);display:block}
+/* ---------- charts & bars ---------- */
 .head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:18px}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.status{display:inline-block;font-weight:700;padding:4px 12px;border-radius:99px;font-size:15px;margin-top:6px}
-.st-good{background:var(--blue-bg);color:var(--blue)}
-.st-warn{background:var(--amber-bg);color:var(--amber)}
-.st-bad{background:var(--red-bg);color:var(--red)}
-.st-none{background:var(--paper);color:var(--mute)}
-.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
-.fig{position:relative;min-height:290px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.status{display:inline-block;font-weight:700;padding:4px 12px;border-radius:99px;font-size:14px;margin-top:6px}
+.st-good{background:var(--blue-bg);color:var(--blue)}.st-warn{background:var(--amber-bg);color:var(--amber)}.st-bad{background:var(--red-bg);color:var(--red)}.st-none{background:var(--sunk);color:var(--mute)}
+.hero .status{background:rgba(255,255,255,.18);color:#fff}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:16px}
+.fig{position:relative;min-height:280px;background:var(--paper);border-radius:16px}
+.panel .fig{background:var(--sunk)}
 .fig.short{min-height:200px}.fig>svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
 .bars{display:grid;gap:12px}
 .bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.4em 3.6em;gap:10px;align-items:center;font-size:15px}
 .bar.wide{grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.4em}
 .bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bar .track{margin:0;height:14px;background:var(--paper)}
+.bar .track{margin:0;height:12px}
 .num{text-align:right;font-weight:700;white-space:nowrap}.chg{text-align:right;font-size:14px;white-space:nowrap}
-.up{color:var(--blue)}.down{color:var(--red)}
-.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
-.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:8px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.up{color:var(--green)}.down{color:var(--red)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
+/* ---------- pieces ---------- */
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pcard{display:block;width:100%;text-align:left;border:2px solid transparent;border-radius:20px;padding:16px;background:var(--paper);box-shadow:var(--shadow);min-height:0;font-weight:400}
+.pcard.cur{border-color:var(--blue)}
+.pcard .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pcard .tt{font-size:17px;font-weight:750;line-height:1.25}
+.pcard .mt{font-size:13px;color:var(--mute);margin:4px 0 12px}
+.pcard .ft{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.pcard .sc{font:800 26px var(--round)}
+.pcard .now{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--blue);padding:3px 8px;border-radius:99px;margin-bottom:8px}
+.addcard{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:150px;border:2px dashed var(--line);background:transparent;box-shadow:none;color:var(--mute);border-radius:20px;font-size:16px}
+.addcard b{font-size:34px;line-height:1;color:var(--blue)}
+/* bottom sheet editor */
+.sheet{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;background:rgba(10,11,16,.45);display:flex;align-items:flex-end;justify-content:center;padding-top:env(safe-area-inset-top)}
+.sheet>.panel{width:100%;max-width:720px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:22px max(20px,env(safe-area-inset-right)) calc(22px + env(safe-area-inset-bottom));animation:up .28s ease}
+@media(min-width:760px){.sheet{align-items:center}.sheet>.panel{border-radius:26px}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.editor{display:grid;gap:14px}
+.ef{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ef .full{grid-column:1/-1}
+.secrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+/* ---------- learn / compare ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.step{background:var(--sunk);border-radius:18px;padding:16px}
+.step .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#7357ff,#3a8dff);color:#fff;font-weight:800;font-size:14px;margin-bottom:8px}
 .fname{font-size:14px;color:var(--mute);overflow-wrap:anywhere;min-height:22px}
 .result{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
-.big{font-size:clamp(60px,9vw,88px);font-weight:800;line-height:1}.big small{font-size:26px;color:var(--mute);font-weight:600}
-.strip{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:6px 0 4px;background:var(--paper);border:1px solid var(--line)}
-.strip div{flex:1 1 0;border-right:1px solid var(--bg);cursor:pointer}
+.big{font:800 clamp(64px,10vw,92px)/1 var(--round);background:linear-gradient(135deg,#7357ff,#3a8dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.big small{font-size:26px;-webkit-text-fill-color:var(--mute);font-weight:600}
+.strip{display:flex;height:48px;border-radius:12px;overflow:hidden;margin:8px 0 4px;background:var(--sunk)}
+.strip div{flex:1 1 0;border-right:1px solid var(--paper);cursor:pointer}
 .strip div:hover,.strip div.sel{outline:2px solid var(--ink);outline-offset:-2px}
 .moments{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.moments li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-left:4px solid var(--red);background:var(--paper);padding:10px 12px;border-radius:0 10px 10px 0}
+.moments li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-left:4px solid var(--red);background:var(--sunk);padding:10px 12px;border-radius:0 12px 12px 0}
 .moments li.t{border-left-color:var(--amber)}.when{font-weight:700;white-space:nowrap}
+/* ---------- tables ---------- */
 table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}td.n,th.n{text-align:right;white-space:nowrap}
-.editor{display:grid;gap:14px}
-.ef{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px}
-.secrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
-.preview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:14px;max-height:340px;overflow:auto;margin:0}
+th,td{text-align:left;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:middle}th{font-size:13px;color:var(--mute);font-weight:600}td.n,th.n{text-align:right;white-space:nowrap}
+td button{min-height:34px;font-size:13px;padding:0 10px}
+.preview{background:var(--sunk);border-radius:14px;padding:14px;white-space:pre-wrap;font-size:13px;max-height:340px;overflow:auto;margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .mailgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+/* ---------- welcome ---------- */
+.welcome{position:fixed;top:0;left:0;right:0;bottom:0;z-index:90;overflow:auto;background:radial-gradient(130% 90% at 100% 0%,#5b5cf0 0%,#2a2f8f 40%,#0d0f26 100%);color:#fff;
+padding:calc(env(safe-area-inset-top) + 28px) max(22px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 28px) max(22px,env(safe-area-inset-left))}
+.welcome .in{max-width:460px;margin:0 auto;display:grid;gap:14px}
+.welcome .logo{width:84px;height:84px;border-radius:22px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.welcome h1{color:#fff;font-size:34px;margin:8px 0 0}
+.welcome p{opacity:.85;margin:0}
+.feat{display:grid;gap:10px;margin:6px 0 4px;padding:0;list-style:none}
+.feat li{display:flex;gap:12px;align-items:center;font-weight:600}
+.feat li i{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-style:normal;flex:none}
+.welcome label.f{color:rgba(255,255,255,.8)}
+.welcome input[type=text],.welcome input[type=email]{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.25);color:#fff}
+.welcome input::placeholder{color:rgba(255,255,255,.5)}
+.welcome label.chk{color:rgba(255,255,255,.88);align-items:flex-start}
+.welcome .go{width:100%;min-height:54px;background:#fff;color:#2a2f8f;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.welcome .link{color:#fff;opacity:.8;width:100%}
+.welcome .fine{font-size:12px;opacity:.65;text-align:center}
+.welcome .fine a{color:#fff}
+.welcome .notice{color:#ffd1d1}
 .hidden{display:none!important}
-@media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.slots{grid-template-columns:1fr}.ef{grid-template-columns:repeat(2,minmax(0,1fr))}.ef label:first-child{grid-column:1/-1}}
+.no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
+@media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
 @media(max-width:600px){.cats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) 2.6em 3.2em;font-size:14px}.bar.wide{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em}
-table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-top:10px;padding-bottom:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-left:8em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em}.stack td:empty{display:none}}
-/* iOS 14.0-14.4 has no flexbox gap: fall back to margins */
-.no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .pieces>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
+.hero{grid-template-columns:1fr}.hero .ring{position:absolute;right:16px;top:16px;width:84px;height:84px}.hero .ring b{font-size:24px}.hero h2{padding-right:92px}.hero .eyebrow{padding-right:92px}
+.tile{min-height:156px;padding:16px}.tile .tbig{font-size:26px}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-top:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-left:8em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em;color:var(--mute)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:no-preference){.track i{transition:width .5s ease}}
+@media(prefers-reduced-motion:reduce){.screen,.sheet>.panel{animation:none}}
 </style>
 <script>(function(){var d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute";d.appendChild(document.createElement("div"));d.appendChild(document.createElement("div"));document.documentElement.appendChild(d);if(d.scrollHeight!==1)document.documentElement.classList.add("no-flexgap");d.remove()})();
 new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<section class="band">
-  <div class="brand"><img src="icon-180.png" alt=""><h1 style="margin:0">TuneTwin</h1></div>
-  <p class="mute" style="margin-top:8px">Time your practice, earn credits, record yourself against a reference, and track each piece towards its target score and date. <a href="guide.html" style="color:var(--blue);font-weight:600">How to use it</a></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></symbol>
+  <symbol id="i-notes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></symbol>
+</svg>
+
+<!-- first-launch welcome / sign-up -->
+<div class="welcome hidden" id="welcome" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+  <div class="in">
+    <img class="logo" src="icon-512.png" alt="">
+    <h1 id="wTitle">Welcome to TuneTwin</h1>
+    <p>Practise with purpose. Hear exactly how close you are to the original.</p>
+    <ul class="feat">
+      <li><i style="background:linear-gradient(140deg,#7357ff,#3a8dff)"><svg width="20" height="20"><use href="#i-wave"/></svg></i>Record yourself and compare with the original</li>
+      <li><i style="background:linear-gradient(140deg,#0fae96,#36c873)"><svg width="20" height="20"><use href="#i-clock"/></svg></i>Track every minute you practise</li>
+      <li><i style="background:linear-gradient(140deg,#ff7a59,#ff4f8b)"><svg width="20" height="20"><use href="#i-notes"/></svg></i>Prepare several pieces for your exam</li>
+      <li><i style="background:linear-gradient(140deg,#f7a325,#f76b1c)"><svg width="20" height="20"><use href="#i-star"/></svg></i>Earn credits for the hours you play</li>
+    </ul>
+    <label class="f">Your name<input type="text" id="wName" autocomplete="name" placeholder="e.g. Nidhi"></label>
+    <label class="f">Email<input type="email" id="wEmail" autocomplete="email" inputmode="email" autocapitalize="off" placeholder="you@example.com"></label>
+    <label class="chk"><input type="checkbox" id="wConsent"> <span>It’s OK to email me in a few months to ask what I think of TuneTwin.</span></label>
+    <button class="go" id="wGo">Get started</button>
+    <button class="link" id="wSkip">Skip for now</button>
+    <div class="notice" id="wNote" role="status"></div>
+    <p class="fine">Your practice data and recordings stay on this device. Your name and email are used only to contact you about TuneTwin. <a href="privacy.html">Privacy</a></p>
+  </div>
+</div>
+
+<header class="appbar">
+  <div class="wrap">
+    <button class="iconbtn hidden" id="backBtn" aria-label="Back to Home"><svg width="22" height="22"><use href="#i-back"/></svg>Home</button>
+    <img class="brandmark" id="brandMark" src="icon-180.png" alt="">
+    <div class="ttl" id="appTitle">TuneTwin</div>
+    <button class="avatar" id="avatarBtn" aria-label="Profile">?</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ===================== HOME ===================== -->
+<section class="screen" data-screen="home">
+  <div class="today-date" id="todayDate"></div>
+  <h1 class="hello" id="hello">Hello</h1>
   <div class="chips" id="insts" role="tablist" aria-label="Instrument"></div>
   <div class="notice" id="saveNote"></div>
-  <div class="sample hidden" id="sampleNote">You’re looking at <b>sample data</b> so you can see how everything works. Nothing here is saved. Start the timer or press <b>+ New piece</b> to begin your own record.</div>
-</section>
-
-<!-- today: timer + credits -->
-<section class="band">
-  <div class="today">
-    <div class="panel">
-      <h2>Practice timer</h2>
-      <label class="f">What are you playing?<select id="tPiece"></select></label>
-      <label class="f hidden" id="tInstWrap" style="margin-top:8px">Instrument<select id="tInst"></select></label>
-      <div class="clock" id="tClock" aria-live="off">0:00:00</div>
-      <div class="earn" id="tEarn"></div>
-      <div class="row" style="margin-top:12px">
-        <button id="tStart" class="go">▶ Start</button>
-        <button id="tPause" class="hidden">❚❚ Pause</button>
-        <button id="tStop" class="primary hidden">■ Stop &amp; save</button>
-        <button id="tDiscard" class="hidden">Discard</button>
-      </div>
-      <div class="notice" id="tNote"></div>
-      <details style="margin-top:6px">
-        <summary class="small" style="cursor:pointer;min-height:32px">Add time I forgot to log</summary>
-        <div class="row" style="margin-top:8px;align-items:end">
-          <label class="f" style="width:7em">Minutes<input type="number" id="mMin" min="1" max="300" value="20"></label>
-          <label class="f" style="width:11em">Date<input type="date" id="mDate"></label>
-          <button id="mAdd">Add session</button>
-        </div>
-        <p class="small mute" style="margin-top:6px">Uses the piece chosen above. Manual sessions are marked in your log.</p>
-      </details>
-    </div>
-    <div class="panel">
-      <h2>Credits</h2>
-      <div class="creditBig" id="cTotal">0<small>credits</small></div>
-      <div class="small mute" id="cRule">Assigned pieces: 1 credit per 10 min · Anything else: 1 credit per 60 min</div>
-      <div class="mini" id="cMini"></div>
-      <div class="meter" id="cGoal"></div>
-      <div class="meter" id="cNextA"></div>
-      <div class="meter" id="cNextF"></div>
-      <div class="row small mute" style="margin-top:12px">Daily goal <input type="number" id="goalIn" min="5" max="240" step="5" style="width:5.5em" aria-label="Daily goal in minutes"> min</div>
-    </div>
+  <div class="sample hidden" id="sampleNote">You’re looking at <b>sample data</b> so you can see how everything works. Nothing here is saved. Add your first piece or start the timer to begin your own record.</div>
+  <button class="banner hidden" id="timerBanner" data-go="time"><span class="dot"></span><span id="bannerTxt">Timer running</span><span class="clk" id="bannerClk">0:00</span></button>
+  <div class="hero" id="hero"></div>
+  <div class="tiles">
+    <button class="tile t-learn" data-go="learn"><span class="ic"><svg><use href="#i-wave"/></svg></span><span><span class="tbig" id="tlBig">–</span><span class="nm" style="display:block">Learn a piece</span><span class="sub" id="tlSub" style="display:block">Record &amp; compare</span></span></button>
+    <button class="tile t-time" data-go="time"><span class="ic"><svg><use href="#i-clock"/></svg></span><span><span class="tbig" id="ttBig">0 min</span><span class="nm" style="display:block">Practice time</span><span class="sub" id="ttSub" style="display:block">Today</span></span></button>
+    <button class="tile t-pieces" data-go="pieces"><span class="ic"><svg><use href="#i-notes"/></svg></span><span><span class="tbig" id="tpBig">0</span><span class="nm" style="display:block">My pieces</span><span class="sub" id="tpSub" style="display:block">Assigned &amp; exam pieces</span></span></button>
+    <button class="tile t-credits" data-go="credits"><span class="ic"><svg><use href="#i-star"/></svg></span><span><span class="tbig" id="tcBig">0</span><span class="nm" style="display:block">Credits</span><span class="sub" id="tcSub" style="display:block">0 h played</span></span></button>
   </div>
 </section>
 
-<!-- practice time -->
-<section class="band">
-  <div class="grid2">
-    <div>
-      <h2>Practice time, last 14 days</h2>
+<!-- ===================== LEARN (record & compare) ===================== -->
+<section class="screen hidden" data-screen="learn">
+  <p class="lead">Add the original, record yourself, and TuneTwin shows where your notes and timing differ.</p>
+  <div class="panel">
+    <label class="f">Piece I’m working on<select id="learnPiece"></select></label>
+    <div class="steps" style="margin-top:16px">
+      <div class="step">
+        <span class="n">1</span><h3>Original piece</h3>
+        <div class="fname" id="refName">No file yet</div>
+        <div class="row" style="margin-top:10px">
+          <label class="btn">Upload<input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+          <button id="recRefBtn" class="rec" data-target="ref">● Record</button>
+          <button id="refPlay" disabled>▶ Play</button>
+        </div>
+        <p class="small mute" style="margin:8px 0 0">Your teacher playing it, or a recording you like</p>
+      </div>
+      <div class="step">
+        <span class="n">2</span><h3>My playing</h3>
+        <div class="fname" id="userName">No file yet</div>
+        <div class="row" style="margin-top:10px">
+          <label class="btn">Upload<input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+          <button id="recBtn" class="rec" data-target="user">● Record</button>
+          <button id="userPlay" disabled>▶ Play</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="playAlong"> Play the original while I record</label>
+      </div>
+      <div class="step">
+        <span class="n">3</span><h3>Compare</h3>
+        <label class="f" style="margin-top:6px">This take covers<select id="scope"></select></label>
+        <div class="row" style="margin-top:12px">
+          <button id="compare" class="go" disabled>Compare &amp; save</button>
+          <button id="demo" class="hidden">Load demo take</button>
+        </div>
+      </div>
+    </div>
+    <div class="notice" id="status" role="status"></div>
+  </div>
+
+  <div class="panel hidden" id="results" style="margin-top:16px">
+    <h2>This take</h2>
+    <div class="result">
+      <div><div class="big" id="overall">–</div><div id="verdict" style="font-weight:600"></div></div>
+      <div class="cats" id="tStats" style="margin-top:0"></div>
+    </div>
+    <h3 style="margin-top:22px">Your marked take</h3>
+    <p class="small mute">Each block is about one second. Tap one to hear the original and then your version.</p>
+    <div class="strip" id="strip"></div>
+    <div class="legend"><span><i style="background:var(--blue)"></i>Matched</span><span><i style="background:var(--amber)"></i>Close or timing slip</span><span><i style="background:var(--red)"></i>Different notes</span><span><i style="background:var(--line)"></i>Rest</span></div>
+    <div class="grid2" style="margin-top:22px">
+      <div><h3>Spots to practise</h3><ul class="moments" id="moments"></ul></div>
+      <div><h3>Your tempo</h3><p class="small mute">Speed against your own average. Above the band is rushing, below is dragging.</p><div class="fig short"><svg id="tempoSvg"></svg></div></div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-top:16px">
+    <h2>Takes for this piece</h2><div id="takes"></div>
+  </div>
+  <details class="panel" style="margin-top:16px">
+    <summary style="cursor:pointer;font-weight:700">Tips for a good comparison</summary>
+    <p class="small" style="margin-top:8px">Play the same section and key as the original, in a quiet room, with the phone about a metre away. You can also record in <b>Voice Memos</b>, tap ••• › <b>Save to Files</b>, then use <b>Upload</b>. Camera videos work too. The original is remembered on this device after the first time.</p>
+  </details>
+</section>
+
+<!-- ===================== PRACTICE TIME ===================== -->
+<section class="screen hidden" data-screen="time">
+  <div class="panel">
+    <h2>Practice timer</h2>
+    <label class="f">What are you playing?<select id="tPiece"></select></label>
+    <label class="f hidden" id="tInstWrap" style="margin-top:10px">Instrument<select id="tInst"></select></label>
+    <div class="clock" id="tClock" aria-live="off">0:00:00</div>
+    <div class="earn" id="tEarn"></div>
+    <div class="row" style="margin-top:14px">
+      <button id="tStart" class="go">▶ Start</button>
+      <button id="tPause" class="hidden">❚❚ Pause</button>
+      <button id="tStop" class="primary hidden">■ Stop &amp; save</button>
+      <button id="tDiscard" class="hidden">Discard</button>
+    </div>
+    <div class="notice" id="tNote"></div>
+    <details style="margin-top:6px">
+      <summary class="small" style="cursor:pointer;min-height:32px;font-weight:600">Add time I forgot to log</summary>
+      <div class="row" style="margin-top:8px;align-items:end">
+        <label class="f" style="width:7em">Minutes<input type="number" id="mMin" min="1" max="300" value="20"></label>
+        <label class="f" style="width:11em">Date<input type="date" id="mDate"></label>
+        <button id="mAdd">Add session</button>
+      </div>
+      <p class="small mute" style="margin-top:6px">Uses the piece chosen above. Manual sessions are marked in your log.</p>
+    </details>
+  </div>
+  <div class="grid2 sec">
+    <div class="panel">
+      <h2>Last 14 days</h2>
       <div class="fig short"><svg id="daySvg" role="img" aria-label="Minutes practised per day"></svg></div>
       <div class="legend"><span><i style="background:var(--blue)"></i>Assigned pieces</span><span><i style="background:var(--soft)"></i>Other playing</span><span><i style="background:var(--red);height:2px;vertical-align:4px"></i>Daily goal</span></div>
     </div>
-    <div>
+    <div class="panel">
       <h2>What you played, last 30 days</h2>
       <div class="bars" id="played"></div>
     </div>
   </div>
+  <div class="panel sec"><h2>Practice log</h2><div id="sessions"></div></div>
 </section>
 
-<!-- pieces + report -->
-<section class="band">
-  <div class="row" style="justify-content:space-between">
-    <h2 style="margin:0">Pieces</h2>
-    <div class="row"><button id="newPiece" class="primary">+ New piece</button><button id="editPiece">Edit piece</button></div>
+<!-- ===================== PIECES ===================== -->
+<section class="screen hidden" data-screen="pieces">
+  <p class="lead">All the pieces you’re learning. Tap one to make it the piece you’re <b>preparing now</b>: the timer and Learn screen use it.</p>
+  <div class="plist" id="pieces" role="list"></div>
+  <div class="row" style="margin-top:12px"><button id="newPiece" class="primary hidden">+ New piece</button><button id="editPiece">✎ Edit this piece</button></div>
+
+  <div class="panel sec" id="report">
+    <div class="head">
+      <div>
+        <div class="row"><span class="chip" id="rInst"></span><span class="chip" id="rTargetChip"></span><span class="chip star" id="rAssigned"></span><span class="chip goal hidden" id="rGoal"></span></div>
+        <h2 style="font-size:clamp(24px,3.6vw,32px);line-height:1.15;margin:12px 0 0" id="rTitle"></h2>
+        <span class="status st-none" id="rStatus"></span>
+        <p class="small mute" style="margin-top:8px" id="rStatusTxt"></p>
+      </div>
+      <div class="kpis" id="kpis"></div>
+    </div>
+    <div class="grid2">
+      <div>
+        <h3>Score over time</h3>
+        <p class="small mute">Blue line: estimated whole-piece score. Dots: single takes. Red dashed lines: target score and date.</p>
+        <div class="fig"><svg id="progSvg" role="img" aria-label="Progress chart"></svg></div>
+      </div>
+      <div>
+        <h3>Sections</h3>
+        <p class="small mute">Latest score per section. Red tick = target; right number = change since your first take.</p>
+        <div class="bars" id="secBars"></div>
+        <h3 style="margin-top:22px">Categories</h3>
+        <div class="cats" id="cats"></div>
+      </div>
+    </div>
   </div>
-  <div class="pieces" id="pieces" role="tablist" aria-label="Pieces" style="margin-top:8px"></div>
+
+  <div class="panel sec">
+    <h2>Send a progress report</h2>
+    <div class="mailgrid">
+      <div class="editor" style="gap:12px">
+        <label class="f">Send to (email addresses, separated by commas)<input type="text" id="mTo" placeholder="teacher@example.com" autocomplete="off" autocapitalize="off"></label>
+        <label class="f">Period<select id="mPeriod"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></label>
+        <div class="row">
+          <button id="mSend" class="primary">Send with Gmail</button>
+          <button id="mDraft">Save as Gmail draft</button>
+          <button id="mCopy">Copy text</button>
+        </div>
+        <div class="notice" id="mNote"></div>
+        <p class="small mute" id="mailHint">Sent only when you press the button.</p>
+      </div>
+      <div>
+        <div class="small mute" id="mSubject" style="margin-bottom:6px"></div>
+        <pre class="preview" id="mPreview"></pre>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="band hidden" id="editorBand">
-  <div class="panel editor">
-    <h2 id="edTitle">New piece</h2>
+<!-- ===================== CREDITS ===================== -->
+<section class="screen hidden" data-screen="credits">
+  <div class="today">
+    <div class="panel">
+      <h2>Your credits</h2>
+      <div class="creditBig" id="cTotal">0<small>credits</small></div>
+      <div class="small mute" id="cRule" style="margin-top:6px">Assigned pieces: 1 credit per 10 min · Anything else: 1 credit per 60 min</div>
+      <div class="mini" id="cMini"></div>
+    </div>
+    <div class="panel">
+      <h2>Progress to your next credit</h2>
+      <div class="meter" id="cGoal"></div>
+      <div class="meter" id="cNextA"></div>
+      <div class="meter" id="cNextF"></div>
+      <div class="row small mute" style="margin-top:16px">Daily goal <input type="number" id="goalIn" min="5" max="240" step="5" style="width:6em" aria-label="Daily goal in minutes"> min</div>
+    </div>
+  </div>
+  <div class="panel sec">
+    <h2>Hour milestones</h2>
+    <p class="small mute" id="msLead">Every hour you play counts towards your next medal.</p>
+    <div class="milestones" id="milestones"></div>
+  </div>
+  <div class="panel sec">
+    <h2>How credits work</h2>
+    <div class="rules">
+      <div class="rule"><span class="chip star">★ Assigned piece</span><b style="margin-top:8px">1 credit / 10 min</b><span class="small mute">60 minutes = 6 credits</span></div>
+      <div class="rule"><span class="chip">Anything else</span><b style="margin-top:8px">1 credit / 60 min</b><span class="small mute">Free play, improvising, other pieces</span></div>
+    </div>
+    <p class="small mute" style="margin-top:12px">Leftover minutes carry over to your next session.</p>
+  </div>
+</section>
+
+<!-- ===================== PROFILE ===================== -->
+<section class="screen hidden" data-screen="profile">
+  <div class="panel">
+    <h2>Your details</h2>
+    <p class="small mute">Used only so the TuneTwin team can ask for your feedback. Practice data never leaves this device.</p>
+    <div class="editor" style="gap:12px">
+      <label class="f">Name<input type="text" id="pName" autocomplete="name"></label>
+      <label class="f">Email<input type="email" id="pEmail" autocomplete="email" inputmode="email" autocapitalize="off"></label>
+      <label class="chk"><input type="checkbox" id="pConsent"> It’s OK to email me to ask for feedback</label>
+      <div class="row"><button class="primary" id="pSave">Save</button><button class="danger" id="pRemove">Remove my details</button></div>
+      <div class="notice" id="pNote"></div>
+    </div>
+  </div>
+  <div class="panel sec">
+    <h2>Backup</h2>
+    <p class="small mute">Your data lives on this device. Save a backup to iCloud Drive or Google Drive now and then.</p>
+    <div class="row" id="backup"><button id="bkSave">Download backup</button><label class="btn">Restore backup<input type="file" id="bkLoad" accept=".json,application/json"></label></div>
+    <div class="small mute notice" id="bkNote"></div>
+  </div>
+  <div class="panel sec">
+    <h2>Help</h2>
+    <div class="row"><a class="btn" href="guide.html">How to use TuneTwin</a><a class="btn" href="privacy.html">Privacy</a></div>
+    <p class="small mute" style="margin-top:12px" id="aboutLine">TuneTwin</p>
+  </div>
+</section>
+
+</main>
+
+<!-- piece editor: bottom sheet -->
+<div class="sheet hidden" id="editorBand">
+  <div class="panel editor" role="dialog" aria-modal="true" aria-labelledby="edTitle">
+    <div class="row" style="justify-content:space-between"><h2 id="edTitle" style="margin:0">New piece</h2><button class="link" id="edCancel">Cancel</button></div>
     <div class="ef">
-      <label class="f">Piece name<input type="text" id="edName" placeholder="e.g. Für Elise"></label>
+      <label class="f full">Piece name<input type="text" id="edName" placeholder="e.g. Für Elise"></label>
       <label class="f">Instrument<select id="edInst"></select></label>
+      <label class="f">Preparing for<select id="edGoal"><option value="">Just learning</option><option value="exam">Exam</option><option value="concert">Concert</option><option value="lesson">Lesson</option><option value="competition">Competition</option></select></label>
       <label class="f">Target score<input type="number" id="edTarget" min="40" max="100" step="1" value="85"></label>
       <label class="f">Target date<input type="date" id="edDate"></label>
     </div>
-    <label class="chk"><input type="checkbox" id="edAssigned" checked> <span><b style="color:var(--ink)">Assigned</b> — set by the teacher. Practising it earns 1 credit per 10 minutes.</span></label>
+    <label class="chk"><input type="checkbox" id="edAssigned" checked> <span><b style="color:var(--ink)">Assigned</b> by my teacher. Practising it earns 1 credit per 10 minutes.</span></label>
     <div>
       <h3>Sections</h3>
-      <p class="small mute">Times are positions in the reference track (m:ss). Leave empty to score the piece as a whole.</p>
+      <p class="small mute">Times are positions in the original recording (m:ss). Leave empty to score the piece as a whole.</p>
       <div id="secRows" class="editor" style="gap:8px"></div>
       <div class="row" style="margin-top:8px">
         <button id="addSec">+ Add section</button>
@@ -211,128 +535,22 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       </div>
     </div>
     <div class="row">
-      <button id="edSave" class="primary">Save piece</button><button id="edCancel">Cancel</button>
+      <button id="edSave" class="go">Save piece</button>
       <button id="edDelete" class="danger hidden">Delete piece</button>
     </div>
     <div class="notice" id="edNote"></div>
   </div>
-</section>
+</div>
 
-<section class="band" id="report">
-  <div class="head">
-    <div>
-      <div class="row"><span class="chip" id="rInst"></span><span class="chip" id="rTargetChip"></span><span class="chip star" id="rAssigned"></span></div>
-      <h2 style="font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:10px 0 0" id="rTitle"></h2>
-      <span class="status st-none" id="rStatus"></span>
-      <p class="small mute" style="margin-top:8px" id="rStatusTxt"></p>
-    </div>
-    <div class="kpis" id="kpis"></div>
+<nav class="tabbar" aria-label="Main">
+  <div class="in">
+    <button data-go="home" class="on"><svg><use href="#i-home"/></svg>Home</button>
+    <button data-go="learn"><svg><use href="#i-wave"/></svg>Learn</button>
+    <button data-go="time"><svg><use href="#i-clock"/></svg>Practice</button>
+    <button data-go="pieces"><svg><use href="#i-notes"/></svg>Pieces</button>
+    <button data-go="credits"><svg><use href="#i-star"/></svg>Credits</button>
   </div>
-  <div class="grid2">
-    <div>
-      <h3>Score over time</h3>
-      <p class="small mute">Blue line: estimated whole-piece score after each take. Dots: individual takes. Red dashed lines: target score and date.</p>
-      <div class="fig"><svg id="progSvg" role="img" aria-label="Progress chart"></svg></div>
-    </div>
-    <div>
-      <h3>Sections</h3>
-      <p class="small mute">Latest score per section. Red tick = target; right-hand number = change since your first take.</p>
-      <div class="bars" id="secBars"></div>
-      <h3 style="margin-top:22px">Categories</h3>
-      <div class="cats" id="cats"></div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="panel">
-    <h2>Record a take</h2>
-    <div class="slots">
-      <div>
-        <h3>1 · Reference track</h3>
-        <div class="fname" id="refName">No file yet</div>
-        <div class="row" style="margin-top:8px">
-          <label class="btn">Upload<input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
-          <button id="recRefBtn" class="rec" data-target="ref">● Record</button>
-          <button id="refPlay" disabled>▶ Play</button>
-        </div>
-        <p class="small mute" style="margin:6px 0 0">e.g. your teacher playing it, or a track you saved</p>
-        <div class="row hidden">
-        </div>
-      </div>
-      <div>
-        <h3>2 · Your take</h3>
-        <div class="fname" id="userName">No file yet</div>
-        <div class="row" style="margin-top:8px">
-          <label class="btn">Upload<input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
-          <button id="recBtn" class="rec" data-target="user">● Record</button>
-          <button id="userPlay" disabled>▶ Play</button>
-        </div>
-        <label class="chk"><input type="checkbox" id="playAlong"> Play the reference while I record</label>
-      </div>
-      <div>
-        <h3>3 · What did you play?</h3>
-        <label class="f" style="margin-top:8px">This take covers<select id="scope"></select></label>
-        <div class="row" style="margin-top:10px">
-          <button id="compare" class="primary" disabled>Compare &amp; save</button>
-          <button id="demo" class="hidden">Load demo take</button>
-        </div>
-      </div>
-    </div>
-    <div class="notice" id="status" role="status"></div>
-  </div>
-</section>
-
-<section class="band hidden" id="results">
-  <h2>This take</h2>
-  <div class="result">
-    <div><div class="big" id="overall">–</div><div id="verdict"></div></div>
-    <div class="cats" id="tStats" style="margin-top:0"></div>
-  </div>
-  <h3 style="margin-top:22px">Your marked take</h3>
-  <p class="small mute">Each block is about one second. Tap one to hear the reference and then your version.</p>
-  <div class="strip" id="strip"></div>
-  <div class="legend"><span><i style="background:var(--blue)"></i>Matched</span><span><i style="background:var(--amber)"></i>Close or timing slip</span><span><i style="background:var(--red)"></i>Different notes</span><span><i style="background:var(--line)"></i>Rest</span></div>
-  <div class="grid2" style="margin-top:22px">
-    <div><h3>Spots to practise</h3><ul class="moments" id="moments"></ul></div>
-    <div><h3>Your tempo</h3><p class="small mute">Speed against your own average. Above the band is rushing, below is dragging.</p><div class="fig short"><svg id="tempoSvg"></svg></div></div>
-  </div>
-</section>
-
-<!-- send report -->
-<section class="band">
-  <div class="panel">
-    <h2>Send a progress report</h2>
-    <div class="mailgrid">
-      <div class="editor" style="gap:12px">
-        <label class="f">Send to (email addresses, separated by commas)<input type="text" id="mTo" placeholder="teacher@example.com, partner@example.com" autocomplete="off"></label>
-        <label class="f">Period<select id="mPeriod"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></label>
-        <div class="row">
-          <button id="mSend" class="primary">Send with Gmail</button>
-          <button id="mDraft">Save as Gmail draft</button>
-          <button id="mCopy">Copy text</button>
-        </div>
-        <div class="notice" id="mNote"></div>
-        <p class="small mute" id="mailHint">Sent from your own Gmail account, only when you press the button. The first time, Claude asks you to allow this page to use Gmail.</p>
-      </div>
-      <div>
-        <div class="small mute" id="mSubject" style="margin-bottom:6px"></div>
-        <pre class="preview" id="mPreview"></pre>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="band">
-  <div class="grid2">
-    <div><h2>Practice log</h2><div id="sessions"></div><div class="row hidden" id="backup" style="margin-top:12px"><button id="bkSave">Download backup</button><label class="btn">Restore backup<input type="file" id="bkLoad" accept=".json,application/json"></label><span class="small mute" id="bkNote">Your data lives on this device only, so make a backup now and then.</span></div></div>
-    <div><h2>Takes for this piece</h2><div id="takes"></div></div>
-  </div>
-  <details style="margin-top:18px" class="panel">
-    <summary style="cursor:pointer;font-weight:700">Recording on an iPhone or iPad</summary>
-    <p class="small" style="margin-top:8px">Press <b>● Record</b> and allow the microphone when asked. You can also record in <b>Voice Memos</b>, tap ••• › <b>Save to Files</b>, then use <b>Upload</b> under “Reference track” or “Your take”. Camera videos work too. Your reference track is remembered on this device after the first time.</p>
-  </details>
-</section>
+</nav>
 
 <script>
 (function () {
@@ -566,6 +784,7 @@ const INSTR = {
   voice: { label: 'Voice', chromaOnly: false }, other: { label: 'Other', chromaOnly: true }
 };
 const instLabel = k => (INSTR[k] || INSTR.other).label;
+const GOALS = { exam: 'Exam', concert: 'Concert', lesson: 'Lesson', competition: 'Competition' };
 const DAY = 864e5, A_RATE = 10, F_RATE = 60;
 const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
 const isoDay = d => { const z = new Date(d); return z.getFullYear() + '-' + String(z.getMonth() + 1).padStart(2, '0') + '-' + String(z.getDate()).padStart(2, '0'); };
@@ -578,6 +797,12 @@ const fmtHrs = m => (m / 60).toFixed(m < 600 ? 1 : 0);
 const parseT = s => { s = String(s || '').trim(); if (!s) return null; const p = s.split(':').map(Number); if (p.some(isNaN)) return null; return p.length === 2 ? p[0] * 60 + p[1] : p[0]; };
 const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ================= app config =================
+const APP_VERSION = '1.0.0';
+// Google Apps Script web-app URL that appends sign-ups to your Google Sheet.
+// See docs/SIGNUPS.md. Leave empty to keep sign-ups on the device only.
+const SIGNUP_URL = '';
 
 // ================= native (iOS / Android app via Capacitor) =================
 const CAP = window.Capacitor;
@@ -627,7 +852,7 @@ const saveSettings = () => writeDoc('settings', S.settings);
 async function deletePiece(pid) { S.pieces = S.pieces.filter(p => p.id !== pid); delete S.takes[pid]; await removeDoc('p-' + pid); await removeDoc('t-' + pid); }
 function useLocal(why) { S.mode = 'local'; lsLoad(); note(why); afterLoad(); }
 let loadedOnce = false;
-function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); } }
+function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); syncSignup(); } }
 async function initStore() {
   if (NATIVE && FS) {
     S.mode = 'local';
@@ -662,7 +887,7 @@ async function initStore() {
 // ================= sample data (only while you have nothing saved) =================
 const SAMPLE = (() => {
   const t0 = today0().getTime();
-  const p = { id: 'sample', sample: true, title: 'Sample: Twinkle Twinkle', instrument: 'piano', assigned: true, targetScore: 85,
+  const p = { id: 'sample', sample: true, title: 'Sample: Twinkle Twinkle', instrument: 'piano', assigned: true, goal: 'exam', targetScore: 85,
     targetDate: isoDay(t0 + 24 * DAY), created: '', refDur: 15.5,
     sections: [{ id: 'a', name: 'Opening', start: 0, end: 5.5 }, { id: 'b', name: 'Middle', start: 5.5, end: 10.5 }, { id: 'c', name: 'Ending', start: 10.5, end: 15.5 }] };
   const plan = [[-33, 'all', 52, 44, 58], [-30, 'b', 0, 49, 0], [-27, 'all', 60, 52, 61], [-23, 'b', 0, 58, 0], [-20, 'c', 0, 0, 66],
@@ -751,6 +976,7 @@ function tickTimer() {
   const base = realSessions().filter(x => S.inst === 'all' || x.instrument === (t ? t.instrument : tg.instrument));
   const before = creditCalc(base).total, after = creditCalc(base.concat([{ mins: ms / 60000, assigned: tg.assigned }])).total;
   const rate = tg.assigned ? '★ Assigned: 1 credit every 10 min' : 'Not assigned: 1 credit every 60 min';
+  renderBanner();
   $('tEarn').innerHTML = t ? `${esc(rate)} · <b>${after - before} credit${after - before === 1 ? '' : 's'}</b> earned so far` : esc(rate);
 }
 $('tPiece').addEventListener('change', syncTimerUI);
@@ -896,10 +1122,23 @@ function renderInsts() {
   $('insts').innerHTML = list.map(k => `<button role="tab" data-i="${k}" class="${k === S.inst ? 'cur' : ''}" aria-selected="${k === S.inst}">${k === 'all' ? 'All instruments' : esc(instLabel(k))}</button>`).join('');
 }
 $('insts').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b || T()) { if (T()) $('tNote').textContent = 'Stop the timer before switching instrument.'; return; } S.inst = b.dataset.i; pickCurrent(); resetBench(); closeEditor(); renderAll(); loadCachedRef(); });
+function pieceSummary(p) {
+  const tk = (p.sample ? SAMPLE.takes : (S.takes[p.id] || [])).slice().sort((a, b) => a.at.localeCompare(b.at));
+  const est = estimates(p, tk);
+  return { tk, est: est.length ? est[est.length - 1].score : null, st: pieceStatus(p, est) };
+}
 function renderPieces() {
   const list = instPieces();
-  $('pieces').innerHTML = list.length ? list.map(p => `<button role="tab" data-p="${esc(p.id)}" class="${p.id === S.cur ? 'cur' : ''}" aria-selected="${p.id === S.cur}">${p.assigned ? '★ ' : ''}${esc(p.title)}</button>`).join('')
-    : `<span class="small mute">No ${esc(instLabel(S.inst))} pieces yet. Press + New piece.</span>`;
+  $('pieces').innerHTML = list.map(p => {
+    const x = pieceSummary(p), target = p.targetScore || 85, td = parseDay(p.targetDate), cur = p.id === S.cur;
+    return `<button role="listitem" class="pcard${cur ? ' cur' : ''}" data-p="${esc(p.id)}" aria-pressed="${cur}">
+      ${cur ? '<span class="now">Preparing now</span>' : ''}
+      <div class="t"><span class="tt">${p.assigned ? '★ ' : ''}${esc(p.title)}</span>${p.goal && GOALS[p.goal] ? `<span class="chip goal">${esc(GOALS[p.goal])}</span>` : ''}</div>
+      <div class="mt">${esc(instLabel(p.instrument))} · Target ${target}${td ? ' by ' + esc(fmtShort(td)) : ''} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}</div>
+      <div class="track"><i style="width:${x.est == null ? 0 : clamp(x.est, 0, 100)}%;background:${x.est == null ? 'var(--line)' : colourVs(x.est, target)}"></i><em style="left:${target}%"></em></div>
+      <div class="ft"><span class="status ${x.st.cls}" style="margin:0">${esc(x.st.label)}</span><span class="sc">${x.est == null ? '–' : Math.round(x.est)}</span></div>
+    </button>`;
+  }).join('') + `<button class="addcard" data-new="1"><b>+</b>Add a piece</button>`;
   $('editPiece').classList.toggle('hidden', !S.cur || S.cur === 'sample');
   $('report').classList.toggle('hidden', !S.cur);
 }
@@ -908,6 +1147,7 @@ function renderReport() {
   const takes = curTakes(), est = estimates(p, takes), target = p.targetScore || 85, td = parseDay(p.targetDate);
   $('rTitle').textContent = p.title; $('rInst').textContent = instLabel(p.instrument);
   $('rTargetChip').textContent = 'Target ' + target + (td ? ' by ' + fmtDate(td) : '');
+  $('rGoal').textContent = GOALS[p.goal] ? 'For ' + GOALS[p.goal].toLowerCase() : ''; $('rGoal').classList.toggle('hidden', !GOALS[p.goal]);
   $('rAssigned').textContent = p.assigned ? '★ Assigned' : 'Not assigned'; $('rAssigned').className = 'chip' + (p.assigned ? ' star' : '');
   const st = pieceStatus(p, est);
   $('rStatus').className = 'status ' + st.cls; $('rStatus').textContent = st.label; $('rStatusTxt').textContent = st.txt;
@@ -979,11 +1219,12 @@ function renderScope() {
 function renderSample() { $('sampleNote').classList.toggle('hidden', !isSample() && S.cur !== 'sample'); }
 function renderAll() {
   renderInsts(); renderPieces(); renderReport(); renderScope(); renderTimerOptions(); renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMail(); renderSample();
+  renderLearnPicker(); renderMilestones(); renderHome(); renderProfile();
   $('demo').classList.toggle('hidden', S.cur !== 'sample');
-  $('compare').textContent = S.cur === 'sample' ? 'Compare (sample, not saved)' : 'Compare & save';
+  $('compare').textContent = S.cur === 'sample' ? 'Compare (sample)' : 'Compare & save';
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
 }
-$('pieces').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; S.cur = b.dataset.p; resetBench(); closeEditor(); renderAll(); loadCachedRef(); });
+$('pieces').addEventListener('click', e => { if (e.target.closest('[data-new]')) { openEditor(null); return; } const b = e.target.closest('[data-p]'); if (!b) return; S.cur = b.dataset.p; resetBench(); closeEditor(); renderAll(); loadCachedRef(); });
 
 // ================= email report =================
 function reportData(days) {
@@ -1109,17 +1350,18 @@ function openEditor(p) {
   editing = p ? JSON.parse(JSON.stringify(p)) : null; delArmed = false;
   $('edTitle').textContent = p ? 'Edit piece' : 'New piece';
   $('edName').value = p ? p.title : ''; $('edInst').value = p ? p.instrument : (S.inst === 'all' ? 'piano' : S.inst);
-  $('edTarget').value = p ? p.targetScore : 85; $('edAssigned').checked = p ? !!p.assigned : true;
+  $('edTarget').value = p ? p.targetScore : 85; $('edGoal').value = p && p.goal ? p.goal : ''; $('edAssigned').checked = p ? !!p.assigned : true;
   $('edDate').value = p ? (p.targetDate || '') : isoDay(today0().getTime() + 42 * DAY);
   $('secRows').innerHTML = (p ? p.sections || [] : []).map(secRowHtml).join('');
   $('splitLen').value = p && p.refDur ? fmt(p.refDur) : '';
   $('edDelete').classList.toggle('hidden', !p); $('edDelete').textContent = 'Delete piece'; $('edNote').textContent = '';
-  $('editorBand').classList.remove('hidden'); $('edName').focus();
+  $('editorBand').classList.remove('hidden'); setTimeout(() => $('edName').focus(), 50);
 }
 function closeEditor() { $('editorBand').classList.add('hidden'); editing = null; }
 $('newPiece').addEventListener('click', () => openEditor(null));
 $('editPiece').addEventListener('click', () => { const p = curPiece(); if (p && !p.sample) openEditor(p); });
 $('edCancel').addEventListener('click', closeEditor);
+$('editorBand').addEventListener('click', e => { if (e.target === $('editorBand')) closeEditor(); });
 $('addSec').addEventListener('click', () => { const n = $('secRows').children.length; $('secRows').insertAdjacentHTML('beforeend', secRowHtml({ id: uid(), name: 'Section ' + (n + 1), start: null, end: null })); });
 $('secRows').addEventListener('click', e => { if (e.target.closest('.rm')) e.target.closest('.secrow').remove(); });
 $('doSplit').addEventListener('click', () => {
@@ -1137,7 +1379,7 @@ $('edSave').addEventListener('click', async () => {
   }
   secs.sort((a, b) => a.start - b.start);
   const isNew = !editing, p = editing || { id: uid(), created: new Date().toISOString(), refName: '', refDur: null };
-  Object.assign(p, { title, instrument: $('edInst').value, assigned: $('edAssigned').checked, targetScore: clamp(parseInt($('edTarget').value) || 85, 40, 100), targetDate: $('edDate').value || '', sections: secs });
+  Object.assign(p, { title, instrument: $('edInst').value, assigned: $('edAssigned').checked, goal: $('edGoal').value, targetScore: clamp(parseInt($('edTarget').value) || 85, 40, 100), targetDate: $('edDate').value || '', sections: secs });
   if (S.inst !== 'all') S.inst = p.instrument;
   S.cur = p.id; closeEditor(); await savePiece(p); renderAll();
   if (isNew) { resetBench(); status2('Piece saved. Load its reference track to record your first take.'); }
@@ -1330,7 +1572,146 @@ $('bkLoad').addEventListener('change', async e => {
   } catch (err) { $('bkNote').textContent = 'That file isn’t a TuneTwin backup.'; }
 });
 
-pickCurrent(); renderAll();
+// ================= app shell: screens, home, credits medals =================
+const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Profile' };
+let screen = 'home';
+function show(name) {
+  if (!TITLES[name]) name = 'home';
+  screen = name;
+  document.querySelectorAll('.screen').forEach(el => el.classList.toggle('hidden', el.dataset.screen !== name));
+  document.querySelectorAll('.tabbar [data-go]').forEach(b => { const on = b.dataset.go === name; b.classList.toggle('on', on); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  $('appTitle').textContent = TITLES[name];
+  $('backBtn').classList.toggle('hidden', name === 'home'); $('brandMark').classList.toggle('hidden', name !== 'home');
+  window.scrollTo(0, 0);
+  requestAnimationFrame(() => { renderDays(); drawProgress(); drawTempo(); });
+}
+const route = () => location.hash.replace(/^#\/?/, '') || 'home';
+function go(name) { if (route() === name) show(name); else location.hash = '/' + name; }
+window.addEventListener('hashchange', () => show(route()));
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
+$('backBtn').addEventListener('click', () => go('home'));
+$('avatarBtn').addEventListener('click', () => go('profile'));
+
+function firstName() { const pr = S.settings.profile; return pr && pr.name ? pr.name.trim().split(/\s+/)[0] : ''; }
+function renderHome() {
+  const h = new Date().getHours(), n = firstName();
+  $('hello').textContent = (h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening') + (n ? ', ' + n : '');
+  $('todayDate').textContent = new Date().toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' });
+  $('avatarBtn').textContent = n ? n[0].toUpperCase() : '☺';
+  // hero: the piece being prepared now
+  const p = curPiece();
+  if (!p) {
+    $('hero').innerHTML = `<div><div class="eyebrow">Get started</div><h2>Add the first piece you want to learn</h2><div class="meta">Set a target score and date, like your next exam.</div><div class="row"><button class="solid" id="heroNew">+ Add a piece</button></div></div>`;
+  } else {
+    const x = pieceSummary(p), target = p.targetScore || 85, td = parseDay(p.targetDate), left = td ? Math.ceil((td - today0()) / DAY) : null;
+    const pct = x.est == null ? 0 : clamp(x.est, 0, 100), C = 2 * Math.PI * 52;
+    $('hero').innerHTML = `<div>
+        <div class="eyebrow">Preparing now${p.goal && GOALS[p.goal] ? ' · ' + esc(GOALS[p.goal]) : ''}</div>
+        <h2>${esc(p.title)}</h2>
+        <div class="meta">Target ${target}${td ? ' by ' + esc(fmtDate(td)) : ''}${left != null && left >= 0 ? ' · ' + left + ' day' + (left === 1 ? '' : 's') + ' left' : ''}</div>
+        <span class="status">${esc(x.st.label)}</span>
+        <div class="row"><button class="solid" data-go="time">▶ Practise</button><button data-go="learn">● Record a take</button></div>
+      </div>
+      <div class="ring" aria-label="Current score ${x.est == null ? 'not yet measured' : Math.round(x.est)}">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="12"/>
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(C * pct / 100).toFixed(1)} ${C.toFixed(1)}"/></svg>
+        <b><span>${x.est == null ? '–' : Math.round(x.est)}<small>score</small></span></b>
+      </div>`;
+  }
+  const hn = $('heroNew'); if (hn) hn.addEventListener('click', () => openEditor(null));
+  // tiles
+  const tk = curTakes(), last = tk[tk.length - 1];
+  $('tlBig').textContent = last ? Math.round(last.overall) : '–';
+  $('tlSub').textContent = last ? 'Last score · ' + fmtShort(last.at) : 'Record & compare';
+  const ss = instSessions(), dm = dayMinutes(ss), td0 = dm[isoDay(Date.now())] || { a: 0, f: 0 }, streak = goalStreak(ss, S.settings.dailyGoal || 20);
+  $('ttBig').textContent = fmtMin(td0.a + td0.f);
+  $('ttSub').textContent = 'Today' + (streak ? ` · ${streak}-day streak 🔥` : '');
+  const pl = instPieces(), exams = pl.filter(x => x.goal === 'exam').length;
+  $('tpBig').textContent = pl.length;
+  $('tpSub').textContent = exams ? `${exams} for exam` : (pl.filter(x => x.assigned).length + ' assigned');
+  const c = creditCalc(ss);
+  $('tcBig').textContent = c.total;
+  $('tcSub').textContent = fmtHrs(c.aMin + c.fMin) + ' h played';
+  renderBanner();
+}
+function renderBanner() {
+  const t = T(), b = $('timerBanner'); if (!b) return;
+  b.classList.toggle('hidden', !t);
+  if (!t) return;
+  const s = Math.floor(elapsedMs() / 1000);
+  $('bannerTxt').textContent = (t.running ? 'Practising · ' : 'Paused · ') + t.label;
+  $('bannerClk').textContent = Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+}
+function renderLearnPicker() {
+  const list = instPieces();
+  $('learnPiece').innerHTML = list.length ? list.map(p => `<option value="${esc(p.id)}">${p.assigned ? '★ ' : ''}${esc(p.title)}</option>`).join('') : '<option value="">Add a piece first</option>';
+  if (S.cur) $('learnPiece').value = S.cur;
+}
+$('learnPiece').addEventListener('change', e => { if (!e.target.value) return; S.cur = e.target.value; resetBench(); renderAll(); loadCachedRef(); });
+const MEDALS = [1, 5, 10, 25, 50, 100, 250, 500, 1000];
+function renderMilestones() {
+  const c = creditCalc(instSessions()), hrs = (c.aMin + c.fMin) / 60, next = MEDALS.find(m => hrs < m);
+  $('msLead').textContent = next ? `${hrs.toFixed(1)} hours played. ${(Math.round((next - hrs) * 10) / 10).toFixed(1)} more to your ${next}-hour medal.` : `${Math.round(hrs)} hours played. Every medal earned!`;
+  $('milestones').innerHTML = MEDALS.map(m => {
+    if (hrs >= m) return `<div class="badge got"><div class="medal">${m}h</div><small>Earned</small></div>`;
+    if (m === next) { const prev = MEDALS[MEDALS.indexOf(m) - 1] || 0, pc = Math.round(100 * (hrs - prev) / (m - prev)); return `<div class="badge next" style="--p:${pc}%"><div class="medal"><span>${m}h</span></div><small>${pc}% there</small></div>`; }
+    return `<div class="badge"><div class="medal">${m}h</div><small>${m} hours</small></div>`;
+  }).join('');
+}
+
+// ================= welcome / sign-up (sent to a Google Sheet, see docs/SIGNUPS.md) =================
+const validEmail = e => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e);
+function maybeWelcome() { if (!S.settings.profile && !S.settings.welcomeDone) $('welcome').classList.remove('hidden'); }
+function wNote(m) { $('wNote').textContent = m; }
+$('wGo').addEventListener('click', async () => {
+  const name = $('wName').value.trim(), email = $('wEmail').value.trim();
+  if (!email) { wNote('Enter your email, or press Skip for now.'); return; }
+  if (!validEmail(email)) { wNote('Check your email address.'); return; }
+  S.settings.profile = { id: uid() + uid(), name: name.slice(0, 80), email: email.slice(0, 120), consent: $('wConsent').checked, at: new Date().toISOString(), synced: false };
+  S.settings.welcomeDone = true;
+  $('welcome').classList.add('hidden'); renderAll(); await saveSettings(); syncSignup();
+});
+$('wSkip').addEventListener('click', async () => { S.settings.welcomeDone = true; $('welcome').classList.add('hidden'); await saveSettings(); });
+function platformName() { return NATIVE && CAP.getPlatform ? CAP.getPlatform() : 'web'; }
+async function postSignup(body) {
+  // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
+  await fetch(SIGNUP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+}
+async function syncSignup() {
+  const pr = S.settings.profile;
+  if (!SIGNUP_URL || !pr || pr.synced || !navigator.onLine) return;
+  try {
+    await postSignup({ action: 'upsert', id: pr.id, name: pr.name, email: pr.email, consent: !!pr.consent, signedUp: pr.at, platform: platformName(), version: APP_VERSION });
+    pr.synced = true; await saveSettings();
+  } catch (e) { /* offline or blocked: retried next launch */ }
+}
+window.addEventListener('online', syncSignup);
+function renderProfile() {
+  const pr = S.settings.profile || {};
+  if (document.activeElement !== $('pName')) $('pName').value = pr.name || '';
+  if (document.activeElement !== $('pEmail')) $('pEmail').value = pr.email || '';
+  $('pConsent').checked = !!pr.consent;
+  $('pRemove').classList.toggle('hidden', !S.settings.profile);
+  $('aboutLine').textContent = `TuneTwin ${APP_VERSION} · ${platformName() === 'web' ? 'Web' : platformName() === 'ios' ? 'iPhone & iPad' : 'Android'}`;
+}
+function pNote(m, err) { $('pNote').textContent = m; $('pNote').className = 'notice' + (err ? ' err' : ''); }
+$('pSave').addEventListener('click', async () => {
+  const name = $('pName').value.trim(), email = $('pEmail').value.trim();
+  if (!validEmail(email)) { pNote('Enter a valid email address.', true); return; }
+  const old = S.settings.profile;
+  S.settings.profile = { id: old ? old.id : uid() + uid(), name: name.slice(0, 80), email: email.slice(0, 120), consent: $('pConsent').checked, at: old ? old.at : new Date().toISOString(), synced: false };
+  S.settings.welcomeDone = true; await saveSettings(); renderHome(); await syncSignup(); pNote('Saved.');
+});
+$('pRemove').addEventListener('click', async () => {
+  const b = $('pRemove');
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to remove'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Remove my details'; }, 3000); return; }
+  b.dataset.armed = ''; b.textContent = 'Remove my details';
+  const pr = S.settings.profile; if (!pr) return;
+  if (SIGNUP_URL) { try { await postSignup({ action: 'delete', id: pr.id }); } catch (e) { pNote('You’re offline. Try again when connected so we can delete your details too.', true); return; } }
+  S.settings.profile = null; await saveSettings(); renderAll(); pNote('Your details were removed.');
+});
+
+pickCurrent(); renderAll(); show(route());
 initStore().then(showBackup);
 })();
 </script>

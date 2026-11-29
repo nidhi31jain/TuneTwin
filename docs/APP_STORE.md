@@ -48,8 +48,8 @@ Oldest device to test if you can: an iPhone 6s/SE (1st gen) or iPad Air 2 on iOS
 
 - **Category:** Music (secondary: Education)
 - **Age rating:** 4+
-- **Privacy:** "Data Not Collected" (all data stays on the device; no analytics, no account)
-- **Privacy policy URL:** required. A simple page saying the app collects no data is enough; you can host it with GitHub Pages in this repo.
+- **Privacy (App Privacy):** Data Collected → **Contact Info: Name, Email Address**. Linked to the user: yes. Used for tracking: no. Purpose: **Developer's Communications**. Nothing else is collected (practice data and audio stay on the device). See [SIGNUPS.md](SIGNUPS.md).
+- **Privacy policy URL:** required. `www/privacy.html` is ready (add a contact email first). Host it with GitHub Pages: repo Settings › Pages › deploy from `main`, folder `/www` isn't allowed, so either copy it to `/docs` or use the URL of any page you control.
 - **Screenshots:** required for 6.9" iPhone and 13" iPad (others are scaled from these). Take them in the simulator with ⌘S.
 - Description, keywords (e.g. `practice,piano,music,timer,lesson,ukulele,guitar,violin,teacher`), support URL.
 

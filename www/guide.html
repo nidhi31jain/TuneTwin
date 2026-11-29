@@ -9,6 +9,8 @@
 :root{color-scheme:light dark;--bg:#ffffff;--paper:#f4f6fb;--ink:#16161d;--mute:#5d6273;--line:#d5dcec;--blue:#2b59c3;--soft:#a9b8de;--red:#d92f25}
 @media(prefers-color-scheme:dark){:root{--bg:#14151b;--paper:#1c1e27;--ink:#eceef5;--mute:#a3a8ba;--line:#2f3342;--blue:#7ea2ff;--soft:#4a5578;--red:#ff6b5f}}
 *{box-sizing:border-box;min-width:0}
+/* keep scrolled content from showing through the status bar / notch */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top);background:var(--bg);z-index:1000;pointer-events:none}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;overflow-x:hidden;
 padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
