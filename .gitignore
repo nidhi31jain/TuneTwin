@@ -1,0 +1,9 @@
+node_modules/
+build/
+.DS_Store
+*.log
+# Android (when added): local SDK path and build output
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/

@@ -1,0 +1,28 @@
+{
+  "name": "tunetwin",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TuneTwin: practice timer, credits and record-and-compare for music students.",
+  "scripts": {
+    "runtime": "cp node_modules/@capacitor/core/dist/capacitor.js www/capacitor.js",
+    "sync": "npm run runtime && cap sync",
+    "ios": "npm run sync && cap open ios",
+    "android": "npm run sync && cap open android",
+    "build:ios:sim": "npm run sync && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData build",
+    "icon": "swift scripts/make-icon.swift resources/icon-1024.png 1024 && swift scripts/make-icon.swift www/icon-180.png 180 && swift scripts/make-icon.swift www/icon-512.png 512 && cp resources/icon-1024.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
+    "serve": "npx --yes http-server www -p 8080 -c-1"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/ios": "^7.6.11",
+    "@capacitor/share": "^7.0.4"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.6.11"
+  }
+}

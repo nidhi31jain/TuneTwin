@@ -1,0 +1,13 @@
+{
+  "appId": "com.tunetwin.app",
+  "appName": "TuneTwin",
+  "webDir": "www",
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#ffffff",
+    "limitsNavigationsToAppBoundDomains": false
+  },
+  "android": {
+    "backgroundColor": "#ffffff"
+  }
+}

@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TuneTwin">
+<meta name="theme-color" content="#2b59c3">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>TuneTwin</title>
+<script src="capacitor.js"></script>
+<style>
+/* VOICE: a calm, encouraging music teacher — precise but kind, a little bit of reward.
+   IDEA: a practice notebook: staff paper, a stopwatch on the music stand, blue ink for what matched, red pen for the target.
+   PICTURE: the big running clock beside the credits tally, then the progress chart climbing to the target line.
+   COLOUR and TYPE: paper white, ink black, staff blue, one red pen accent; Figtree throughout.
+   LAYOUT: instrument chips, today (timer + credits), practice time, pieces + report, record a take, send report, logs. */
+:root{color-scheme:light dark;
+--bg:#ffffff;--paper:#f4f6fb;--ink:#16161d;--mute:#5d6273;--line:#d5dcec;--blue:#2b59c3;
+--soft:#a9b8de;--red:#d92f25;--amber:#c98400;
+--blue-bg:rgba(43,89,195,.15);--amber-bg:rgba(201,132,0,.18);--red-bg:rgba(217,47,37,.14);
+--font:Figtree,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif}
+@media(prefers-color-scheme:dark){:root{--bg:#14151b;--paper:#1c1e27;--ink:#eceef5;--mute:#a3a8ba;--line:#2f3342;--blue:#7ea2ff;
+--soft:#4a5578;--red:#ff6b5f;--amber:#f2b53a;--blue-bg:rgba(126,162,255,.15);--amber-bg:rgba(242,181,58,.18);--red-bg:rgba(255,107,95,.14)}}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:hidden;-webkit-tap-highlight-color:transparent;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+@supports(overflow:clip){body{overflow-x:clip}}
+.band{padding:clamp(18px,3vw,36px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px}.brand img{width:48px;height:48px;border-radius:11px;flex:none}
+.band+.band{padding-top:6px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:22px;margin:0 0 10px;font-weight:800}h3{font-size:17px;margin:0 0 4px}
+p{margin:0 0 10px;max-width:68ch}.mute{color:var(--mute)}.small{font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.btn{font:600 15px var(--font);-webkit-user-select:none;user-select:none;-webkit-appearance:none;appearance:none;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px;position:relative}
+button:focus-visible,.btn:focus-within,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+.btn input{position:absolute;width:1px;height:1px;opacity:0}
+.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.go{background:var(--blue);color:#fff;border-color:var(--blue);font-size:17px;padding:0 26px}
+.danger{color:var(--red);border-color:var(--red)}
+.rec{border-color:var(--red);color:var(--red)}.rec.on{background:var(--red);color:#fff}
+input[type=text],input[type=number],input[type=date],input[type=email],select,textarea{font:16px var(--font);min-height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+label.f{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+label.chk{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute);min-height:44px}
+label.chk input{width:20px;height:20px;flex:none}
+.notice{font-size:14px;color:var(--mute);margin-top:8px;min-height:20px}.notice.err{color:var(--red)}
+.chips,.pieces{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px}
+.chips button,.pieces button{flex:none}.chips button.cur,.pieces button.cur{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--paper);border:1px solid var(--line);color:var(--mute);white-space:nowrap}
+.chip.star{color:var(--blue);border-color:var(--blue)}
+.sample{background:var(--paper);border:1px dashed var(--line);border-radius:12px;padding:10px 14px;font-size:14px;margin-top:10px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px}
+.today{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px}
+.clock{font-size:clamp(56px,9vw,92px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.02em;margin:12px 0 6px}
+.clock.run{color:var(--blue)}
+.earn{font-size:15px;min-height:24px}
+.creditBig{font-size:clamp(56px,8vw,80px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.creditBig small{font-size:20px;color:var(--mute);font-weight:600;margin-left:6px}
+.mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.kpi{border-top:3px solid var(--line);padding-top:8px}.kpi b{display:block;font-size:28px;line-height:1.1;white-space:nowrap}.kpi span{font-size:14px;color:var(--mute)}
+.meter{margin-top:12px}.meter .lab{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mute)}
+.meter .lab b{color:var(--ink);font-weight:600}
+.track{position:relative;height:12px;background:var(--bg);border:1px solid var(--line);border-radius:99px;margin-top:4px;overflow:visible}
+.track i{position:absolute;top:0;bottom:0;left:0;border-radius:99px}
+.track em{position:absolute;top:-5px;bottom:-5px;width:2px;background:var(--red)}
+.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:end;margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.status{display:inline-block;font-weight:700;padding:4px 12px;border-radius:99px;font-size:15px;margin-top:6px}
+.st-good{background:var(--blue-bg);color:var(--blue)}
+.st-warn{background:var(--amber-bg);color:var(--amber)}
+.st-bad{background:var(--red-bg);color:var(--red)}
+.st-none{background:var(--paper);color:var(--mute)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px}
+.fig{position:relative;min-height:290px;background:var(--paper);border:1px solid var(--line);border-radius:12px}
+.fig.short{min-height:200px}.fig>svg{position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%}
+.bars{display:grid;gap:12px}
+.bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 3.4em 3.6em;gap:10px;align-items:center;font-size:15px}
+.bar.wide{grid-template-columns:minmax(0,10em) minmax(0,1fr) 5.4em}
+.bar .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .track{margin:0;height:14px;background:var(--paper)}
+.num{text-align:right;font-weight:700;white-space:nowrap}.chg{text-align:right;font-size:14px;white-space:nowrap}
+.up{color:var(--blue)}.down{color:var(--red)}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:16px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mute);margin-top:8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:12px}
+.fname{font-size:14px;color:var(--mute);overflow-wrap:anywhere;min-height:22px}
+.result{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;margin-top:8px}
+.big{font-size:clamp(60px,9vw,88px);font-weight:800;line-height:1}.big small{font-size:26px;color:var(--mute);font-weight:600}
+.strip{display:flex;height:44px;border-radius:8px;overflow:hidden;margin:6px 0 4px;background:var(--paper);border:1px solid var(--line)}
+.strip div{flex:1 1 0;border-right:1px solid var(--bg);cursor:pointer}
+.strip div:hover,.strip div.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.moments{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.moments li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-left:4px solid var(--red);background:var(--paper);padding:10px 12px;border-radius:0 10px 10px 0}
+.moments li.t{border-left-color:var(--amber)}.when{font-weight:700;white-space:nowrap}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}td.n,th.n{text-align:right;white-space:nowrap}
+.editor{display:grid;gap:14px}
+.ef{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px}
+.secrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto;gap:8px;align-items:center}
+.preview{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font-size:14px;max-height:340px;overflow:auto;margin:0}
+.mailgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:18px}
+.hidden{display:none!important}
+@media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.slots{grid-template-columns:1fr}.ef{grid-template-columns:repeat(2,minmax(0,1fr))}.ef label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.cats,.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.result{grid-template-columns:1fr}.bar{grid-template-columns:minmax(0,6em) minmax(0,1fr) 2.6em 3.2em;font-size:14px}.bar.wide{grid-template-columns:minmax(0,7em) minmax(0,1fr) 4.6em}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-top:10px;padding-bottom:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-left:8em;text-align:start}.stack td::before{content:attr(data-l);float:left;width:7.5em;margin-left:-8em}.stack td:empty{display:none}}
+/* iOS 14.0-14.4 has no flexbox gap: fall back to margins */
+.no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .pieces>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .5s ease}}
+</style>
+<script>(function(){var d=document.createElement("div");d.style.cssText="display:flex;flex-direction:column;row-gap:1px;position:absolute";d.appendChild(document.createElement("div"));d.appendChild(document.createElement("div"));document.documentElement.appendChild(d);if(d.scrollHeight!==1)document.documentElement.classList.add("no-flexgap");d.remove()})();
+new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<section class="band">
+  <div class="brand"><img src="icon-180.png" alt=""><h1 style="margin:0">TuneTwin</h1></div>
+  <p class="mute" style="margin-top:8px">Time your practice, earn credits, record yourself against a reference, and track each piece towards its target score and date. <a href="guide.html" style="color:var(--blue);font-weight:600">How to use it</a></p>
+  <div class="chips" id="insts" role="tablist" aria-label="Instrument"></div>
+  <div class="notice" id="saveNote"></div>
+  <div class="sample hidden" id="sampleNote">You’re looking at <b>sample data</b> so you can see how everything works. Nothing here is saved. Start the timer or press <b>+ New piece</b> to begin your own record.</div>
+</section>
+
+<!-- today: timer + credits -->
+<section class="band">
+  <div class="today">
+    <div class="panel">
+      <h2>Practice timer</h2>
+      <label class="f">What are you playing?<select id="tPiece"></select></label>
+      <label class="f hidden" id="tInstWrap" style="margin-top:8px">Instrument<select id="tInst"></select></label>
+      <div class="clock" id="tClock" aria-live="off">0:00:00</div>
+      <div class="earn" id="tEarn"></div>
+      <div class="row" style="margin-top:12px">
+        <button id="tStart" class="go">▶ Start</button>
+        <button id="tPause" class="hidden">❚❚ Pause</button>
+        <button id="tStop" class="primary hidden">■ Stop &amp; save</button>
+        <button id="tDiscard" class="hidden">Discard</button>
+      </div>
+      <div class="notice" id="tNote"></div>
+      <details style="margin-top:6px">
+        <summary class="small" style="cursor:pointer;min-height:32px">Add time I forgot to log</summary>
+        <div class="row" style="margin-top:8px;align-items:end">
+          <label class="f" style="width:7em">Minutes<input type="number" id="mMin" min="1" max="300" value="20"></label>
+          <label class="f" style="width:11em">Date<input type="date" id="mDate"></label>
+          <button id="mAdd">Add session</button>
+        </div>
+        <p class="small mute" style="margin-top:6px">Uses the piece chosen above. Manual sessions are marked in your log.</p>
+      </details>
+    </div>
+    <div class="panel">
+      <h2>Credits</h2>
+      <div class="creditBig" id="cTotal">0<small>credits</small></div>
+      <div class="small mute" id="cRule">Assigned pieces: 1 credit per 10 min · Anything else: 1 credit per 60 min</div>
+      <div class="mini" id="cMini"></div>
+      <div class="meter" id="cGoal"></div>
+      <div class="meter" id="cNextA"></div>
+      <div class="meter" id="cNextF"></div>
+      <div class="row small mute" style="margin-top:12px">Daily goal <input type="number" id="goalIn" min="5" max="240" step="5" style="width:5.5em" aria-label="Daily goal in minutes"> min</div>
+    </div>
+  </div>
+</section>
+
+<!-- practice time -->
+<section class="band">
+  <div class="grid2">
+    <div>
+      <h2>Practice time, last 14 days</h2>
+      <div class="fig short"><svg id="daySvg" role="img" aria-label="Minutes practised per day"></svg></div>
+      <div class="legend"><span><i style="background:var(--blue)"></i>Assigned pieces</span><span><i style="background:var(--soft)"></i>Other playing</span><span><i style="background:var(--red);height:2px;vertical-align:4px"></i>Daily goal</span></div>
+    </div>
+    <div>
+      <h2>What you played, last 30 days</h2>
+      <div class="bars" id="played"></div>
+    </div>
+  </div>
+</section>
+
+<!-- pieces + report -->
+<section class="band">
+  <div class="row" style="justify-content:space-between">
+    <h2 style="margin:0">Pieces</h2>
+    <div class="row"><button id="newPiece" class="primary">+ New piece</button><button id="editPiece">Edit piece</button></div>
+  </div>
+  <div class="pieces" id="pieces" role="tablist" aria-label="Pieces" style="margin-top:8px"></div>
+</section>
+
+<section class="band hidden" id="editorBand">
+  <div class="panel editor">
+    <h2 id="edTitle">New piece</h2>
+    <div class="ef">
+      <label class="f">Piece name<input type="text" id="edName" placeholder="e.g. Für Elise"></label>
+      <label class="f">Instrument<select id="edInst"></select></label>
+      <label class="f">Target score<input type="number" id="edTarget" min="40" max="100" step="1" value="85"></label>
+      <label class="f">Target date<input type="date" id="edDate"></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="edAssigned" checked> <span><b style="color:var(--ink)">Assigned</b> — set by the teacher. Practising it earns 1 credit per 10 minutes.</span></label>
+    <div>
+      <h3>Sections</h3>
+      <p class="small mute">Times are positions in the reference track (m:ss). Leave empty to score the piece as a whole.</p>
+      <div id="secRows" class="editor" style="gap:8px"></div>
+      <div class="row" style="margin-top:8px">
+        <button id="addSec">+ Add section</button>
+        <span class="small mute">or split</span>
+        <input type="text" id="splitLen" placeholder="length m:ss" style="width:8.5em" aria-label="Total length">
+        <span class="small mute">into</span>
+        <input type="number" id="splitN" value="4" min="2" max="12" style="width:5em" aria-label="Number of parts">
+        <button id="doSplit">Split evenly</button>
+      </div>
+    </div>
+    <div class="row">
+      <button id="edSave" class="primary">Save piece</button><button id="edCancel">Cancel</button>
+      <button id="edDelete" class="danger hidden">Delete piece</button>
+    </div>
+    <div class="notice" id="edNote"></div>
+  </div>
+</section>
+
+<section class="band" id="report">
+  <div class="head">
+    <div>
+      <div class="row"><span class="chip" id="rInst"></span><span class="chip" id="rTargetChip"></span><span class="chip star" id="rAssigned"></span></div>
+      <h2 style="font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:10px 0 0" id="rTitle"></h2>
+      <span class="status st-none" id="rStatus"></span>
+      <p class="small mute" style="margin-top:8px" id="rStatusTxt"></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3>Score over time</h3>
+      <p class="small mute">Blue line: estimated whole-piece score after each take. Dots: individual takes. Red dashed lines: target score and date.</p>
+      <div class="fig"><svg id="progSvg" role="img" aria-label="Progress chart"></svg></div>
+    </div>
+    <div>
+      <h3>Sections</h3>
+      <p class="small mute">Latest score per section. Red tick = target; right-hand number = change since your first take.</p>
+      <div class="bars" id="secBars"></div>
+      <h3 style="margin-top:22px">Categories</h3>
+      <div class="cats" id="cats"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="panel">
+    <h2>Record a take</h2>
+    <div class="slots">
+      <div>
+        <h3>1 · Reference track</h3>
+        <div class="fname" id="refName">No file yet</div>
+        <div class="row" style="margin-top:8px">
+          <label class="btn">Upload<input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+          <button id="recRefBtn" class="rec" data-target="ref">● Record</button>
+          <button id="refPlay" disabled>▶ Play</button>
+        </div>
+        <p class="small mute" style="margin:6px 0 0">e.g. your teacher playing it, or a track you saved</p>
+        <div class="row hidden">
+        </div>
+      </div>
+      <div>
+        <h3>2 · Your take</h3>
+        <div class="fname" id="userName">No file yet</div>
+        <div class="row" style="margin-top:8px">
+          <label class="btn">Upload<input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+          <button id="recBtn" class="rec" data-target="user">● Record</button>
+          <button id="userPlay" disabled>▶ Play</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="playAlong"> Play the reference while I record</label>
+      </div>
+      <div>
+        <h3>3 · What did you play?</h3>
+        <label class="f" style="margin-top:8px">This take covers<select id="scope"></select></label>
+        <div class="row" style="margin-top:10px">
+          <button id="compare" class="primary" disabled>Compare &amp; save</button>
+          <button id="demo" class="hidden">Load demo take</button>
+        </div>
+      </div>
+    </div>
+    <div class="notice" id="status" role="status"></div>
+  </div>
+</section>
+
+<section class="band hidden" id="results">
+  <h2>This take</h2>
+  <div class="result">
+    <div><div class="big" id="overall">–</div><div id="verdict"></div></div>
+    <div class="cats" id="tStats" style="margin-top:0"></div>
+  </div>
+  <h3 style="margin-top:22px">Your marked take</h3>
+  <p class="small mute">Each block is about one second. Tap one to hear the reference and then your version.</p>
+  <div class="strip" id="strip"></div>
+  <div class="legend"><span><i style="background:var(--blue)"></i>Matched</span><span><i style="background:var(--amber)"></i>Close or timing slip</span><span><i style="background:var(--red)"></i>Different notes</span><span><i style="background:var(--line)"></i>Rest</span></div>
+  <div class="grid2" style="margin-top:22px">
+    <div><h3>Spots to practise</h3><ul class="moments" id="moments"></ul></div>
+    <div><h3>Your tempo</h3><p class="small mute">Speed against your own average. Above the band is rushing, below is dragging.</p><div class="fig short"><svg id="tempoSvg"></svg></div></div>
+  </div>
+</section>
+
+<!-- send report -->
+<section class="band">
+  <div class="panel">
+    <h2>Send a progress report</h2>
+    <div class="mailgrid">
+      <div class="editor" style="gap:12px">
+        <label class="f">Send to (email addresses, separated by commas)<input type="text" id="mTo" placeholder="teacher@example.com, partner@example.com" autocomplete="off"></label>
+        <label class="f">Period<select id="mPeriod"><option value="7">Last 7 days</option><option value="14">Last 14 days</option><option value="30">Last 30 days</option></select></label>
+        <div class="row">
+          <button id="mSend" class="primary">Send with Gmail</button>
+          <button id="mDraft">Save as Gmail draft</button>
+          <button id="mCopy">Copy text</button>
+        </div>
+        <div class="notice" id="mNote"></div>
+        <p class="small mute" id="mailHint">Sent from your own Gmail account, only when you press the button. The first time, Claude asks you to allow this page to use Gmail.</p>
+      </div>
+      <div>
+        <div class="small mute" id="mSubject" style="margin-bottom:6px"></div>
+        <pre class="preview" id="mPreview"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="grid2">
+    <div><h2>Practice log</h2><div id="sessions"></div><div class="row hidden" id="backup" style="margin-top:12px"><button id="bkSave">Download backup</button><label class="btn">Restore backup<input type="file" id="bkLoad" accept=".json,application/json"></label><span class="small mute" id="bkNote">Your data lives on this device only, so make a backup now and then.</span></div></div>
+    <div><h2>Takes for this piece</h2><div id="takes"></div></div>
+  </div>
+  <details style="margin-top:18px" class="panel">
+    <summary style="cursor:pointer;font-weight:700">Recording on an iPhone or iPad</summary>
+    <p class="small" style="margin-top:8px">Press <b>● Record</b> and allow the microphone when asked. You can also record in <b>Voice Memos</b>, tap ••• › <b>Save to Files</b>, then use <b>Upload</b> under “Reference track” or “Your take”. Camera videos work too. Your reference track is remembered on this device after the first time.</p>
+  </details>
+</section>
+
+<script>
+{
+// ---- analysis core: features, alignment, scoring ----
+const SR = 22050, N = 4096;
+const NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+
+function fft(re, im) {
+  const n = re.length;
+  for (let i = 1, j = 0; i < n; i++) {
+    let bit = n >> 1;
+    for (; j & bit; bit >>= 1) j ^= bit;
+    j ^= bit;
+    if (i < j) { let t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+  }
+  for (let len = 2; len <= n; len <<= 1) {
+    const ang = -2 * Math.PI / len, wr = Math.cos(ang), wi = Math.sin(ang), h = len >> 1;
+    for (let i = 0; i < n; i += len) {
+      let cr = 1, ci = 0;
+      for (let k = 0; k < h; k++) {
+        const a = i + k, b = a + h;
+        const tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+        re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+        const t = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = t;
+      }
+    }
+  }
+}
+
+const WIN = (() => { const w = new Float64Array(N); for (let i = 0; i < N; i++) w[i] = 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (N - 1)); return w; })();
+const PCM = (() => {
+  const p = new Int8Array(N / 2).fill(-1);
+  for (let k = 1; k < N / 2; k++) {
+    const f = k * SR / N;
+    if (f >= 60 && f <= 2100) { const m = 69 + 12 * Math.log2(f / 440); p[k] = ((Math.round(m) % 12) + 12) % 12; }
+  }
+  return p;
+})();
+
+function features(x, hop) {
+  const nF = Math.max(1, Math.floor((x.length - N) / hop) + 1);
+  const chroma = new Float32Array(nF * 12), rms = new Float32Array(nF), pitch = new Float32Array(nF).fill(NaN);
+  const re = new Float64Array(N), im = new Float64Array(N);
+  const minL = Math.floor(SR / 1100), maxL = Math.ceil(SR / 65);
+  for (let f = 0; f < nF; f++) {
+    const off = f * hop; let s = 0;
+    for (let i = 0; i < N; i++) { const v = x[off + i] || 0; s += v * v; re[i] = v * WIN[i]; im[i] = 0; }
+    rms[f] = Math.sqrt(s / N);
+    if (s < 1e-10) continue;
+    fft(re, im);
+    const c = f * 12;
+    for (let k = 0; k < N; k++) {
+      const p = re[k] * re[k] + im[k] * im[k];
+      if (k < N / 2 && PCM[k] >= 0) chroma[c + PCM[k]] += Math.sqrt(p);
+      re[k] = p; im[k] = 0;
+    }
+    let nn = 0; for (let q = 0; q < 12; q++) nn += chroma[c + q] ** 2;
+    nn = Math.sqrt(nn); if (nn > 0) for (let q = 0; q < 12; q++) chroma[c + q] /= nn;
+    fft(re, im); // autocorrelation
+    const a0 = re[0]; if (a0 <= 0) continue;
+    let mx = -Infinity; for (let l = minL; l <= maxL; l++) if (re[l] > mx) mx = re[l];
+    if (mx / a0 < 0.45) continue;
+    const thr = 0.88 * mx;
+    for (let l = minL + 1; l < maxL; l++) {
+      if (re[l] >= thr && re[l] >= re[l - 1] && re[l] >= re[l + 1]) {
+        const y0 = re[l - 1], y1 = re[l], y2 = re[l + 1], den = y0 - 2 * y1 + y2;
+        const d = den ? 0.5 * (y0 - y2) / den : 0;
+        pitch[f] = 69 + 12 * Math.log2(SR / (l + d) / 440);
+        break;
+      }
+    }
+  }
+  const sorted = Array.from(rms).sort((a, b) => a - b);
+  const p95 = sorted[Math.floor(0.95 * (nF - 1))] || 0;
+  const thr = Math.max(p95 * 0.06, 1e-5);
+  const silent = new Uint8Array(nF); let start = -1, end = -1;
+  for (let f = 0; f < nF; f++) {
+    if (rms[f] < thr) { silent[f] = 1; pitch[f] = NaN; } else { if (start < 0) start = f; end = f; }
+  }
+  if (start < 0) { start = 0; end = nF - 1; }
+  return { nF, chroma, rms, pitch, silent, start, end };
+}
+
+function frameCost(R, U, a, b) {
+  const sa = R.silent[a], sb = U.silent[b];
+  if (sa && sb) return 0;
+  if (sa || sb) return 0.9;
+  let d = 0; const ao = a * 12, bo = b * 12;
+  for (let k = 0; k < 12; k++) d += R.chroma[ao + k] * U.chroma[bo + k];
+  return 1 - d;
+}
+
+function dtw(R, U) {
+  const n = R.end - R.start + 1, m = U.end - U.start + 1, P = 0.12;
+  const D = new Float32Array(n * m), dir = new Uint8Array(n * m);
+  for (let i = 0; i < n; i++) {
+    const a = R.start + i;
+    for (let j = 0; j < m; j++) {
+      const c = frameCost(R, U, a, U.start + j), idx = i * m + j;
+      if (i === 0 && j === 0) { D[0] = c; continue; }
+      let best = Infinity, bd = 0;
+      if (i > 0 && j > 0) { best = D[idx - m - 1]; bd = 0; }
+      if (i > 0) { const v = D[idx - m] + P; if (v < best) { best = v; bd = 1; } }
+      if (j > 0) { const v = D[idx - 1] + P; if (v < best) { best = v; bd = 2; } }
+      D[idx] = best + c; dir[idx] = bd;
+    }
+  }
+  const pi = [], pj = [], pc = []; let i = n - 1, j = m - 1;
+  for (;;) {
+    pi.push(i); pj.push(j); pc.push(frameCost(R, U, R.start + i, U.start + j));
+    if (i === 0 && j === 0) break;
+    const d = dir[i * m + j];
+    if (d === 0) { i--; j--; } else if (d === 1) i--; else j--;
+  }
+  pi.reverse(); pj.reverse(); pc.reverse();
+  return { n, m, pi, pj, pc };
+}
+
+function analyse(xr, xu, opts) {
+  const chromaOnly = !!(opts && opts.chromaOnly);
+  const L = Math.max(xr.length, xu.length);
+  const hop = Math.max(1024, Math.ceil((L - N) / 2000));
+  const fs = SR / hop;
+  const R = features(xr, hop), U = features(xu, hop);
+  const { n, m, pi, pj, pc } = dtw(R, U);
+  const sJ = new Float64Array(n), cnt = new Float64Array(n), sC = new Float64Array(n);
+  for (let k = 0; k < pi.length; k++) { sJ[pi[k]] += pj[k]; cnt[pi[k]]++; sC[pi[k]] += pc[k]; }
+  const wj = new Float64Array(n), sim = new Float64Array(n);
+  for (let i = 0; i < n; i++) { wj[i] = sJ[i] / cnt[i]; sim[i] = 1 - sC[i] / cnt[i]; }
+  const ratio = m / n, W = Math.max(4, Math.round(2 * fs)), h = W >> 1;
+  const tempo = new Float64Array(n);
+  for (let i = 0; i < n; i++) {
+    const a = Math.max(0, i - h), b = Math.min(n - 1, i + h);
+    const slope = (wj[b] - wj[a]) / Math.max(1, b - a);
+    tempo[i] = Math.min(200, Math.max(40, slope > 0 ? 100 * ratio / slope : 200));
+  }
+  const refMidi = new Float64Array(n), userMidi = new Float64Array(n), v = new Float64Array(n).fill(NaN), cents = [];
+  for (let i = 0; i < n; i++) {
+    const a = R.start + i, b = U.start + Math.round(wj[i]);
+    const rm = R.pitch[a], um = U.pitch[b];
+    refMidi[i] = rm; userMidi[i] = NaN;
+    if (R.silent[a]) continue;
+    let pv = null;
+    if (!chromaOnly && isFinite(rm) && isFinite(um)) {
+      const d = um - rm, f = d - 12 * Math.round(d / 12);
+      userMidi[i] = rm + f;
+      const af = Math.abs(f);
+      pv = af < 0.45 ? 1 : af < 0.65 ? 0.5 : 0;
+      if (af < 0.45) cents.push(f * 100);
+    } else if (isFinite(um)) userMidi[i] = um;
+    const cv = sim[i] >= 0.86 ? 1 : sim[i] >= 0.74 ? 0.5 : 0;
+    v[i] = pv === null ? cv : Math.max(pv, cv === 1 ? 0.5 : 0);
+  }
+  let vs = 0, vn = 0, tg = 0;
+  for (let i = 0; i < n; i++) if (isFinite(v[i])) { vs += v[i]; vn++; if (Math.abs(tempo[i] - 100) <= 15) tg++; }
+  const notes = vn ? 100 * vs / vn : 0, timing = vn ? 100 * tg / vn : 0;
+  cents.sort((a, b) => a - b);
+  const tuning = !chromaOnly && cents.length >= 8 ? cents[cents.length >> 1] : null;
+  const speed = 100 * n / m;
+  const overall = Math.round(0.7 * notes + 0.3 * timing);
+
+  const C = Math.max(1, Math.round(fs)), chunks = [];
+  for (let s = 0; s < n; s += C) {
+    const e = Math.min(n, s + C); let sv = 0, k = 0, st = 0;
+    for (let i = s; i < e; i++) if (isFinite(v[i])) { sv += v[i]; st += tempo[i]; k++; }
+    chunks.push({
+      score: k ? sv / k : null, tempo: k ? st / k : null,
+      r0: (R.start + s) / fs, r1: (R.start + e) / fs,
+      u0: (U.start + wj[s]) / fs, u1: (U.start + wj[e - 1] + 1) / fs,
+      x0: s / n, x1: e / n
+    });
+  }
+  const moments = [];
+  let cur = null;
+  chunks.forEach((c, idx) => {
+    const badN = c.score !== null && c.score < 0.6;
+    const badT = c.tempo !== null && Math.abs(c.tempo - 100) > 20;
+    const kind = badN ? 'notes' : badT ? (c.tempo > 100 ? 'rushed' : 'dragged') : null;
+    if (kind && cur && cur.kind === kind && cur.last === idx - 1) {
+      cur.r1 = c.r1; cur.u1 = c.u1; cur.last = idx; cur.sum += kind === 'notes' ? c.score : c.tempo; cur.k++;
+    } else if (kind) {
+      cur = { kind, r0: c.r0, r1: c.r1, u0: c.u0, u1: c.u1, last: idx, sum: kind === 'notes' ? c.score : c.tempo, k: 1 };
+      moments.push(cur);
+    } else cur = null;
+  });
+  moments.forEach(mo => {
+    mo.avg = mo.sum / mo.k;
+    mo.sev = mo.kind === 'notes' ? (1 - mo.avg) * 1.5 * mo.k : Math.abs(mo.avg - 100) / 50 * mo.k;
+  });
+  const top = moments.sort((a, b) => b.sev - a.sev).slice(0, 6).sort((a, b) => a.r0 - b.r0);
+  const refT = new Float64Array(n); for (let i = 0; i < n; i++) refT[i] = (R.start + i) / fs;
+  return { n, m, fs, refT, refMidi, userMidi, tempo, v, chunks, moments: top,
+    scores: { overall, notes, timing, tuning, speed } };
+}
+
+function midiName(m) { const r = Math.round(m); return NOTE[((r % 12) + 12) % 12] + (Math.floor(r / 12) - 1); }
+
+// ---- demo audio: a public-domain melody (Twinkle Twinkle), plucked tone ----
+function synth(notes, opts) {
+  const { lead = 0, beat = 0.5, detune = 0, tempoAt = () => 1, noise = 0 } = opts || {};
+  let t = lead; const ev = [];
+  notes.forEach(([mid, b], idx) => { const d = b * beat / tempoAt(idx); ev.push([t, mid, d]); t += d; });
+  const len = Math.ceil((t + 0.8) * SR), x = new Float32Array(len);
+  for (const [t0, mid, d] of ev) {
+    const f = 440 * 2 ** ((mid - 69 + detune / 100) / 12), s0 = Math.floor(t0 * SR), dn = Math.floor((d + 0.3) * SR);
+    for (let i = 0; i < dn && s0 + i < len; i++) {
+      const tt = i / SR, env = Math.min(1, tt * 200) * Math.exp(-tt * 3.2) * (tt > d ? Math.exp(-(tt - d) * 25) : 1);
+      let y = 0; for (let k = 1; k <= 6; k++) y += Math.sin(2 * Math.PI * f * k * tt) / k;
+      x[s0 + i] += 0.22 * env * y;
+    }
+  }
+  if (noise) for (let i = 0; i < len; i++) x[i] += noise * (Math.random() * 2 - 1);
+  return x;
+}
+const TWINKLE = [[72,1],[72,1],[79,1],[79,1],[81,1],[81,1],[79,2],[77,1],[77,1],[76,1],[76,1],[74,1],[74,1],[72,2],
+  [79,1],[79,1],[77,1],[77,1],[76,1],[76,1],[74,2],[79,1],[79,1],[77,1],[77,1],[76,1],[76,1],[74,2]];
+function demoPair() {
+  const ref = synth(TWINKLE, { beat: 0.5 });
+  const take = TWINKLE.map(([m, b], i) => [i === 10 ? 77 : m, b]); // one wrong note
+  const user = synth(take, { lead: 1.0, beat: 0.5, detune: 14, noise: 0.003,
+    tempoAt: i => (i >= 15 && i <= 20 ? 1.35 : 0.95) });
+  return { ref, user };
+}
+
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const INSTR = {
+  piano: { label: 'Piano', chromaOnly: true }, ukulele: { label: 'Ukulele', chromaOnly: false },
+  guitar: { label: 'Guitar', chromaOnly: false }, violin: { label: 'Violin', chromaOnly: false },
+  voice: { label: 'Voice', chromaOnly: false }, other: { label: 'Other', chromaOnly: true }
+};
+const instLabel = k => (INSTR[k] || INSTR.other).label;
+const DAY = 864e5, A_RATE = 10, F_RATE = 60;
+const today0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const isoDay = d => { const z = new Date(d); return z.getFullYear() + '-' + String(z.getMonth() + 1).padStart(2, '0') + '-' + String(z.getDate()).padStart(2, '0'); };
+const parseDay = s => { const [y, m, d] = String(s || '').split('-').map(Number); return y ? new Date(y, m - 1, d) : null; };
+const fmtDate = d => new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' });
+const fmtShort = d => new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' });
+const fmt = t => { t = Math.max(0, t || 0); return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0'); };
+const fmtMin = m => { m = Math.round(m || 0); return m < 60 ? m + ' min' : Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0') + ' min'; };
+const fmtHrs = m => (m / 60).toFixed(m < 600 ? 1 : 0);
+const parseT = s => { s = String(s || '').trim(); if (!s) return null; const p = s.split(':').map(Number); if (p.some(isNaN)) return null; return p.length === 2 ? p[0] * 60 + p[1] : p[0]; };
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// ================= native (iOS / Android app via Capacitor) =================
+const CAP = window.Capacitor;
+const NATIVE = !!(CAP && CAP.isNativePlatform && CAP.isNativePlatform());
+const plugin = n => (NATIVE && CAP.registerPlugin ? CAP.registerPlugin(n) : null);
+const FS = plugin('Filesystem'), SHARE = plugin('Share');
+const DATA_FILE = 'tunetwin-data.json';
+// The app keeps a JSON file in its private Library folder (included in iCloud/device backups),
+// so data survives even if iOS clears the web view's localStorage.
+async function fileLoad() {
+  try { const r = await FS.readFile({ path: DATA_FILE, directory: 'LIBRARY', encoding: 'utf8' }); return JSON.parse(r.data); }
+  catch (e) { return null; }
+}
+let fileTimer = null, fileBusy = Promise.resolve();
+function fileSave() {
+  clearTimeout(fileTimer);
+  fileTimer = setTimeout(() => {
+    const data = JSON.stringify({ app: 'tunetwin', v: 1, pieces: S.pieces, takes: S.takes, logs: S.logs, settings: S.settings });
+    fileBusy = fileBusy.then(() => FS.writeFile({ path: DATA_FILE, directory: 'LIBRARY', encoding: 'utf8', data, recursive: true }))
+      .catch(() => note('Could not save just now. Your last change may not be stored.', true));
+  }, 250);
+}
+async function shareFile(name, text, title) {
+  const w = await FS.writeFile({ path: name, directory: 'CACHE', encoding: 'utf8', data: text, recursive: true });
+  await SHARE.share({ title, files: [w.uri] });
+}
+
+// ================= storage =================
+const S = { mode: 'loading', pieces: [], takes: {}, logs: {}, settings: { recipients: [], dailyGoal: 20, timer: null }, inst: 'piano', cur: null, col: null };
+const chains = {};
+function queue(key, fn) { chains[key] = (chains[key] || Promise.resolve()).then(fn, fn); return chains[key]; }
+function note(msg, err) { const n = $('saveNote'); n.textContent = msg; n.className = 'notice' + (err ? ' err' : ''); }
+function applyData(d) { if (d) { S.pieces = d.pieces || []; S.takes = d.takes || {}; S.logs = d.logs || {}; S.settings = Object.assign(S.settings, d.settings || {}); } }
+function lsLoad() { try { applyData(JSON.parse(localStorage.getItem('pc3') || 'null')); } catch (e) {} }
+function lsSave() { try { localStorage.setItem('pc3', JSON.stringify({ pieces: S.pieces, takes: S.takes, logs: S.logs, settings: S.settings })); } catch (e) {} if (NATIVE && FS) fileSave(); }
+async function writeDoc(id, body) {
+  if (S.mode === 'cloud') {
+    try { await queue(id, () => S.col.doc(id).set(body)); }
+    catch (e) { note(e && e.code === 'quota_exceeded' ? 'Your storage is full. Delete an old piece to save more.' : 'Could not save just now. Your last change may not be stored.', true); }
+  } else lsSave();
+}
+async function removeDoc(id) { if (S.mode === 'cloud') { try { await queue(id, () => S.col.doc(id).delete()); } catch (e) {} } else lsSave(); }
+const savePiece = async p => { const i = S.pieces.findIndex(x => x.id === p.id); if (i < 0) S.pieces.push(p); else S.pieces[i] = p; await writeDoc('p-' + p.id, p); };
+const saveTakes = pid => writeDoc('t-' + pid, { pieceId: pid, takes: S.takes[pid] || [] });
+const saveLog = month => writeDoc('log-' + month, { month, sessions: S.logs[month] || [] });
+const saveSettings = () => writeDoc('settings', S.settings);
+async function deletePiece(pid) { S.pieces = S.pieces.filter(p => p.id !== pid); delete S.takes[pid]; await removeDoc('p-' + pid); await removeDoc('t-' + pid); }
+function useLocal(why) { S.mode = 'local'; lsLoad(); note(why); afterLoad(); }
+let loadedOnce = false;
+function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); } }
+async function initStore() {
+  if (NATIVE && FS) {
+    S.mode = 'local';
+    const d = await fileLoad();
+    if (d) applyData(d); else { lsLoad(); if (S.pieces.length || Object.keys(S.logs).length) fileSave(); }
+    note(''); afterLoad(); return;
+  }
+  const C = window.claude;
+  if (!C || !C.use) { useLocal('Saved in this browser only.'); return; }
+  const timer = setTimeout(() => note('Can’t reach your saved data yet. Check your connection.', true), 10000);
+  try {
+    const [db, user] = await Promise.all([C.use('db'), C.use('user')]);
+    const id = user ? await user.id() : null;
+    if (!db || !id) { clearTimeout(timer); useLocal('Sign in to keep your progress across devices. For now it’s saved in this browser only.'); return; }
+    S.col = db.collection('data/users/' + id); S.mode = 'cloud';
+    S.col.onSnapshot(snap => {
+      if (!snap.metadata.fromCache) { clearTimeout(timer); note(''); }
+      const pieces = [], takes = {}, logs = {};
+      snap.docs.forEach(d => {
+        const b = d.data(); if (!b) return;
+        if (d.id.startsWith('p-')) pieces.push(b);
+        else if (d.id.startsWith('t-')) takes[b.pieceId] = Array.isArray(b.takes) ? b.takes : [];
+        else if (d.id.startsWith('log-')) logs[b.month] = Array.isArray(b.sessions) ? b.sessions : [];
+        else if (d.id === 'settings') S.settings = Object.assign({ recipients: [], dailyGoal: 20, timer: null }, b);
+      });
+      S.pieces = pieces.sort((a, b) => (a.created || '').localeCompare(b.created || '')); S.takes = takes; S.logs = logs;
+      afterLoad();
+    }, () => { clearTimeout(timer); useLocal('Your saved data couldn’t be loaded, so changes are kept in this browser for now.'); });
+  } catch (e) { clearTimeout(timer); useLocal('Saved in this browser only.'); }
+}
+
+// ================= sample data (only while you have nothing saved) =================
+const SAMPLE = (() => {
+  const t0 = today0().getTime();
+  const p = { id: 'sample', sample: true, title: 'Sample: Twinkle Twinkle', instrument: 'piano', assigned: true, targetScore: 85,
+    targetDate: isoDay(t0 + 24 * DAY), created: '', refDur: 15.5,
+    sections: [{ id: 'a', name: 'Opening', start: 0, end: 5.5 }, { id: 'b', name: 'Middle', start: 5.5, end: 10.5 }, { id: 'c', name: 'Ending', start: 10.5, end: 15.5 }] };
+  const plan = [[-33, 'all', 52, 44, 58], [-30, 'b', 0, 49, 0], [-27, 'all', 60, 52, 61], [-23, 'b', 0, 58, 0], [-20, 'c', 0, 0, 66],
+    [-17, 'all', 68, 61, 70], [-13, 'b', 0, 66, 0], [-10, 'all', 74, 67, 75], [-6, 'all', 78, 70, 78], [-3, 'b', 0, 73, 0], [-1, 'all', 82, 74, 80]];
+  const takes = plan.map(([d, sc, a, b, c], i) => {
+    const sec = {}; if (a) sec.a = { score: a }; if (b) sec.b = { score: b }; if (c) sec.c = { score: c };
+    const v = Object.values(sec), avg = v.reduce((s, x) => s + x.score, 0) / v.length;
+    return { id: 's' + i, at: new Date(t0 + d * DAY + 18 * 36e5).toISOString(), scope: sc, overall: Math.round(avg), notes: Math.round(avg + 3), timing: Math.round(avg - 6), tuning: null, speed: Math.round(80 + i * 1.5), sec };
+  });
+  const sessions = [];
+  const mins = [25, 0, 30, 15, 40, 20, 0, 35, 25, 30, 0, 45, 20, 30];
+  mins.forEach((m, i) => { if (!m) return; const at = new Date(t0 - (13 - i) * DAY + 17.5 * 36e5).toISOString();
+    sessions.push({ id: 'ss' + i, at, mins: m, pieceId: 'sample', label: p.title, instrument: 'piano', assigned: true });
+    if (i % 3 === 0) sessions.push({ id: 'sf' + i, at, mins: 15, pieceId: null, label: 'Free play', instrument: 'piano', assigned: false }); });
+  return { p, takes, sessions };
+})();
+const realSessions = () => Object.values(S.logs).flat();
+const isSample = () => !S.pieces.length && !realSessions().length && !(S.settings.timer);
+const allSessions = () => (isSample() ? SAMPLE.sessions : realSessions()).slice().sort((a, b) => a.at.localeCompare(b.at));
+const instSessions = () => allSessions().filter(s => S.inst === 'all' || s.instrument === S.inst);
+const instPieces = () => (S.pieces.length ? S.pieces : [SAMPLE.p]).filter(p => S.inst === 'all' || p.instrument === S.inst);
+function pickCurrent() { const list = instPieces(); if (!list.some(p => p.id === S.cur)) S.cur = list.length ? list[list.length - 1].id : null; }
+const findPiece = id => id === 'sample' ? SAMPLE.p : S.pieces.find(p => p.id === id);
+const curPiece = () => S.cur ? findPiece(S.cur) : null;
+const curTakes = () => (S.cur === 'sample' ? SAMPLE.takes : (S.takes[S.cur] || [])).slice().sort((a, b) => a.at.localeCompare(b.at));
+
+// ================= credits & time =================
+function creditCalc(sessions) {
+  let a = 0, f = 0; sessions.forEach(s => { if (s.assigned) a += s.mins; else f += s.mins; });
+  const aC = Math.floor(a / A_RATE + 1e-9), fC = Math.floor(f / F_RATE + 1e-9);
+  return { aMin: a, fMin: f, aC, fC, total: aC + fC, toA: A_RATE - (a - aC * A_RATE), toF: F_RATE - (f - fC * F_RATE) };
+}
+function creditsBetween(sessions, from, to) {
+  const upTo = t => creditCalc(sessions.filter(s => new Date(s.at).getTime() < t));
+  return upTo(to).total - upTo(from).total;
+}
+function dayMinutes(sessions) { const m = {}; sessions.forEach(s => { const k = isoDay(s.at); m[k] = m[k] || { a: 0, f: 0 }; m[k][s.assigned ? 'a' : 'f'] += s.mins; }); return m; }
+function goalStreak(sessions, goal) {
+  const dm = dayMinutes(sessions), ok = k => dm[k] && dm[k].a + dm[k].f >= goal;
+  let d = today0(), n = 0; if (!ok(isoDay(d))) d = new Date(d.getTime() - DAY);
+  while (ok(isoDay(d))) { n++; d = new Date(d.getTime() - DAY); }
+  return n;
+}
+
+// ================= timer =================
+let tickH = null, stopArmed = false, timerFollow = null;
+const T = () => S.settings.timer;
+function elapsedMs() { const t = T(); if (!t) return 0; return (t.accMs || 0) + (t.running ? Date.now() - t.startedAt : 0); }
+function timerTarget() {
+  const v = $('tPiece').value;
+  if (v && v !== 'free') { const p = findPiece(v); if (p && !p.sample) return { pieceId: p.id, label: p.title, instrument: p.instrument, assigned: !!p.assigned }; }
+  const inst = S.inst === 'all' ? $('tInst').value : S.inst;
+  return { pieceId: null, label: 'Free play', instrument: inst, assigned: false };
+}
+function renderTimerOptions() {
+  const list = S.pieces.filter(p => S.inst === 'all' || p.instrument === S.inst);
+  const asg = list.filter(p => p.assigned), oth = list.filter(p => !p.assigned);
+  const t = T(), prev = t ? (t.pieceId || 'free') : $('tPiece').value;
+  let h = '';
+  if (asg.length) h += `<optgroup label="Assigned — 1 credit / 10 min">${asg.map(p => `<option value="${esc(p.id)}">★ ${esc(p.title)}</option>`).join('')}</optgroup>`;
+  h += `<optgroup label="Not assigned — 1 credit / 60 min">${oth.map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}<option value="free">Free play / something else</option></optgroup>`;
+  $('tPiece').innerHTML = h;
+  const has = v => [...$('tPiece').options].some(o => o.value === v);
+  if (!t && S.cur && S.cur !== 'sample' && S.cur !== timerFollow && has(S.cur)) { $('tPiece').value = S.cur; timerFollow = S.cur; }
+  else if (has(prev)) $('tPiece').value = prev;
+  $('tInst').innerHTML = Object.entries(INSTR).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+  if (t && t.instrument) $('tInst').value = t.instrument;
+  syncTimerUI();
+}
+function syncTimerUI() {
+  const t = T(), on = !!t;
+  $('tInstWrap').classList.toggle('hidden', !(S.inst === 'all' && $('tPiece').value === 'free'));
+  $('tPiece').disabled = on; $('tInst').disabled = on;
+  $('tStart').classList.toggle('hidden', on && t.running);
+  $('tStart').textContent = on ? '▶ Resume' : '▶ Start';
+  $('tPause').classList.toggle('hidden', !(on && t.running));
+  $('tStop').classList.toggle('hidden', !on); $('tDiscard').classList.toggle('hidden', !on);
+  if (on && t.running) { if (!tickH) tickH = setInterval(tickTimer, 1000); } else { clearInterval(tickH); tickH = null; }
+  tickTimer();
+}
+function tickTimer() {
+  const ms = elapsedMs(), s = Math.floor(ms / 1000), t = T();
+  $('tClock').textContent = Math.floor(s / 3600) + ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+  $('tClock').classList.toggle('run', !!(t && t.running));
+  const tg = t ? { assigned: t.assigned, label: t.label } : timerTarget();
+  const base = realSessions().filter(x => S.inst === 'all' || x.instrument === (t ? t.instrument : tg.instrument));
+  const before = creditCalc(base).total, after = creditCalc(base.concat([{ mins: ms / 60000, assigned: tg.assigned }])).total;
+  const rate = tg.assigned ? '★ Assigned: 1 credit every 10 min' : 'Not assigned: 1 credit every 60 min';
+  $('tEarn').innerHTML = t ? `${esc(rate)} · <b>${after - before} credit${after - before === 1 ? '' : 's'}</b> earned so far` : esc(rate);
+}
+$('tPiece').addEventListener('change', syncTimerUI);
+$('tStart').addEventListener('click', async () => {
+  const t = T(); stopArmed = false;
+  if (t) { t.running = true; t.startedAt = Date.now(); }
+  else { const tg = timerTarget(); S.settings.timer = Object.assign(tg, { running: true, startedAt: Date.now(), accMs: 0, began: new Date().toISOString() }); }
+  $('tNote').textContent = ''; syncTimerUI(); renderSample(); await saveSettings();
+});
+$('tPause').addEventListener('click', async () => { const t = T(); if (!t) return; t.accMs = elapsedMs(); t.running = false; syncTimerUI(); await saveSettings(); });
+$('tDiscard').addEventListener('click', async () => {
+  const b = $('tDiscard'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to discard'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Discard'; }, 3000); return; }
+  b.dataset.armed = ''; b.textContent = 'Discard'; S.settings.timer = null; syncTimerUI(); $('tNote').textContent = 'Session discarded.'; await saveSettings(); renderAll();
+});
+$('tStop').addEventListener('click', async () => {
+  const t = T(); if (!t) return;
+  const mins = Math.round(elapsedMs() / 6000) / 10;
+  if (mins > 180 && !stopArmed) { stopArmed = true; $('tNote').textContent = `That’s ${fmtMin(mins)}. If you forgot to stop the timer, press Discard and add the real time below. Otherwise press Stop & save again.`; return; }
+  stopArmed = false;
+  if (mins < 1) { S.settings.timer = null; syncTimerUI(); $('tNote').textContent = 'Less than a minute, so nothing was logged.'; await saveSettings(); return; }
+  const before = creditCalc(realSessions().filter(x => x.instrument === t.instrument)).total;
+  const s = { id: uid(), at: t.began || new Date(Date.now() - mins * 60000).toISOString(), mins, pieceId: t.pieceId, label: t.label, instrument: t.instrument, assigned: !!t.assigned };
+  await addSession(s);
+  S.settings.timer = null; await saveSettings();
+  const got = creditCalc(realSessions().filter(x => x.instrument === t.instrument)).total - before;
+  syncTimerUI(); renderAll();
+  $('tNote').textContent = `Saved ${fmtMin(mins)} on ${s.label}. You earned ${got} credit${got === 1 ? '' : 's'}.`;
+});
+async function addSession(s) {
+  const month = isoDay(s.at).slice(0, 7);
+  S.logs[month] = (S.logs[month] || []).concat(s);
+  await saveLog(month);
+}
+$('mDate').value = isoDay(Date.now());
+$('mAdd').addEventListener('click', async () => {
+  const m = clamp(parseFloat($('mMin').value) || 0, 0, 300), d = parseDay($('mDate').value);
+  if (m < 1 || !d) { $('tNote').textContent = 'Enter minutes and a date.'; return; }
+  if (d > today0()) { $('tNote').textContent = 'That date is in the future.'; return; }
+  const tg = timerTarget(); if (isoDay(d) === isoDay(Date.now())) d.setTime(Date.now() - m * 60000); else d.setHours(18, 0, 0, 0);
+  await addSession(Object.assign(tg, { id: uid(), at: d.toISOString(), mins: m, manual: true }));
+  $('tNote').textContent = `Added ${fmtMin(m)} on ${tg.label} for ${fmtShort(d)}.`; renderAll();
+});
+$('goalIn').addEventListener('change', async () => { S.settings.dailyGoal = clamp(parseInt($('goalIn').value) || 20, 5, 240); renderCredits(); renderDays(); await saveSettings(); });
+
+// ================= render: credits, days, played =================
+function meter(el, label, right, frac, colour, mark) {
+  el.innerHTML = `<div class="lab"><span>${label}</span><b>${esc(right)}</b></div><div class="track"><i style="width:${clamp(frac, 0, 1) * 100}%;background:${colour}"></i>${mark != null ? `<em style="left:${mark * 100}%"></em>` : ''}</div>`;
+}
+function renderCredits() {
+  const ss = instSessions(), c = creditCalc(ss), goal = S.settings.dailyGoal || 20;
+  const dm = dayMinutes(ss), td = dm[isoDay(Date.now())] || { a: 0, f: 0 }, todayMin = td.a + td.f + (T() && (S.inst === 'all' || T().instrument === S.inst) ? elapsedMs() / 60000 : 0);
+  const weekStart = today0().getTime() - 6 * DAY, wk = ss.filter(s => new Date(s.at).getTime() >= weekStart).reduce((a, s) => a + s.mins, 0);
+  $('cTotal').innerHTML = c.total + `<small>credit${c.total === 1 ? '' : 's'}${S.inst === 'all' ? '' : ' · ' + esc(instLabel(S.inst))}</small>`;
+  $('cMini').innerHTML = [[fmtHrs(c.aMin + c.fMin) + ' h', 'Total played'], [fmtMin(wk), 'Last 7 days'], [goalStreak(ss, goal), 'Days in a row at goal']]
+    .map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  meter($('cGoal'), 'Today vs daily goal', `${Math.round(todayMin)} / ${goal} min`, todayMin / goal, todayMin >= goal ? 'var(--blue)' : 'var(--amber)');
+  meter($('cNextA'), `★ Assigned · ${c.aC} credit${c.aC === 1 ? '' : 's'} from ${fmtMin(c.aMin)}`, `${Math.ceil(c.toA)} min to next`, 1 - c.toA / A_RATE, 'var(--blue)');
+  meter($('cNextF'), `Other playing · ${c.fC} credit${c.fC === 1 ? '' : 's'} from ${fmtMin(c.fMin)}`, `${Math.ceil(c.toF)} min to next`, 1 - c.toF / F_RATE, 'var(--soft)');
+  $('goalIn').value = goal;
+}
+const daySvg = $('daySvg');
+function renderDays() {
+  const W = daySvg.clientWidth, H = daySvg.clientHeight; if (!W) return;
+  const ss = instSessions(), dm = dayMinutes(ss), goal = S.settings.dailyGoal || 20, t0 = today0().getTime();
+  const days = Array.from({ length: 14 }, (_, i) => { const d = t0 - (13 - i) * DAY, k = isoDay(d); return { d, k, ...(dm[k] || { a: 0, f: 0 }) }; });
+  const mx = Math.max(goal * 1.3, ...days.map(x => x.a + x.f)), narrow = W < 520;
+  const L = 36, R = 10, T0 = 12, B = 26, bw = (W - L - R) / 14;
+  const Y = v => T0 + (1 - v / mx) * (H - T0 - B);
+  let g = '';
+  const step = mx > 150 ? 60 : mx > 60 ? 30 : 15;
+  for (let v = 0; v <= mx; v += step) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+  days.forEach((x, i) => {
+    const x0 = L + i * bw + bw * 0.18, w = bw * 0.64;
+    if (x.a) g += `<rect x="${x0}" y="${Y(x.a)}" width="${w}" height="${Y(0) - Y(x.a)}" rx="3" fill="var(--blue)"><title>${esc(fmtShort(x.d))}: ${Math.round(x.a)} min assigned</title></rect>`;
+    if (x.f) g += `<rect x="${x0}" y="${Y(x.a + x.f)}" width="${w}" height="${Y(x.a) - Y(x.a + x.f)}" rx="3" fill="var(--soft)"><title>${esc(fmtShort(x.d))}: ${Math.round(x.f)} min other</title></rect>`;
+    if (!narrow || i % 2 === 1) g += `<text x="${x0 + w / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${i === 13 ? 'Today' : new Date(x.d).toLocaleDateString('en-IE', narrow ? { day: 'numeric' } : { weekday: 'short' })}</text>`;
+  });
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(goal)}" y2="${Y(goal)}" stroke="var(--red)" stroke-dasharray="6 5" stroke-width="1.5"/>`;
+  daySvg.innerHTML = g;
+}
+const roDays = new ResizeObserver(renderDays); roDays.observe(daySvg);
+function renderPlayed() {
+  const since = Date.now() - 30 * DAY, ss = instSessions().filter(s => new Date(s.at).getTime() >= since), by = {};
+  ss.forEach(s => { const k = s.pieceId || 'free:' + s.instrument; by[k] = by[k] || { label: s.pieceId ? (findPiece(s.pieceId) || { title: s.label }).title : 'Free play' + (S.inst === 'all' ? ' (' + instLabel(s.instrument) + ')' : ''), mins: 0, a: s.assigned }; by[k].mins += s.mins; if (s.assigned) by[k].a = true; });
+  const rows = Object.values(by).sort((a, b) => b.mins - a.mins), mx = Math.max(1, ...rows.map(r => r.mins));
+  const tot = rows.reduce((a, r) => a + r.mins, 0), asg = rows.filter(r => r.a).reduce((a, r) => a + r.mins, 0);
+  $('played').innerHTML = rows.length ? `<p class="small mute">${fmtMin(tot)} in total · ${tot ? Math.round(100 * asg / tot) : 0}% on assigned pieces</p>` + rows.map(r => `<div class="bar wide"><span class="nm">${r.a ? '★ ' : ''}${esc(r.label)}</span><div class="track"><i style="width:${100 * r.mins / mx}%;background:${r.a ? 'var(--blue)' : 'var(--soft)'}"></i></div><span class="num">${esc(fmtMin(r.mins))}</span></div>`).join('')
+    : '<p class="small mute">Nothing logged in the last 30 days. Start the timer above.</p>';
+}
+function renderSessions() {
+  const ss = instSessions().slice().reverse(), sample = isSample();
+  if (!ss.length) { $('sessions').innerHTML = '<p class="small mute">No practice sessions yet.</p>'; return; }
+  $('sessions').innerHTML = `<table class="stack"><thead><tr><th>When</th><th>What</th><th class="n">Time</th><th class="n">Type</th><th></th></tr></thead><tbody>${ss.slice(0, 30).map(s => `<tr><td>${esc(fmtShort(s.at))}</td><td>${esc(s.pieceId ? (findPiece(s.pieceId) || { title: s.label }).title : s.label)}${S.inst === 'all' ? ' · ' + esc(instLabel(s.instrument)) : ''}${s.manual ? ' <span class="chip">manual</span>' : ''}</td><td class="n">${esc(fmtMin(s.mins))}</td><td class="n">${s.assigned ? '★ Assigned' : 'Other'}</td><td class="n">${sample ? '' : `<button data-sdel="${esc(s.id)}">Delete</button>`}</td></tr>`).join('')}</tbody></table>`;
+}
+$('sessions').addEventListener('click', async e => {
+  const b = e.target.closest('[data-sdel]'); if (!b) return;
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Delete'; }, 3000); return; }
+  for (const m in S.logs) { const i = S.logs[m].findIndex(s => s.id === b.dataset.sdel); if (i >= 0) { S.logs[m].splice(i, 1); renderAll(); await saveLog(m); break; } }
+});
+
+// ================= report maths =================
+function secList(p) { return p.sections && p.sections.length ? p.sections : [{ id: 'all', name: 'Whole piece', start: 0, end: p.refDur || null }]; }
+function secLen(s, p) { const e = s.end != null ? s.end : (p.refDur || s.start + 1); return Math.max(0.5, e - s.start); }
+function estimates(p, takes) {
+  const secs = secList(p), latest = {}, out = [], total = secs.reduce((a, s) => a + secLen(s, p), 0);
+  takes.forEach(t => {
+    for (const k in t.sec || {}) latest[k] = t.sec[k].score;
+    let ws = 0, ss = 0; secs.forEach(s => { if (latest[s.id] != null) { const w = secLen(s, p); ws += w; ss += w * latest[s.id]; } });
+    if (ws) out.push({ at: new Date(t.at).getTime(), score: ss / ws, cover: ws / total });
+  });
+  return out;
+}
+function projection(est, target) {
+  const pts = est.slice(-10); if (pts.length < 3) return null;
+  const x0 = pts[0].at, xs = pts.map(q => (q.at - x0) / DAY), ys = pts.map(q => q.score);
+  const mx = xs.reduce((a, b) => a + b) / xs.length, my = ys.reduce((a, b) => a + b) / ys.length;
+  let num = 0, den = 0; xs.forEach((x, i) => { num += (x - mx) * (ys[i] - my); den += (x - mx) ** 2; });
+  if (den < 0.5) return null;
+  const slope = num / den, cur = est[est.length - 1].score;
+  return { slope, reachAt: slope > 0.02 ? est[est.length - 1].at + (target - cur) / slope * DAY : null };
+}
+function pieceStatus(p, est) {
+  const target = p.targetScore || 85, td = parseDay(p.targetDate);
+  if (!est.length) return { cls: 'st-none', label: 'No takes yet', txt: 'Record your first take below to start tracking.' };
+  const cur = est[est.length - 1].score, left = td ? Math.ceil((td - today0()) / DAY) : null;
+  if (cur >= target) return { cls: 'st-good', label: 'Target reached', txt: `At ${Math.round(cur)}, above the target of ${target}. Keep it there, or raise the bar.` };
+  if (left !== null && left < 0) return { cls: 'st-bad', label: 'Target date passed', txt: `The target date was ${fmtDate(td)}; ${Math.round(target - cur)} points short. Set a new date in Edit piece.` };
+  const pr = projection(est, target);
+  if (!pr) return { cls: 'st-none', label: 'Getting started', txt: `${Math.round(target - cur)} points to go. After three takes on different days the report can project a finish date.` };
+  const need = left ? (target - cur) / Math.max(1, left / 7) : null;
+  if (!pr.reachAt) return { cls: 'st-bad', label: 'Not improving yet', txt: `Scores have been flat lately.${need ? ` To hit ${target} by ${fmtDate(td)} you need about +${need.toFixed(1)} a week.` : ''} Focus on the weakest section.` };
+  if (left === null) return { cls: 'st-good', label: 'Improving', txt: `At this rate, ${target} around ${fmtDate(pr.reachAt)}. Add a target date to track against.` };
+  if (pr.reachAt <= td.getTime() + DAY) return { cls: 'st-good', label: 'On track', txt: `At this rate, ${target} around ${fmtDate(pr.reachAt)}, before the target date of ${fmtDate(td)}.` };
+  return { cls: 'st-warn', label: 'Behind', txt: `At this rate, ${target} around ${fmtDate(pr.reachAt)}, after the target date. Needs about +${need.toFixed(1)} a week, against +${(pr.slope * 7).toFixed(1)} now.` };
+}
+const colourVs = (v, target) => v >= target ? 'var(--blue)' : v >= target - 15 ? 'var(--amber)' : 'var(--red)';
+
+// ================= render: instruments, pieces, report =================
+function renderInsts() {
+  const set = new Set(['piano']); S.pieces.forEach(p => set.add(p.instrument)); realSessions().forEach(s => set.add(s.instrument));
+  const list = [...set]; if (list.length > 1) list.push('all');
+  if (!list.includes(S.inst)) S.inst = 'piano';
+  $('insts').innerHTML = list.map(k => `<button role="tab" data-i="${k}" class="${k === S.inst ? 'cur' : ''}" aria-selected="${k === S.inst}">${k === 'all' ? 'All instruments' : esc(instLabel(k))}</button>`).join('');
+}
+$('insts').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b || T()) { if (T()) $('tNote').textContent = 'Stop the timer before switching instrument.'; return; } S.inst = b.dataset.i; pickCurrent(); resetBench(); closeEditor(); renderAll(); loadCachedRef(); });
+function renderPieces() {
+  const list = instPieces();
+  $('pieces').innerHTML = list.length ? list.map(p => `<button role="tab" data-p="${esc(p.id)}" class="${p.id === S.cur ? 'cur' : ''}" aria-selected="${p.id === S.cur}">${p.assigned ? '★ ' : ''}${esc(p.title)}</button>`).join('')
+    : `<span class="small mute">No ${esc(instLabel(S.inst))} pieces yet. Press + New piece.</span>`;
+  $('editPiece').classList.toggle('hidden', !S.cur || S.cur === 'sample');
+  $('report').classList.toggle('hidden', !S.cur);
+}
+function renderReport() {
+  const p = curPiece(); if (!p) return;
+  const takes = curTakes(), est = estimates(p, takes), target = p.targetScore || 85, td = parseDay(p.targetDate);
+  $('rTitle').textContent = p.title; $('rInst').textContent = instLabel(p.instrument);
+  $('rTargetChip').textContent = 'Target ' + target + (td ? ' by ' + fmtDate(td) : '');
+  $('rAssigned').textContent = p.assigned ? '★ Assigned' : 'Not assigned'; $('rAssigned').className = 'chip' + (p.assigned ? ' star' : '');
+  const st = pieceStatus(p, est);
+  $('rStatus').className = 'status ' + st.cls; $('rStatus').textContent = st.label; $('rStatusTxt').textContent = st.txt;
+  const cur = est.length ? est[est.length - 1] : null, old = est.filter(e => e.at <= Date.now() - 30 * DAY).pop() || est[0];
+  const left = td ? Math.ceil((td - today0()) / DAY) : null;
+  const pmin = allSessions().filter(s => s.pieceId === p.id).reduce((a, s) => a + s.mins, 0);
+  const k = [
+    [cur ? Math.round(cur.score) : '–', 'Current estimate' + (cur && cur.cover < 0.99 ? ` (${Math.round(cur.cover * 100)}% scored)` : '')],
+    [left === null ? '–' : left < 0 ? 'Passed' : left, left === null ? 'No target date' : 'Days to target'],
+    [cur && old ? (cur.score - old.score >= 0 ? '+' : '') + Math.round(cur.score - old.score) : '–', old && old.at > Date.now() - 30 * DAY ? 'Since first take' : 'Change in 30 days'],
+    [takes.length, 'Takes recorded'], [fmtHrs(pmin) + ' h', 'Practised on this piece'], [takes.filter(t => Date.now() - new Date(t.at) < 7 * DAY).length, 'Takes this week']
+  ];
+  $('kpis').innerHTML = k.map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+  $('secBars').innerHTML = secList(p).map(s => {
+    const h = takes.filter(t => t.sec && t.sec[s.id]).map(t => t.sec[s.id].score);
+    if (!h.length) return `<div class="bar"><span class="nm">${esc(s.name)}</span><div class="track"><em style="left:${target}%"></em></div><span class="num mute">–</span><span class="chg mute">no takes</span></div>`;
+    const last = h[h.length - 1], ch = last - h[0];
+    return `<div class="bar" title="Best ${Math.round(Math.max(...h))}"><span class="nm">${esc(s.name)}</span><div class="track"><i style="width:${clamp(last, 0, 100)}%;background:${colourVs(last, target)}"></i><em style="left:${target}%"></em></div><span class="num">${Math.round(last)}</span><span class="chg ${ch > 0 ? 'up' : ch < 0 ? 'down' : 'mute'}">${h.length > 1 ? (ch > 0 ? '▲' : ch < 0 ? '▼' : '') + Math.abs(Math.round(ch)) : 'first'}</span></div>`;
+  }).join('');
+  const last3 = takes.slice(-3), avg = f => { const v = last3.map(t => t[f]).filter(x => x != null && isFinite(x)); return v.length ? v.reduce((a, b) => a + b) / v.length : null; };
+  const inst = INSTR[p.instrument] || INSTR.other;
+  const cats = [['Notes', avg('notes'), '%'], ['Timing', avg('timing'), '%'], ['Speed vs ref', avg('speed'), '%']];
+  cats.push(inst.chromaOnly ? ['Best take', takes.length ? Math.max(...takes.map(t => t.overall)) : null, ''] : ['Tuning', avg('tuning'), '¢']);
+  $('cats').innerHTML = cats.map(([n, v, u]) => `<div class="kpi"><b>${v == null ? '–' : (u === '¢' && v > 0 ? '+' : '') + Math.round(v) + u}</b><span>${esc(n)}${u ? ' · last 3' : ''}</span></div>`).join('');
+  drawProgress(); renderTakes();
+}
+function renderTakes() {
+  const p = curPiece(); if (!p) { $('takes').innerHTML = ''; return; }
+  const takes = curTakes().slice().reverse();
+  if (!takes.length) { $('takes').innerHTML = '<p class="mute small">No takes yet for this piece.</p>'; return; }
+  const secName = id => id === 'all' ? 'Whole piece' : (secList(p).find(s => s.id === id) || { name: 'Old section' }).name;
+  $('takes').innerHTML = `<table class="stack"><thead><tr><th>When</th><th>Covered</th><th class="n">Score</th><th class="n">Notes</th><th class="n">Timing</th><th></th></tr></thead><tbody>${takes.slice(0, 30).map(t => `<tr><td>${esc(fmtShort(t.at))}</td><td>${esc(secName(t.scope))}</td><td class="n"><b>${esc(Math.round(t.overall))}</b></td><td class="n">${esc(Math.round(t.notes))}%</td><td class="n">${esc(Math.round(t.timing))}%</td><td class="n">${p.sample ? '' : `<button data-del="${esc(t.id)}">Delete</button>`}</td></tr>`).join('')}</tbody></table>`;
+}
+$('takes').addEventListener('click', async e => {
+  const b = e.target.closest('[data-del]'); if (!b) return;
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Delete'; }, 3000); return; }
+  S.takes[S.cur] = (S.takes[S.cur] || []).filter(t => t.id !== b.dataset.del); renderReport(); renderMail(); await saveTakes(S.cur);
+});
+const progSvg = $('progSvg');
+function drawProgress() {
+  const p = curPiece(); if (!p) return;
+  const W = progSvg.clientWidth, H = progSvg.clientHeight; if (!W) return;
+  const takes = curTakes(), est = estimates(p, takes), target = p.targetScore || 85, td = parseDay(p.targetDate);
+  if (!est.length) { progSvg.innerHTML = `<text x="16" y="32" font-size="15" fill="var(--mute)">Your progress line appears after your first take.</text>`; return; }
+  const pr = projection(est, target);
+  let x0 = est[0].at - 2 * DAY, x1 = Math.max(est[est.length - 1].at + 2 * DAY, td ? td.getTime() + 3 * DAY : 0);
+  if (pr && pr.reachAt && pr.reachAt < x1 + 60 * DAY) x1 = Math.max(x1, pr.reachAt + 2 * DAY);
+  const lo = clamp(Math.floor((Math.min(target - 10, ...est.map(e => e.score), ...takes.map(t => t.overall)) - 8) / 10) * 10, 0, 90), hi = 100;
+  const L = W < 520 ? 30 : 40, R = 14, T0 = 14, B = 28;
+  const X = t => L + (t - x0) / (x1 - x0) * (W - L - R), Y = v => T0 + (hi - clamp(v, lo, hi)) / (hi - lo) * (H - T0 - B);
+  let g = '';
+  for (let v = lo; v <= hi; v += 10) g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}</text>`;
+  const span = (x1 - x0) / DAY, step = span > 120 ? 30 : span > 50 ? 14 : 7;
+  for (let t = x0 + DAY; t < x1; t += step * DAY) g += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${esc(fmtShort(t))}</text>`;
+  g += `<line x1="${L}" x2="${W - R}" y1="${Y(target)}" y2="${Y(target)}" stroke="var(--red)" stroke-dasharray="6 5" stroke-width="1.5"/><text x="${L + 6}" y="${Y(target) - 6}" font-size="12" font-weight="700" fill="var(--red)">Target ${target}</text>`;
+  if (td) { const tx = X(td.getTime()); g += `<line x1="${tx}" x2="${tx}" y1="${T0}" y2="${H - B}" stroke="var(--red)" stroke-dasharray="6 5" stroke-width="1.5"/><text x="${tx - 6}" y="${T0 + 12}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)">${esc(fmtShort(td))}</text>`; }
+  const lastE = est[est.length - 1];
+  if (pr && pr.reachAt && lastE.score < target) { const ex = Math.min(pr.reachAt, x1), ey = lastE.score + pr.slope * (ex - lastE.at) / DAY; g += `<line x1="${X(lastE.at)}" y1="${Y(lastE.score)}" x2="${X(ex)}" y2="${Y(ey)}" stroke="var(--blue)" stroke-width="2" stroke-dasharray="3 5" opacity=".8"/>`; }
+  takes.forEach(t => { const full = t.scope === 'all'; g += `<circle cx="${X(new Date(t.at).getTime())}" cy="${Y(t.overall)}" r="${full ? 4.5 : 3.5}" fill="${full ? 'var(--ink)' : 'var(--bg)'}" stroke="var(--ink)" stroke-width="1.5" opacity=".55"/>`; });
+  g += `<path d="${est.map((e, i) => (i ? 'L' : 'M') + X(e.at).toFixed(1) + ' ' + Y(e.score).toFixed(1)).join('')}" fill="none" stroke="var(--blue)" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${X(lastE.at)}" cy="${Y(lastE.score)}" r="6" fill="var(--blue)"/>`;
+  progSvg.innerHTML = g;
+}
+const roProg = new ResizeObserver(drawProgress); roProg.observe(progSvg);
+function renderScope() {
+  const p = curPiece(), secs = p && p.sections && p.sections.length ? p.sections : [], prev = $('scope').value;
+  $('scope').innerHTML = `<option value="all">Whole piece</option>` + secs.map(s => `<option value="${esc(s.id)}">${esc(s.name)} (${fmt(s.start)}–${s.end != null ? fmt(s.end) : 'end'})</option>`).join('');
+  if ([...$('scope').options].some(o => o.value === prev)) $('scope').value = prev;
+}
+function renderSample() { $('sampleNote').classList.toggle('hidden', !isSample() && S.cur !== 'sample'); }
+function renderAll() {
+  renderInsts(); renderPieces(); renderReport(); renderScope(); renderTimerOptions(); renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMail(); renderSample();
+  $('demo').classList.toggle('hidden', S.cur !== 'sample');
+  $('compare').textContent = S.cur === 'sample' ? 'Compare (sample, not saved)' : 'Compare & save';
+  $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
+}
+$('pieces').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; S.cur = b.dataset.p; resetBench(); closeEditor(); renderAll(); loadCachedRef(); });
+
+// ================= email report =================
+function reportData(days) {
+  const now = Date.now(), from = today0().getTime() - (days - 1) * DAY;
+  const ss = instSessions(), inP = ss.filter(s => new Date(s.at).getTime() >= from);
+  const mins = inP.reduce((a, s) => a + s.mins, 0), am = inP.filter(s => s.assigned).reduce((a, s) => a + s.mins, 0);
+  const dset = new Set(inP.map(s => isoDay(s.at))), goal = S.settings.dailyGoal || 20, dm = dayMinutes(inP);
+  const goalDays = Object.values(dm).filter(x => x.a + x.f >= goal).length;
+  const pieces = instPieces().map(p => {
+    const tk = (p.sample ? SAMPLE.takes : (S.takes[p.id] || [])).slice().sort((a, b) => a.at.localeCompare(b.at)), est = estimates(p, tk), st = pieceStatus(p, est);
+    const pm = inP.filter(s => s.pieceId === p.id).reduce((a, s) => a + s.mins, 0);
+    const secs = secList(p).map(s => { const h = tk.filter(t => t.sec && t.sec[s.id]).map(t => t.sec[s.id].score); return h.length ? `${s.name} ${Math.round(h[h.length - 1])}` : `${s.name} –`; });
+    return { p, est: est.length ? Math.round(est[est.length - 1].score) : null, st, pm, secs, takesIn: tk.filter(t => new Date(t.at).getTime() >= from).length };
+  });
+  return { days, from, now, mins, am, fm: mins - am, dcount: dset.size, goal, goalDays, earned: creditsBetween(ss, from, Infinity), total: creditCalc(ss).total, pieces };
+}
+function reportText(d) {
+  const inst = S.inst === 'all' ? 'Music' : instLabel(S.inst);
+  const subject = `${inst} practice report: ${fmtShort(d.from)} – ${fmtShort(d.now)}`;
+  const lines = [`${inst} practice report, ${fmtDate(d.from)} to ${fmtDate(d.now)}`, '',
+    `Time practised: ${fmtMin(d.mins)} on ${d.dcount} of ${d.days} days`,
+    `  Assigned pieces: ${fmtMin(d.am)} · Other playing: ${fmtMin(d.fm)}`,
+    `Daily goal (${d.goal} min) met on ${d.goalDays} day${d.goalDays === 1 ? '' : 's'}`,
+    `Credits earned: ${d.earned} (total so far: ${d.total})`, '', 'Pieces:'];
+  d.pieces.forEach(x => {
+    lines.push(`• ${x.p.title}${x.p.assigned ? ' (assigned)' : ''}: score ${x.est == null ? '–' : x.est} / target ${x.p.targetScore || 85}${x.p.targetDate ? ' by ' + fmtDate(parseDay(x.p.targetDate)) : ''} · ${x.st.label}`);
+    lines.push(`  ${fmtMin(x.pm)} practised · ${x.takesIn} take${x.takesIn === 1 ? '' : 's'} recorded · Sections: ${x.secs.join(', ')}`);
+  });
+  if (!d.pieces.length) lines.push('• No pieces set up yet.');
+  lines.push('', 'Sent from TuneTwin.');
+  return { subject, body: lines.join('\n') };
+}
+function reportHtml(d) {
+  const inst = S.inst === 'all' ? 'Music' : instLabel(S.inst), td = 'padding:6px 10px;border-bottom:1px solid #d5dcec';
+  return `<div style="font-family:Arial,sans-serif;color:#16161d;max-width:620px">
+<h2 style="margin:0 0 4px">${esc(inst)} practice report</h2><p style="color:#5d6273;margin:0 0 16px">${esc(fmtDate(d.from))} to ${esc(fmtDate(d.now))}</p>
+<table style="border-collapse:collapse;width:100%;margin-bottom:18px">
+<tr><td style="${td}">Time practised</td><td style="${td};text-align:right"><b>${esc(fmtMin(d.mins))}</b> on ${d.dcount} of ${d.days} days</td></tr>
+<tr><td style="${td}">Assigned pieces / other</td><td style="${td};text-align:right">${esc(fmtMin(d.am))} / ${esc(fmtMin(d.fm))}</td></tr>
+<tr><td style="${td}">Daily goal (${d.goal} min) met</td><td style="${td};text-align:right">${d.goalDays} day${d.goalDays === 1 ? '' : 's'}</td></tr>
+<tr><td style="${td}">Credits earned</td><td style="${td};text-align:right"><b>${d.earned}</b> (total ${d.total})</td></tr></table>
+<h3 style="margin:0 0 8px">Pieces</h3>
+<table style="border-collapse:collapse;width:100%"><tr style="background:#f4f6fb"><th style="${td};text-align:left">Piece</th><th style="${td};text-align:right">Score / target</th><th style="${td};text-align:left">Status</th><th style="${td};text-align:right">Time</th></tr>
+${d.pieces.map(x => `<tr><td style="${td}">${x.p.assigned ? '★ ' : ''}${esc(x.p.title)}<div style="color:#5d6273;font-size:12px">${esc(x.secs.join(' · '))}</div></td><td style="${td};text-align:right">${x.est == null ? '–' : x.est} / ${x.p.targetScore || 85}${x.p.targetDate ? '<div style="color:#5d6273;font-size:12px">by ' + esc(fmtShort(parseDay(x.p.targetDate))) + '</div>' : ''}</td><td style="${td}">${esc(x.st.label)}</td><td style="${td};text-align:right">${esc(fmtMin(x.pm))}</td></tr>`).join('')}</table>
+<p style="color:#5d6273;font-size:12px;margin-top:16px">Sent from TuneTwin.</p></div>`;
+}
+let mailTimer = null;
+function renderMail() {
+  if (document.activeElement !== $('mTo')) $('mTo').value = (S.settings.recipients || []).join(', ');
+  const d = reportData(parseInt($('mPeriod').value)), r = reportText(d);
+  $('mSubject').textContent = 'Subject: ' + r.subject; $('mPreview').textContent = r.body;
+  const last = S.settings.lastSent;
+  if (last && !$('mNote').dataset.fresh) $('mNote').textContent = `Last sent ${fmtDate(last.at)} to ${(last.to || []).join(', ')}.`;
+}
+$('mPeriod').addEventListener('change', renderMail);
+function parseRecipients() {
+  const list = $('mTo').value.split(/[,;\s]+/).map(s => s.trim()).filter(Boolean);
+  const bad = list.filter(e => !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e));
+  return { list, bad };
+}
+$('mTo').addEventListener('change', async () => {
+  const { list, bad } = parseRecipients();
+  if (bad.length) { mNote('Check these addresses: ' + bad.join(', '), true); return; }
+  S.settings.recipients = list; mNote(list.length ? 'Recipients saved.' : ''); await saveSettings();
+});
+function mNote(msg, err) { const n = $('mNote'); n.textContent = msg; n.className = 'notice' + (err ? ' err' : ''); n.dataset.fresh = '1'; }
+async function gmail(tool) {
+  if (isSample()) { mNote('Set up a piece or log some practice first. This is sample data.', true); return; }
+  const { list, bad } = parseRecipients();
+  if (!list.length) { mNote('Add at least one email address.', true); return; }
+  if (bad.length) { mNote('Check these addresses: ' + bad.join(', '), true); return; }
+  const mcp = window.claude && window.claude.use ? await window.claude.use('mcp') : null;
+  const d = reportData(parseInt($('mPeriod').value)), r = reportText(d);
+  if (!mcp) {
+    if (tool !== 'send_message') { mNote('Drafts need the Claude version of this app. Use Open in my email app instead.', true); return; }
+    S.settings.recipients = list; saveSettings();
+    const href = 'mailto:' + list.map(encodeURIComponent).join(',') + '?subject=' + encodeURIComponent(r.subject) + '&body=' + encodeURIComponent(r.body);
+    if (NATIVE) window.open(href, '_system'); else location.href = href;
+    mNote('Your email app should open with the report filled in. Check it and press Send there.'); return;
+  }
+  const btn = tool === 'send_message' ? $('mSend') : $('mDraft'); btn.disabled = true;
+  mNote(tool === 'send_message' ? 'Sending…' : 'Saving draft…');
+  try {
+    await mcp.callTool('Gmail', tool, { to: list, subject: r.subject, body: r.body, htmlBody: reportHtml(d) });
+    S.settings.recipients = list;
+    if (tool === 'send_message') { S.settings.lastSent = { at: new Date().toISOString(), to: list }; mNote('Sent to ' + list.join(', ') + '.'); }
+    else mNote('Draft saved in Gmail. Open Gmail to review and send it.');
+    await saveSettings();
+  } catch (e) {
+    const c = e && e.code;
+    const msg = c === 'needs_reauth' ? 'Gmail needs reconnecting: claude.ai Settings › Connectors.'
+      : c === 'server_not_connected' || c === 'server_not_found' ? 'Gmail isn’t connected. Add it in claude.ai Settings › Connectors.'
+      : c === 'approval_required' || c === 'consent_required' ? 'This needs your approval. Press the button again and allow Gmail when Claude asks.'
+      : c === 'not_in_manifest' ? 'Gmail is turned off for this page. Allow it in the page’s connector settings.'
+      : c === 'blocked_by_policy' ? 'Your organisation blocks sending email from pages.'
+      : c === 'selection_required' ? 'Choose which Gmail account to use when Claude asks, then try again.'
+      : c === 'tool_error' ? 'Gmail refused it: ' + (e.message || 'unknown reason')
+      : tool === 'send_message' ? 'Gmail didn’t confirm. Check your Sent folder before trying again.' : 'Gmail didn’t confirm. Check your Drafts before trying again.';
+    mNote(msg, true);
+  }
+  btn.disabled = false;
+}
+$('mSend').addEventListener('click', () => gmail('send_message'));
+$('mDraft').addEventListener('click', async () => {
+  if (window.claude) { gmail('create_draft'); return; }
+  const d = reportData(parseInt($('mPeriod').value)), r = reportText(d);
+  try {
+    if (NATIVE && SHARE) await SHARE.share({ title: r.subject, text: r.subject + '\n\n' + r.body, dialogTitle: 'Share report' });
+    else if (navigator.share) await navigator.share({ title: r.subject, text: r.subject + '\n\n' + r.body });
+    mNote('');
+  } catch (e) { if (!(e && (e.name === 'AbortError' || /cancel/i.test(e.message || '')))) mNote('Sharing didn’t work. Use Copy text instead.', true); }
+});
+$('mCopy').addEventListener('click', async () => {
+  const d = reportData(parseInt($('mPeriod').value)), r = reportText(d);
+  try { await navigator.clipboard.writeText(r.subject + '\n\n' + r.body); mNote('Copied.'); } catch (e) { mNote('Copy was blocked. Select the preview text instead.', true); }
+});
+
+// ================= piece editor =================
+let editing = null, delArmed = false;
+$('edInst').innerHTML = Object.entries(INSTR).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join('');
+const secRowHtml = s => `<div class="secrow" data-id="${esc(s.id)}"><input type="text" class="sn" value="${esc(s.name)}" placeholder="Section name" aria-label="Section name"><input type="text" class="ss" value="${s.start != null ? fmt(s.start) : ''}" placeholder="start" aria-label="Start m:ss"><input type="text" class="se" value="${s.end != null ? fmt(s.end) : ''}" placeholder="end" aria-label="End m:ss"><button class="rm" aria-label="Remove section">✕</button></div>`;
+function openEditor(p) {
+  editing = p ? JSON.parse(JSON.stringify(p)) : null; delArmed = false;
+  $('edTitle').textContent = p ? 'Edit piece' : 'New piece';
+  $('edName').value = p ? p.title : ''; $('edInst').value = p ? p.instrument : (S.inst === 'all' ? 'piano' : S.inst);
+  $('edTarget').value = p ? p.targetScore : 85; $('edAssigned').checked = p ? !!p.assigned : true;
+  $('edDate').value = p ? (p.targetDate || '') : isoDay(today0().getTime() + 42 * DAY);
+  $('secRows').innerHTML = (p ? p.sections || [] : []).map(secRowHtml).join('');
+  $('splitLen').value = p && p.refDur ? fmt(p.refDur) : '';
+  $('edDelete').classList.toggle('hidden', !p); $('edDelete').textContent = 'Delete piece'; $('edNote').textContent = '';
+  $('editorBand').classList.remove('hidden'); $('edName').focus();
+}
+function closeEditor() { $('editorBand').classList.add('hidden'); editing = null; }
+$('newPiece').addEventListener('click', () => openEditor(null));
+$('editPiece').addEventListener('click', () => { const p = curPiece(); if (p && !p.sample) openEditor(p); });
+$('edCancel').addEventListener('click', closeEditor);
+$('addSec').addEventListener('click', () => { const n = $('secRows').children.length; $('secRows').insertAdjacentHTML('beforeend', secRowHtml({ id: uid(), name: 'Section ' + (n + 1), start: null, end: null })); });
+$('secRows').addEventListener('click', e => { if (e.target.closest('.rm')) e.target.closest('.secrow').remove(); });
+$('doSplit').addEventListener('click', () => {
+  const len = parseT($('splitLen').value), n = clamp(parseInt($('splitN').value) || 4, 2, 12);
+  if (!len) { $('edNote').textContent = 'Enter the reference length (m:ss) first.'; return; }
+  $('secRows').innerHTML = Array.from({ length: n }, (_, i) => secRowHtml({ id: uid(), name: i === 0 ? 'Opening' : i === n - 1 ? 'Ending' : 'Part ' + (i + 1), start: len * i / n, end: len * (i + 1) / n })).join('');
+});
+$('edSave').addEventListener('click', async () => {
+  const title = $('edName').value.trim(); if (!title) { $('edNote').textContent = 'Give the piece a name.'; return; }
+  const secs = [];
+  for (const r of $('secRows').children) {
+    const name = r.querySelector('.sn').value.trim() || 'Section', s = parseT(r.querySelector('.ss').value), e = parseT(r.querySelector('.se').value);
+    if (s == null || (e != null && e <= s)) { $('edNote').textContent = `Check the times for “${name}” (m:ss, end after start).`; return; }
+    secs.push({ id: r.dataset.id, name, start: s, end: e });
+  }
+  secs.sort((a, b) => a.start - b.start);
+  const isNew = !editing, p = editing || { id: uid(), created: new Date().toISOString(), refName: '', refDur: null };
+  Object.assign(p, { title, instrument: $('edInst').value, assigned: $('edAssigned').checked, targetScore: clamp(parseInt($('edTarget').value) || 85, 40, 100), targetDate: $('edDate').value || '', sections: secs });
+  if (S.inst !== 'all') S.inst = p.instrument;
+  S.cur = p.id; closeEditor(); await savePiece(p); renderAll();
+  if (isNew) { resetBench(); status2('Piece saved. Load its reference track to record your first take.'); }
+});
+$('edDelete').addEventListener('click', async () => {
+  if (!editing) return;
+  if (!delArmed) { delArmed = true; $('edDelete').textContent = 'Tap again to delete this piece and its takes'; return; }
+  const id = editing.id; closeEditor(); await deletePiece(id); pickCurrent(); resetBench(); renderAll();
+});
+
+// ================= audio bench =================
+let ctx = null;
+const getCtx = () => { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); } return ctx; };
+const tracks = { ref: null, user: null };
+let result = null, playing = null;
+function status2(msg, err) { const s = $('status'); s.textContent = msg; s.className = 'notice' + (err ? ' err' : ''); }
+const tick = () => new Promise(r => setTimeout(r, 30));
+function toMono(buf) {
+  const ch = buf.numberOfChannels, len = buf.length, sr = buf.sampleRate, mono = new Float32Array(len);
+  for (let c = 0; c < ch; c++) { const d = buf.getChannelData(c); for (let i = 0; i < len; i++) mono[i] += d[i] / ch; }
+  if (sr === SR) return mono;
+  const r = sr / SR, out = new Float32Array(Math.floor(len / r));
+  for (let i = 0; i < out.length; i++) { const a = Math.floor(i * r), b = Math.min(len, Math.max(a + 1, Math.floor((i + 1) * r))); let s = 0; for (let k = a; k < b; k++) s += mono[k]; out[i] = s / (b - a); }
+  return out;
+}
+function decode(ab) { const c = getCtx(); return new Promise((res, rej) => { const p = c.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); }); }
+const idb = {
+  open() { return new Promise((res, rej) => { try { const r = indexedDB.open('tunetwin', 1); r.onupgradeneeded = () => r.result.createObjectStore('refs'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }); },
+  async put(k, v) { try { const d = await this.open(); await new Promise((res, rej) => { const t = d.transaction('refs', 'readwrite'); t.objectStore('refs').put(v, k); t.oncomplete = res; t.onerror = () => rej(t.error); }); } catch (e) {} },
+  async get(k) { try { const d = await this.open(); return await new Promise(res => { const q = d.transaction('refs').objectStore('refs').get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); }); } catch (e) { return null; } }
+};
+async function loadTrack(which, blob, name, fromCache) {
+  try {
+    status2('Reading ' + name + '…'); await tick();
+    const buf = await decode(await blob.arrayBuffer());
+    if (buf.duration > 360) { status2('That file is longer than 6 minutes. Trim it to the part you are practising.', true); return; }
+    tracks[which] = { name, buf, x: toMono(buf) };
+    $(which + 'Name').textContent = name + ' · ' + fmt(buf.duration) + (fromCache ? ' · remembered on this device' : '');
+    $(which + 'Play').disabled = false;
+    if (which === 'ref') { const p = curPiece(); if (p && !p.sample) { if (!fromCache) idb.put('ref-' + p.id, { name, blob }); if (p.refName !== name || Math.abs((p.refDur || 0) - buf.duration) > 0.5) { p.refName = name; p.refDur = Math.round(buf.duration * 10) / 10; savePiece(p); } } }
+    status2(tracks.ref && tracks.user ? 'Both tracks ready. Choose what you played and press Compare.' : which === 'ref' ? 'Reference ready. Now add your take.' : 'Take ready. Now add the reference.');
+  } catch (e) { status2('Could not read that file. Try an .m4a, .mp3 or .wav file.', true); }
+  $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
+}
+async function loadCachedRef() {
+  const p = curPiece(); if (!p || p.sample) return;
+  const hit = await idb.get('ref-' + p.id);
+  if (hit && hit.blob && S.cur === p.id && !tracks.ref) loadTrack('ref', hit.blob, hit.name, true);
+  else if (!hit && p.refName && !tracks.ref) $('refName').textContent = 'Choose “' + p.refName + '” again on this device';
+}
+function resetBench() {
+  stopPlay(); tracks.ref = tracks.user = null; result = null;
+  $('refName').textContent = $('userName').textContent = 'No file yet';
+  $('refPlay').disabled = $('userPlay').disabled = $('compare').disabled = true;
+  $('results').classList.add('hidden'); status2('');
+}
+function stopPlay() { if (playing) { try { playing.stop(); } catch (e) {} playing = null; } }
+function playBuf(buf, t0 = 0, t1 = null) {
+  stopPlay(); const c = getCtx(); c.resume && c.resume();
+  const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
+  return new Promise(res => { s.onended = () => { if (playing === s) playing = null; res(); }; playing = s; t1 === null ? s.start(0, t0) : s.start(0, Math.max(0, t0), Math.max(0.2, t1 - t0)); });
+}
+async function playBoth(c) { await playBuf(tracks.ref.buf, c.r0 - 0.25, c.r1 + 0.25); await new Promise(r => setTimeout(r, 250)); await playBuf(tracks.user.buf, c.u0 - 0.25, c.u1 + 0.25); }
+$('refFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) loadTrack('ref', f, f.name); e.target.value = ''; });
+$('userFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) loadTrack('user', f, f.name); e.target.value = ''; });
+$('refPlay').addEventListener('click', () => tracks.ref && playBuf(tracks.ref.buf));
+$('userPlay').addEventListener('click', () => tracks.user && playBuf(tracks.user.buf));
+let rec = null, recStream = null, recBtn = null;
+async function toggleRec(b) {
+  if (rec) { if (recBtn === b) rec.stop(); else status2('Stop the other recording first.', true); return; }
+  const which = b.dataset.target;
+  try {
+    if (!navigator.mediaDevices || !window.MediaRecorder) throw 0;
+    recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const chunks = []; rec = new MediaRecorder(recStream); recBtn = b;
+    rec.ondataavailable = e => e.data.size && chunks.push(e.data);
+    rec.onstop = () => {
+      recStream.getTracks().forEach(t => t.stop()); stopPlay(); b.classList.remove('on'); b.textContent = '● Record'; rec = null; recBtn = null;
+      const stamp = new Date().toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      loadTrack(which, new Blob(chunks, { type: chunks[0] ? chunks[0].type : 'audio/webm' }), (which === 'ref' ? 'Recorded reference ' : 'My recording ') + stamp);
+    };
+    rec.start(); b.classList.add('on'); b.textContent = '■ Stop';
+    status2(which === 'ref' ? 'Recording the reference… press Stop when it finishes.' : 'Recording your take… press Stop when you finish.');
+    if (which === 'user' && $('playAlong').checked && tracks.ref) playBuf(tracks.ref.buf);
+  } catch (e) { status2('The microphone is blocked in this view. Record with Voice Memos (or any recorder), then use Upload.', true); }
+}
+$('recBtn').addEventListener('click', e => toggleRec(e.currentTarget));
+$('recRefBtn').addEventListener('click', e => toggleRec(e.currentTarget));
+$('demo').addEventListener('click', () => {
+  const { ref, user } = demoPair(), c = getCtx(), mk = x => { const b = c.createBuffer(1, x.length, SR); b.getChannelData(0).set(x); return b; };
+  tracks.ref = { name: 'Demo reference', buf: mk(ref), x: ref }; tracks.user = { name: 'Demo take (one wrong note, rushed middle)', buf: mk(user), x: user };
+  $('refName').textContent = tracks.ref.name; $('userName').textContent = tracks.user.name;
+  $('refPlay').disabled = $('userPlay').disabled = $('compare').disabled = false; $('scope').value = 'all';
+  status2('Demo loaded. Press Compare.');
+});
+function scoreSections(p, r, scope) {
+  const out = {};
+  secList(p).forEach(s => {
+    if (scope !== 'all' && s.id !== scope) return;
+    const a = s.start, b = s.end != null ? s.end : Infinity; let vs = 0, k = 0, tg = 0;
+    for (let i = 0; i < r.n; i++) { const t = r.refT[i]; if (t >= a && t < b && isFinite(r.v[i])) { vs += r.v[i]; k++; if (Math.abs(r.tempo[i] - 100) <= 15) tg++; } }
+    if (k >= 3) out[s.id] = { score: Math.round(100 * vs / k), timing: Math.round(100 * tg / k) };
+  });
+  return out;
+}
+$('compare').addEventListener('click', async () => {
+  const p = curPiece(); if (!p || !tracks.ref || !tracks.user) return;
+  const scope = $('scope').value, inst = INSTR[p.instrument] || INSTR.other;
+  const sec = scope === 'all' ? null : secList(p).find(s => s.id === scope);
+  let xr = tracks.ref.x, off = 0;
+  if (sec) { off = sec.start; const e = sec.end != null ? sec.end : xr.length / SR; xr = xr.subarray(Math.floor(off * SR), Math.min(xr.length, Math.ceil(e * SR))); }
+  if (xr.length < SR) { status2('That section is shorter than a second of the reference. Check its times in Edit piece.', true); return; }
+  $('compare').disabled = true; status2('Listening and lining the two tracks up…'); await tick();
+  try {
+    const r = analyse(xr, tracks.user.x, { chromaOnly: inst.chromaOnly });
+    if (off) { for (let i = 0; i < r.n; i++) r.refT[i] += off; r.chunks.forEach(c => { c.r0 += off; c.r1 += off; }); r.moments.forEach(m => { m.r0 += off; m.r1 += off; }); }
+    result = r; renderResult(p);
+    if (!p.sample) {
+      const s = r.scores, take = { id: uid(), at: new Date().toISOString(), scope, overall: s.overall, notes: Math.round(s.notes), timing: Math.round(s.timing), tuning: s.tuning == null ? null : Math.round(s.tuning), speed: Math.round(s.speed), sec: scoreSections(p, r, scope) };
+      const arr = S.takes[p.id] = (S.takes[p.id] || []).concat(take); if (arr.length > 400) arr.splice(0, arr.length - 400);
+      renderReport(); renderMail(); await saveTakes(p.id);
+      status2('Saved to your progress. Tap any block in the strip to hear that spot.');
+    } else status2('Sample comparison (not saved). Tap any block in the strip to hear that spot.');
+  } catch (e) { status2('Something went wrong comparing these files.', true); }
+  $('compare').disabled = false;
+});
+const colourFor = c => c.score === null ? 'var(--line)' : c.score < 0.6 ? 'var(--red)' : (c.score < 0.85 || (c.tempo !== null && Math.abs(c.tempo - 100) > 20)) ? 'var(--amber)' : 'var(--blue)';
+function renderResult(p) {
+  const r = result, s = r.scores, inst = INSTR[p.instrument] || INSTR.other;
+  $('results').classList.remove('hidden');
+  $('overall').innerHTML = s.overall + '<small>/100</small>';
+  $('verdict').textContent = s.overall >= 90 ? 'Very close to the reference.' : s.overall >= 75 ? 'Good. A few spots to tidy.' : s.overall >= 55 ? 'Getting there. Work on the marked spots.' : 'Quite different. Check it’s the same section and key.';
+  const st = [[Math.round(s.notes) + '%', inst.chromaOnly ? 'Notes & chords matched' : 'Notes matched'], [Math.round(s.timing) + '%', 'Steady timing'], [Math.round(s.speed) + '%', 'Speed vs reference']];
+  st.push(inst.chromaOnly ? [r.moments.length, 'Spots to practise'] : [s.tuning == null ? '–' : (s.tuning > 0 ? '+' : '') + Math.round(s.tuning) + '¢', s.tuning == null ? 'Tuning: not enough clear notes' : Math.abs(s.tuning) < 10 ? 'In tune' : s.tuning > 0 ? 'A little sharp' : 'A little flat']);
+  $('tStats').innerHTML = st.map(([b, t]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(t)}</span></div>`).join('');
+  $('strip').innerHTML = r.chunks.map((c, i) => `<div data-i="${i}" style="background:${colourFor(c)}" title="${fmt(c.r0)}" aria-label="Play ${fmt(c.r0)}" role="button" tabindex="0"></div>`).join('');
+  const kinds = { notes: 'Different notes', rushed: 'Rushed', dragged: 'Dragged' };
+  $('moments').innerHTML = r.moments.length ? r.moments.map((m, i) => `<li class="${m.kind === 'notes' ? '' : 't'}"><div><span class="when">${fmt(m.r0)}–${fmt(m.r1)}</span> · ${kinds[m.kind]}<div class="small mute">${m.kind === 'notes' ? 'About ' + Math.round(m.avg * 100) + '% matched' : 'About ' + Math.round(m.avg) + '% of your usual speed'}</div></div><button data-m="${i}">▶ Hear both</button></li>`).join('')
+    : '<li class="t" style="border-left-color:var(--blue)"><div>No problem spots found. Try a faster tempo next time.</div></li>';
+  drawTempo();
+  $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+}
+$('strip').addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (!d || !result) return; document.querySelectorAll('.strip div').forEach(x => x.classList.toggle('sel', x === d)); playBoth(result.chunks[+d.dataset.i]); });
+$('strip').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const d = e.target.closest('[data-i]'); if (d) { e.preventDefault(); d.click(); } } });
+$('moments').addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b && result) playBoth(result.moments[+b.dataset.m]); });
+const tempoSvg = $('tempoSvg');
+function drawTempo() {
+  if (!result) return; const r = result, W = tempoSvg.clientWidth, H = tempoSvg.clientHeight; if (!W) return;
+  const L = 44, R = 12, T0 = 10, B = 26, lo = 50, hi = 150, t0 = r.refT[0], t1 = r.refT[r.n - 1] + 1 / r.fs;
+  const X = t => L + (t - t0) / (t1 - t0) * (W - L - R), Y = v => T0 + (hi - clamp(v, lo, hi)) / (hi - lo) * (H - T0 - B);
+  let g = `<rect x="${L}" y="${Y(115)}" width="${W - L - R}" height="${Y(85) - Y(115)}" fill="var(--blue)" opacity=".1"/>`;
+  [50, 100, 150].forEach(v => g += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${v}%</text>`);
+  let d = '', pen = false;
+  for (let i = 0; i < r.n; i++) { if (isFinite(r.v[i])) { d += (pen ? 'L' : 'M') + X(r.refT[i]).toFixed(1) + ' ' + Y(r.tempo[i]).toFixed(1); pen = true; } else pen = false; }
+  g += `<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="2"/>`;
+  const span = t1 - t0, tk = span > 120 ? 30 : span > 50 ? 10 : 5;
+  if (W >= 360) for (let t = Math.ceil(t0 / tk) * tk; t <= t1; t += tk) g += `<text x="${X(t)}" y="${H - 8}" text-anchor="middle" font-size="12" fill="var(--mute)">${fmt(t)}</text>`;
+  tempoSvg.innerHTML = g;
+}
+const roTempo = new ResizeObserver(drawTempo); roTempo.observe(tempoSvg);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickTimer(); renderCredits(); } });
+
+// ================= website mode: email app + backups =================
+if (!window.claude) {
+  $('mSend').textContent = 'Open in my email app';
+  if (NATIVE || navigator.share) $('mDraft').textContent = 'Share…'; else $('mDraft').classList.add('hidden');
+  $('mailHint').textContent = 'Opens your email app with the report filled in, addressed to the people above. Check it and press Send there.';
+}
+function showBackup() { $('backup').classList.toggle('hidden', S.mode !== 'local'); }
+$('bkSave').addEventListener('click', async () => {
+  const json = JSON.stringify({ app: 'tunetwin', v: 1, saved: new Date().toISOString(), pieces: S.pieces, takes: S.takes, logs: S.logs, settings: Object.assign({}, S.settings, { timer: null }) }, null, 1);
+  const name = 'tunetwin-backup-' + isoDay(Date.now()) + '.json';
+  if (NATIVE && FS && SHARE) {
+    try { await shareFile(name, json, 'TuneTwin backup'); $('bkNote').textContent = 'Save the backup to Files › iCloud Drive (or Google Drive) to keep it safe.'; }
+    catch (e) { if (!/cancel/i.test((e && e.message) || '')) $('bkNote').textContent = 'Could not create the backup file.'; }
+    return;
+  }
+  const blob = new Blob([json], { type: 'application/json' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  $('bkNote').textContent = 'Backup downloaded. Keep it somewhere safe, such as iCloud Drive or Google Drive.';
+});
+$('bkLoad').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if ((d.app !== 'tunetwin' && d.app !== 'practice-progress') || !Array.isArray(d.pieces)) throw 0;
+    S.pieces = d.pieces; S.takes = d.takes || {}; S.logs = d.logs || {}; S.settings = Object.assign({ recipients: [], dailyGoal: 20, timer: null }, d.settings || {}, { timer: null });
+    lsSave(); pickCurrent(); renderAll(); $('bkNote').textContent = 'Backup from ' + fmtDate(d.saved) + ' restored.';
+  } catch (err) { $('bkNote').textContent = 'That file isn’t a TuneTwin backup.'; }
+});
+
+pickCurrent(); renderAll();
+initStore().then(showBackup);
+}
+</script>
+</body>
+</html>
