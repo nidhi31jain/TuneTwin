@@ -53,6 +53,10 @@ After editing anything in `www/`, run `npm run sync` (or `npm run ios`) so the n
 
 Command-line build check: `npm run build:ios:sim`.
 
+## On-device AI
+
+Full recordings are written out as notes by Spotify's open-source **Basic Pitch** model (Apache-2.0), bundled in `www/vendor/basic-pitch.js` and `www/models/basic-pitch/`. It runs offline with TensorFlow.js (WebGL, CPU fallback). Rebuild the bundle with `npm run vendor`. See `www/vendor/NOTICE.txt`.
+
 ## How data is stored
 
 - **App:** a JSON file in the app's private `Library` folder (included in iCloud/computer backups), plus reference tracks in IndexedDB. Backups export through the Share sheet; restore from Files.

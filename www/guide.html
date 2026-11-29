@@ -71,7 +71,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 
   <nav aria-label="Sections">
     <a href="#start">Getting started</a><a href="#home">Home</a><a href="#learn">Learn a piece</a><a href="#time">Practice time</a>
-    <a href="#pieces">My pieces</a><a href="#exam">Mock exam</a><a href="#credits">Credits</a><a href="#report">Reports</a><a href="#profile">Settings</a><a href="#tips">Tips</a><a href="#help">Help</a>
+    <a href="#pieces">My pieces</a><a href="#exam">Mock exam</a><a href="#credits">Credits</a><a href="#report">Progress report</a><a href="#profile">Settings</a><a href="#tips">Tips</a><a href="#help">Help</a>
   </nav>
 
   <section class="card" id="start">
@@ -115,13 +115,17 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
       <li><span class="key">▶ Listen</span> plays the original or your recording; press <span class="key">■ Stop</span> to stop it.</li>
     </ul>
     <h3>🎼 Music notes</h3>
-    <p>While you record, a <b>Live notes</b> staff appears and your notes scroll across it as you play. When you stop, the whole recording is written out as notes. Switch between <b>My playing</b> and <b>Original</b>.</p>
+    <p>While you record, a <b>Live notes</b> staff shows a quick sketch of your notes as you play. When you stop, TuneTwin’s <b>on-device AI</b> writes the whole recording out as a score, with chords and note values (whole, half, quarter, eighth and sixteenth notes, dotted notes and rests). Switch between <b>My playing</b> and <b>Original</b>. The AI runs on the iPad itself, so it works offline and nothing is uploaded.</p>
     <ul>
       <li>Press <span class="key">▶ Listen</span> and a red line moves through the notes as the music plays. Tap anywhere on the staff to play from that point.</li>
       <li>After <span class="key">Compare</span>, notes are coloured: <span class="sw" style="background:#4b5bd6"></span>matched, <span class="sw" style="background:#e09b12"></span>close or a timing slip, <span class="sw" style="background:#e5484d"></span>different from the original.</li>
-      <li>Notes sit where you played them in time; the faint line after each note shows how long it lasted. Bar lines are estimated from your tempo.</li>
-      <li>TuneTwin writes out the <b>melody</b>. On piano, each chord shows its strongest note. Single notes, a quiet room and a clear tone give the best result.</li>
+      <li>Note lengths and bar lines come from your tempo (4/4 is assumed), rounded to the nearest beat division. It’s a very good guide, but not a printed score.</li>
+      <li>A quiet room, one instrument at a time and the iPad close to the instrument give the best result.</li>
     </ul>
+    <h3>🔁 Repeat a section</h3>
+    <p>Under the notes is a bar showing the whole recording. <b>Drag across it</b> to select a section, then drag the yellow handles to adjust it, just like selecting text. Press <span class="key">🔁 Loop selection</span> to play that section again and again; press <span class="key">■ Stop loop</span> to stop. The selection is also shaded on the notes. Tap the bar without dragging to play from that point.</p>
+    <h3>⏱ Tempo and metronome</h3>
+    <p>On Learn a piece and My pieces, <b>Tempo</b> <span class="key">−</span> / <span class="key">+</span> slows the original down or speeds it up in 5% steps (50–150%) without changing its pitch. It’s used for ▶ Listen, loops and play-along, and is saved for each piece. <span class="key">🔔 Start</span> runs a metronome; its <span class="key">−</span> / <span class="key">+</span> change the beats per minute. After a take, TuneTwin tells you how fast you played compared with the original, for example “8% slower”.</p>
     <h3>Using a YouTube or Vimeo video</h3>
     <p>Paste the link and press <span class="key">Add</span>: the video appears in TuneTwin. Turn the volume up and press <span class="key">● Record the video’s sound</span>. The video starts playing, TuneTwin records it through the microphone, and recording stops by itself when the video ends. The recording is saved on your device as the piece’s original, so <span class="key">▶ Listen</span> plays it and you never need the link again. If the video doesn’t start by itself, tap play on it.</p>
     <p class="mute">Why not download the audio directly? YouTube and Vimeo don’t allow apps to download or extract their audio, and Apple doesn’t allow it in App Store apps either.</p>
@@ -204,13 +208,14 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
   </section>
 
   <section class="card" id="report">
-    <h2>Sending a progress report</h2>
-    <p>At the bottom of <b>My pieces</b>:</p>
-    <ol class="steps">
-      <li><div>Type your teacher’s email (or several, separated by commas). It’s remembered for next time.</div></li>
-      <li><div>Choose the period: last 7, 14 or 30 days. The preview shows exactly what will be sent: time practised, credits earned, goals met, recording &amp; listening time, each piece’s score, target and status, and a <b>day-by-day</b> list of practice and recording &amp; listening time.</div></li>
-      <li><div>Press <span class="key">Open in my email app</span> and press Send in Mail. Or <span class="key">Share…</span> to send it with Messages, WhatsApp or any app, or <span class="key">Copy text</span>.</div></li>
-    </ol>
+    <h2>📜 Progress report</h2>
+    <p>Open it from the <b>Progress report</b> card on Home or in My pieces. It’s a certificate of your practice that can’t be edited, so a teacher or parent can trust what it shows.</p>
+    <ul>
+      <li>Choose the period: <b>7 days</b>, <b>14 days</b>, <b>30 days</b> or <b>All time</b>.</li>
+      <li>It shows your name and instrument, then 12 tiles: time practised, days at your daily goal, current streak, credits earned, total hours, hour medals, takes recorded, average and best score, recording &amp; listening time, share of time on assigned pieces, mock exams, and pieces on track.</li>
+      <li>Below that are a day-by-day practice chart (week by week for long periods) and every piece with its score against target, status and time practised.</li>
+      <li><span class="key">⤴ Share</span> sends it as a PDF through the share sheet: Mail, Messages, WhatsApp, Files and more. <span class="key">⤓ Export PDF</span> saves the PDF, and <span class="key">🖼 Save image</span> saves a picture you can keep in Photos.</li>
+    </ul>
   </section>
 
   <section class="card" id="profile">

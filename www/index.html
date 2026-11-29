@@ -245,6 +245,26 @@ padding:calc(env(safe-area-inset-top) + 28px) max(22px,env(safe-area-inset-right
 @media(prefers-color-scheme:dark){.staffwrap{background:#1a1b22}}
 .staffwrap svg{display:block}
 .playhead{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--red);pointer-events:none;box-shadow:0 0 0 3px rgba(229,72,77,.18);will-change:transform}
+.tempo{display:grid;gap:10px;background:var(--sunk);border-radius:16px;padding:14px;margin-top:14px}
+.tempo .tr{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tempo .tr b{min-width:5.5em}
+.tempo button{min-height:40px;min-width:44px;padding:0 12px}
+.tempo .tv{font:800 22px var(--round);min-width:3.4em;text-align:center;font-variant-numeric:tabular-nums}
+.tempo .bpm{font:700 17px var(--round);min-width:4.6em;text-align:center;font-variant-numeric:tabular-nums}
+.tempo .metro.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.trim{position:relative;height:58px;margin-top:10px;border-radius:12px;background:var(--sunk);color:var(--mute);touch-action:none;-webkit-user-select:none;user-select:none;overflow:hidden;cursor:pointer}
+.trim canvas{position:absolute;top:0;left:0;width:100%;height:100%}
+.trimsel{position:absolute;top:0;bottom:0;box-sizing:border-box;border:3px solid #f5c400;border-left-width:12px;border-right-width:12px;border-radius:10px;background:rgba(245,196,0,.16)}
+.trimsel .h{position:absolute;top:0;bottom:0;width:34px}.trimsel .h[data-h=a]{left:-24px}.trimsel .h[data-h=b]{right:-24px}
+.trimsel::before,.trimsel::after{content:"";position:absolute;top:50%;width:2px;height:16px;margin-top:-8px;background:rgba(0,0,0,.45);border-radius:2px}
+.trimsel::before{left:-7px}.trimsel::after{right:-7px}
+.trimhead{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--red);pointer-events:none}
+.pickcard{width:100%;display:flex;align-items:center;gap:14px;text-align:left;justify-content:flex-start;border:0;border-radius:22px;padding:18px;min-height:84px;color:#fff;background:linear-gradient(140deg,#7357ff,#3a8dff);box-shadow:0 10px 26px rgba(75,91,214,.3)}
+.pickcard .ic{width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:28px;font-weight:300;flex:none}
+.pickcard b{display:block;font-size:18px}.pickcard small{display:block;opacity:.85;font-size:13px;font-weight:500}.pickcard .chev{margin-left:auto;font-size:28px;opacity:.7}
+.repcard{background:linear-gradient(120deg,#5a3a00,#b77a12 55%,#f2b53a)}
+.cert{margin-top:14px;background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.cert svg{display:block;width:100%;height:auto}
 .hidden{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
 @media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
@@ -317,35 +337,49 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <button class="tile t-credits" data-go="credits"><span class="ic"><svg><use href="#i-star"/></svg></span><span><span class="tbig" id="tcBig">0</span><span class="nm" style="display:block">Credits</span><span class="sub" id="tcSub" style="display:block">0 h played</span></span></button>
   </div>
   <button class="examcard" data-go="exam"><span class="ic">🎓</span><span><b>Mock exam</b><small>Play your pieces one after another, like the real thing</small></span><span class="chev">›</span></button>
+  <button class="examcard repcard" data-go="progress"><span class="ic">📜</span><span><b>Progress report</b><small>Your certificate of practice: share it or export it as a PDF</small></span><span class="chev">›</span></button>
 </section>
 
 <!-- ===================== LEARN (record & compare) ===================== -->
 <section class="screen hidden" data-screen="learn">
-  <p class="lead">Add the original, record yourself, and TuneTwin shows where your notes and timing differ.</p>
+  <div id="learnPick">
+    <p class="lead">What would you like to do?</p>
+    <button class="pickcard" id="lpNew"><span class="ic">＋</span><span><b>Learn a new piece</b><small>Add it with its original: upload a file, record it, or paste a video link</small></span><span class="chev">›</span></button>
+    <h2 style="margin-top:24px">Piece I’m working on</h2>
+    <div class="plist" id="lpList"></div>
+  </div>
+  <div id="learnWork" class="hidden">
+  <p class="lead">Record yourself, and TuneTwin shows where your notes and timing differ from the original.</p>
   <div class="panel">
-    <label class="f">Piece I’m working on<select id="learnPiece"></select></label>
+    <div class="row" style="justify-content:space-between;align-items:flex-start">
+      <div><div class="kicker">Working on</div><h2 id="lwTitle" style="margin:2px 0 0"></h2></div>
+      <button id="lwChange">Change piece</button>
+    </div>
+    <select id="learnPiece" class="hidden" aria-hidden="true" tabindex="-1"></select>
+    <div class="tempoBox"></div>
     <div class="steps" style="margin-top:16px">
       <div class="step">
         <span class="n">1</span><h3>Original piece</h3>
         <div class="fname" id="refName">No file yet</div>
         <div class="row" style="margin-top:10px">
           <button id="recRefBtn" class="rec" data-target="ref">● Record</button>
-          <button id="refPlay" class="listen" disabled>▶ Listen</button>
+          <button id="refPlay" class="listen" data-pausable="1" disabled>▶ Listen</button>
           <button class="hidden" data-reset="ref">↺ Reset</button>
+          <button class="link hidden" id="refChange">✎ Change original</button>
         </div>
-        <div class="row" style="margin-top:8px">
+        <div class="row" id="refAddRow" style="margin-top:8px">
           <label class="btn">⤒ Upload file<input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
           <button id="refLinkBtn">🔗 Video link</button>
         </div>
         <div class="row hidden" id="linkBox" style="margin-top:8px"><input type="text" id="linkIn" placeholder="YouTube or Vimeo link" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" style="flex:1 1 12em"><button id="linkAdd" class="primary">Add</button></div>
-        <p class="small mute" style="margin:8px 0 0">Your teacher playing it, a recording, or a YouTube / Vimeo video</p>
+        <p class="small mute" id="refHint" style="margin:8px 0 0">Your teacher playing it, a recording, or a YouTube / Vimeo video</p>
       </div>
       <div class="step">
         <span class="n">2</span><h3>My playing</h3>
         <div class="fname" id="userName">No file yet</div>
         <div class="row" style="margin-top:10px">
           <button id="recBtn" class="rec" data-target="user">● Record</button>
-          <button id="userPlay" class="listen" disabled>▶ Listen</button>
+          <button id="userPlay" class="listen" data-pausable="1" disabled>▶ Listen</button>
           <button class="hidden" data-reset="user">↺ Reset</button>
         </div>
         <div class="row" style="margin-top:8px"><label class="btn">⤒ Upload file<input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label></div>
@@ -376,7 +410,13 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     </div>
     <p class="small mute" id="nvInfo" style="margin:8px 0 0"></p>
     <div class="staffwrap" id="staffWrap" aria-label="Music notes. Tap to play from a point."><svg id="staffSvg" role="img" aria-label="Notes on a staff"></svg><div class="playhead hidden" id="playhead"></div></div>
-    <div class="row" id="nvCtrl" style="margin-top:10px"><button class="listen" id="nvPlay">▶ Listen</button><span class="small mute">Tap anywhere on the notes to play from there.</span></div>
+    <div class="trim" id="trim" aria-label="Select a section: drag across, then adjust the yellow handles"><canvas id="trimWave"></canvas><div class="trimsel hidden" id="trimSel"><span class="h" data-h="a"></span><span class="h" data-h="b"></span></div><div class="trimhead hidden" id="trimHead"></div></div>
+    <div class="row" id="nvCtrl" style="margin-top:10px">
+      <button class="listen" id="nvPlay" data-pausable="1">▶ Listen</button>
+      <button class="listen" id="loopBtn" data-pausable="1" data-idle="🔁 Loop selection" data-busy="■ Stop loop" disabled>🔁 Loop selection</button>
+      <button class="link hidden" id="selClear">Clear selection</button>
+    </div>
+    <p class="small mute" id="selInfo" style="margin:6px 0 0">Drag across the bar above to select a section to repeat. Tap the notes or the bar to play from there.</p>
     <div class="legend hidden" id="nvLegend"><span><i style="background:var(--blue)"></i>Matched</span><span><i style="background:var(--amber)"></i>Close or timing slip</span><span><i style="background:var(--red)"></i>Different from the original</span></div>
   </div>
 
@@ -403,6 +443,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <summary style="cursor:pointer;font-weight:700">Tips for a good comparison</summary>
     <p class="small" style="margin-top:8px">Play the same section and key as the original, in a quiet room, with the phone about a metre away. You can also record in <b>Voice Memos</b>, tap ••• › <b>Save to Files</b>, then use <b>Upload</b>. Camera videos work too. The original is remembered on this device after the first time.</p>
   </details>
+  </div>
 </section>
 
 <!-- ===================== PRACTICE TIME ===================== -->
@@ -441,6 +482,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <p class="lead">All the pieces you’re learning. Tap one to make it the piece you’re <b>preparing now</b>: the timer and Learn screen use it.</p>
   <div class="plist" id="pieces" role="list"></div>
   <div class="row" style="margin-top:12px"><button id="newPiece" class="primary hidden">+ New piece</button><button id="editPiece">✎ Edit this piece</button><button data-go="exam">🎓 Mock exam</button></div>
+  <div class="tempoBox"></div>
 
   <div class="panel sec" id="report">
     <div class="head">
@@ -468,7 +510,8 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     </div>
   </div>
 
-  <div class="panel sec">
+  <button class="examcard repcard sec" data-go="progress"><span class="ic">📜</span><span><b>Progress report</b><small>Your certificate of practice: share it or export it as a PDF</small></span><span class="chev">›</span></button>
+  <div class="hidden" aria-hidden="true">  <div>
     <h2>Send a progress report</h2>
     <div class="mailgrid">
       <div class="editor" style="gap:12px">
@@ -487,6 +530,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
         <pre class="preview" id="mPreview"></pre>
       </div>
     </div>
+  </div>
   </div>
 </section>
 
@@ -520,6 +564,15 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     </div>
     <p class="small mute" style="margin-top:12px">Leftover minutes carry over to your next session.</p>
   </div>
+</section>
+
+<!-- ===================== PROGRESS REPORT ===================== -->
+<section class="screen hidden" data-screen="progress">
+  <div class="seg" id="rpPeriod" role="tablist" aria-label="Report period"><button data-rp="7">7 days</button><button data-rp="14">14 days</button><button data-rp="30">30 days</button><button data-rp="all">All time</button></div>
+  <div class="cert" id="certBox" role="img" aria-label="Progress report"></div>
+  <div class="row" style="margin-top:14px"><button class="go" id="rpShare">⤴ Share</button><button class="primary" id="rpPdf">⤓ Export PDF</button><button id="rpImg">🖼 Save image</button></div>
+  <div class="notice" id="rpNote" role="status"></div>
+  <p class="small mute">Made from the practice log on this device. Share sends a PDF you can email to your teacher, send in WhatsApp or save to Files.</p>
 </section>
 
 <!-- ===================== MOCK EXAM ===================== -->
@@ -1240,7 +1293,7 @@ function renderPieces() {
     return `<button role="listitem" class="pcard${cur ? ' cur' : ''}" data-p="${esc(p.id)}" aria-pressed="${cur}">
       ${cur ? '<span class="now">Preparing now</span>' : ''}
       <div class="t"><span class="tt">${p.assigned ? '★ ' : ''}${esc(p.title)}</span>${p.goal && GOALS[p.goal] ? `<span class="chip goal">${esc(GOALS[p.goal])}</span>` : ''}</div>
-      <div class="mt">${esc(instLabel(p.instrument))} · Target ${target}${td ? ' by ' + esc(fmtShort(td)) : ''} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}</div>
+      <div class="mt">${esc(instLabel(p.instrument))} · Target ${target}${td ? ' by ' + esc(fmtShort(td)) : ''} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}${p.tempo && p.tempo !== 1 ? ' · Tempo ' + Math.round(p.tempo * 100) + '%' : ''}</div>
       <div class="track"><i style="width:${x.est == null ? 0 : clamp(x.est, 0, 100)}%;background:${x.est == null ? 'var(--line)' : colourVs(x.est, target)}"></i><em style="left:${target}%"></em></div>
       <div class="ft"><span class="status ${x.st.cls}" style="margin:0">${esc(x.st.label)}</span><span class="sc">${x.est == null ? '–' : Math.round(x.est)}</span></div>
     </button>`;
@@ -1325,7 +1378,7 @@ function renderScope() {
 function renderSample() { $('sampleNote').classList.toggle('hidden', !isSample() && S.cur !== 'sample'); }
 function renderAll() {
   renderInsts(); renderPieces(); renderReport(); renderScope(); renderTimerOptions(); renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMail(); renderSample();
-  renderLearnPicker(); renderMilestones(); renderHome(); renderProfile(); renderSettings(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup();
+  renderLearnPicker(); renderLearnMode(); renderOriginalControls(); renderMilestones(); renderHome(); renderProfile(); renderSettings(); renderTempo(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup(); if (screen === 'progress') renderCert();
   $('demo').classList.toggle('hidden', S.cur !== 'sample');
   $('compare').textContent = S.cur === 'sample' ? 'Compare (sample)' : 'Compare & save';
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
@@ -1461,7 +1514,8 @@ $('edInst').innerHTML = Object.entries(INSTR).map(([k, v]) => `<option value="${
 const secRowHtml = s => `<div class="secrow" data-id="${esc(s.id)}"><input type="text" class="sn" value="${esc(s.name)}" placeholder="Section name" aria-label="Section name"><input type="text" class="ss" value="${s.start != null ? fmt(s.start) : ''}" placeholder="start" aria-label="Start m:ss"><input type="text" class="se" value="${s.end != null ? fmt(s.end) : ''}" placeholder="end" aria-label="End m:ss"><button class="rm" aria-label="Remove section">✕</button></div>`;
 function openEditor(p) {
   editing = p ? JSON.parse(JSON.stringify(p)) : null; delArmed = false;
-  $('edTitle').textContent = p ? 'Edit piece' : 'New piece';
+  $('edTitle').textContent = p ? 'Edit piece' : 'Learn a new piece';
+  $('edSave').textContent = p ? 'Save changes' : 'Save to My pieces';
   $('edName').value = p ? p.title : ''; $('edInst').value = p ? p.instrument : (S.inst === 'all' ? 'piano' : S.inst);
   $('edTarget').value = p ? p.targetScore : 85; $('edGoal').value = p && p.goal ? p.goal : ''; $('edAssigned').checked = p ? !!p.assigned : true;
   $('edDate').value = p ? (p.targetDate || '') : isoDay(today0().getTime() + 42 * DAY);
@@ -1503,7 +1557,8 @@ $('edSave').addEventListener('click', async () => {
   if (newRef) { p.refName = newRef.name; p.refDur = null; await idb.put('ref-' + p.id, { name: newRef.name, blob: newRef.blob }); }
   S.cur = p.id; closeEditor(); await savePiece(p); renderAll();
   if (isNew || newRef) { resetBench(); loadCachedRef(); }
-  status2(newRef ? 'Piece saved with its original. Record your playing to compare.' : vid ? 'Piece saved. Use “Record the video’s sound” on the Learn screen to save the original.' : isNew ? 'Piece saved. Add its original on the Learn screen to record your first take.' : '');
+  if (screen === 'learn') { learnMode = 'work'; renderLearnMode(); window.scrollTo(0, 0); }
+  status2(newRef ? `“${p.title}” is saved in My pieces with its original. Record your playing to compare.` : vid ? `“${p.title}” is saved in My pieces. Use “Record the video’s sound” to save the original.` : isNew ? `“${p.title}” is saved in My pieces. Add its original to record your first take.` : 'Changes saved.');
 });
 // ---- original recording inside the piece editor: upload, record, or video link ----
 let edRef = null, edRecObj = null, edStream = null, edClock = null, edCancel = false;
@@ -1582,7 +1637,9 @@ async function loadTrack(which, blob, name, fromCache) {
     status2('Reading ' + name + '…'); await tick();
     const buf = await decode(await blob.arrayBuffer());
     if (buf.duration > 360) { status2('That file is longer than 6 minutes. Trim it to the part you are practising.', true); return; }
-    tracks[which] = { name, buf, x: toMono(buf) }; NV.which = which; renderNotes();
+    tracks[which] = { name, buf, x: toMono(buf), blob }; NV.which = which; NV.sel[which] = null; renderNotes();
+    if (which === 'ref') { changingOriginal = false; renderOriginalControls(); }
+    if (which === 'ref') ensureOrigBpm();
     $(which + 'Name').textContent = name + ' · ' + fmt(buf.duration) + (fromCache ? ' · remembered on this device' : '');
     $(which + 'Play').disabled = false; setListen($(which + 'Play'), false);
     if (which === 'ref') { const p = curPiece(); if (p && !p.sample) { if (!fromCache) idb.put('ref-' + p.id, { name, blob }); if (p.refName !== name || Math.abs((p.refDur || 0) - buf.duration) > 0.5) { p.refName = name; p.refDur = Math.round(buf.duration * 10) / 10; savePiece(p); } } }
@@ -1600,9 +1657,9 @@ function resetBench() {
   stopListen(); stopPlay(); tracks.ref = tracks.user = null; result = null;
   $('refName').textContent = $('userName').textContent = 'No file yet';
   $('refPlay').disabled = $('userPlay').disabled = $('compare').disabled = true;
-  $('results').classList.add('hidden'); status2(''); renderNotes();
+  $('results').classList.add('hidden'); status2(''); renderNotes(); changingOriginal = false; renderOriginalControls();
 }
-function stopPlay() { if (playing) { try { playing.stop(); } catch (e) {} playing = null; } }
+function stopPlay() { if (playing) { try { playing.stop(); } catch (e) {} playing = null; } playerFinish(); }
 function playBuf(buf, t0 = 0, t1 = null) {
   stopPlay(); const c = getCtx(); c.resume && c.resume();
   const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
@@ -1614,7 +1671,20 @@ $('refFile').addEventListener('change', e => { const f = e.target.files[0]; if (
 $('userFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) loadTrack('user', f, f.name); e.target.value = ''; });
 // ▶ Listen / ■ Stop toggle for the original and my playing
 let listenBtn = null;
-function setListen(b, on) { b.textContent = on ? '■ Stop' : '▶ Listen'; b.classList.toggle('on', on); }
+function setListen(b, on) {
+  b.textContent = on ? (b.dataset.busy || '■ Stop') : (b.dataset.idle || '▶ Listen'); b.classList.toggle('on', on);
+  if (b.dataset.pausable) { const pb = pauseBtnFor(b); pb.classList.toggle('hidden', !on); pb.textContent = '❚❚ Pause'; }
+}
+function pauseBtnFor(b) {
+  let pb = b.nextElementSibling;
+  if (!pb || !pb.classList.contains('pausebtn')) { pb = document.createElement('button'); pb.type = 'button'; pb.className = 'pausebtn hidden'; pb.textContent = '❚❚ Pause'; b.after(pb); pb.addEventListener('click', () => togglePause(pb)); }
+  return pb;
+}
+function togglePause(pb) {
+  const el = player.el; if (!el || !playInfo || playInfo.el !== el) return;
+  if (el.paused) { el.play().then(() => { if (player.monitor) player.monitor(); nvKick(); }).catch(() => {}); actResume(); pb.textContent = '❚❚ Pause'; }
+  else { el.pause(); actPause(); pb.textContent = '▶ Resume'; }
+}
 function stopListen() { if (listenBtn) { setListen(listenBtn, false); listenBtn = null; } }
 let listenTok = 0;
 async function listen(which, t0, btn) {
@@ -1623,7 +1693,7 @@ async function listen(which, t0, btn) {
   if ((wasMe && !seek) || !tracks[which]) return;
   const tok = ++listenTok;
   listenBtn = b; setListen(b, true); actBegin(S.cur);
-  await playBuf(tracks[which].buf, seek ? Math.max(0, t0) : 0);
+  await playTrack(which, { t0: seek ? Math.max(0, t0) : 0, rate: which === 'ref' ? tempoRate() : 1 });
   actEnd();
   if (tok === listenTok && listenBtn === b) stopListen();
 }
@@ -1649,7 +1719,7 @@ async function toggleRec(b) {
     rec.onstop = () => {
       clearInterval(recClock); recClock = null; liveStop();
       recStream.getTracks().forEach(t => t.stop()); stopPlay(); b.classList.remove('on'); b.textContent = '● Record'; rec = null; recBtn = null;
-      const cancelled = recCancel; recCancel = false; syncRecUI(); actEnd(cancelled);
+      const cancelled = recCancel; recCancel = false; syncRecUI(); actEnd(cancelled); renderOriginalControls();
       if (cancelled) { recLabel = ''; vidRec = false; videoCmd('pause'); renderNotes(); status2('Recording reset. Press ● Record to start again.'); return; }
       const stamp = new Date().toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       const label = recLabel; recLabel = ''; vidRec = false;
@@ -1661,7 +1731,7 @@ async function toggleRec(b) {
     const t0 = Date.now(), tickRec = () => { const lab = '■ Stop · ' + fmtClock((Date.now() - t0) / 1000); b.textContent = lab; if (which === 'ref') $('recFromVideo').textContent = lab; };
     tickRec(); recClock = setInterval(tickRec, 500); syncRecUI();
     status2(which === 'ref' ? 'Recording the original… press Stop when it finishes, or Reset to start again.' : 'Recording your playing… press Stop when you finish, or Reset to start again.');
-    if (which === 'user' && $('playAlong').checked && tracks.ref) playBuf(tracks.ref.buf);
+    if (which === 'user' && $('playAlong').checked && tracks.ref) playTrack('ref', { rate: tempoRate() });
     return true;
   } catch (e) { status2('The microphone is blocked. Allow it in Settings › TuneTwin › Microphone, or record with Voice Memos and use Upload.', true); return false; }
 }
@@ -1773,7 +1843,7 @@ $('bkLoad').addEventListener('change', async e => {
 });
 
 // ================= app shell: screens, home, credits medals =================
-const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Settings', exam: 'Mock exam' };
+const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Settings', exam: 'Mock exam', progress: 'Progress report' };
 let screen = 'home';
 function show(name) {
   if (!TITLES[name]) name = 'home';
@@ -1783,14 +1853,15 @@ function show(name) {
   $('appTitle').textContent = TITLES[name];
   $('backBtn').classList.toggle('hidden', name === 'home'); $('brandMark').classList.toggle('hidden', name !== 'home');
   window.scrollTo(0, 0);
-  if (name === 'learn') renderVideo(); else unloadVideo();
+  if (name === 'learn') { renderLearnMode(); renderVideo(); } else unloadVideo();
   if (name === 'exam' && !EX.running) renderExamSetup();
+  if (name === 'progress') renderCert();
   requestAnimationFrame(() => { renderDays(); drawProgress(); drawTempo(); });
 }
 const route = () => location.hash.replace(/^#\/?/, '') || 'home';
 function go(name) { if (route() === name) show(name); else location.hash = '/' + name; }
 window.addEventListener('hashchange', () => show(route()));
-document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); go(b.dataset.go); } });
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) { e.preventDefault(); if (b.dataset.go === 'learn') learnMode = b.dataset.learn === 'work' && curPiece() ? 'work' : 'pick'; go(b.dataset.go); } });
 $('backBtn').addEventListener('click', () => go('home'));
 $('avatarBtn').addEventListener('click', () => go('profile'));
 
@@ -1812,7 +1883,7 @@ function renderHome() {
         <h2>${esc(p.title)}</h2>
         <div class="meta">Target ${target}${td ? ' by ' + esc(fmtDate(td)) : ''}${left != null && left >= 0 ? ' · ' + left + ' day' + (left === 1 ? '' : 's') + ' left' : ''}</div>
         <span class="status">${esc(x.st.label)}</span>
-        <div class="row"><button class="solid" data-go="time">▶ Practise</button><button data-go="learn">● Record a take</button></div>
+        <div class="row"><button class="solid" data-go="time">▶ Practise</button><button data-go="learn" data-learn="work">● Record a take</button></div>
       </div>
       <div class="ring" aria-label="Current score ${x.est == null ? 'not yet measured' : Math.round(x.est)}">
         <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="12"/>
@@ -1940,11 +2011,13 @@ function addActivity(ms) {
   a[k] = Math.round(((a[k] || 0) + ms / 60000) * 100) / 100;
   const cut = isoDay(Date.now() - 120 * DAY); for (const d in a) if (d < cut) delete a[d];
 }
-let actDepth = 0, actStart = 0, actPid = null;
-function actBegin(pid) { if (actDepth++ === 0) { actStart = Date.now(); actPid = pid || S.cur; } }
+let actDepth = 0, actStart = 0, actPid = null, actAcc = 0;
+function actBegin(pid) { if (actDepth++ === 0) { actStart = Date.now(); actAcc = 0; actPid = pid || S.cur; } }
+function actPause() { if (actDepth && actStart) { actAcc += Date.now() - actStart; actStart = 0; } }
+function actResume() { if (actDepth && !actStart) actStart = Date.now(); }
 function actEnd(discard) {
   if (!actDepth || --actDepth > 0) return;
-  const ms = Date.now() - actStart, pid = actPid; actStart = 0; actPid = null;
+  const ms = actAcc + (actStart ? Date.now() - actStart : 0), pid = actPid; actStart = 0; actAcc = 0; actPid = null;
   if (!discard) logActive(ms, pid);
 }
 async function logActive(ms, pid) {
@@ -2279,12 +2352,127 @@ function drawStaff(svg, notes, dur, opt) {
     g += `<ellipse cx="${x}" cy="${y}" rx="6.2" ry="4.4" transform="rotate(-20 ${x} ${y})" fill="${col}"><title>${midiName(n.midi)} at ${fmt(n.t0)}</title></ellipse>`;
     if (sharp) g += `<text x="${x - 17}" y="${y + 4}" font-size="13" fill="${col}">♯</text>`;
   }
+  if (opt.sel) g = `<rect x="${LEFT + opt.sel.a * PPS}" y="0" width="${(opt.sel.b - opt.sel.a) * PPS}" height="${H}" fill="#f5c400" opacity=".16"/><line x1="${LEFT + opt.sel.a * PPS}" x2="${LEFT + opt.sel.a * PPS}" y1="0" y2="${H}" stroke="#e0b000" stroke-width="2"/><line x1="${LEFT + opt.sel.b * PPS}" x2="${LEFT + opt.sel.b * PPS}" y1="0" y2="${H}" stroke="#e0b000" stroke-width="2"/>` + g;
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+  return { W, H, beat };
+}
+// ---- On-device AI transcription (Spotify Basic Pitch, bundled in vendor/ and models/; no network) ----
+let bpLoad = null;
+function loadBasicPitch() {
+  return bpLoad || (bpLoad = new Promise((res, rej) => {
+    if (window.TTBasicPitch) return res();
+    const sc = document.createElement('script'); sc.src = 'vendor/basic-pitch.js'; sc.onload = res; sc.onerror = () => rej(new Error('Could not load the note model'));
+    document.head.appendChild(sc);
+  }).then(async () => {
+    const L = window.TTBasicPitch;
+    try { if (!(await L.tf.setBackend('webgl'))) throw 0; } catch (e) { await L.tf.setBackend('cpu'); }
+    await L.tf.ready();
+    return { L, bp: new L.BasicPitch('models/basic-pitch/model.json') };
+  }).catch(e => { bpLoad = null; throw e; }));
+}
+// Remove overtones the model hears as extra notes (an octave/12th/2 octaves/… above a louder note sounding at
+// the same time) and very short, quiet blips.
+const HARMONIC_STEPS = [12, 19, 24, 28, 31, 34, 36];
+function cleanNotes(ns) {
+  if (!ns.length) return ns;
+  const amps = ns.map(n => n.amp).sort((a, b) => a - b), med = amps[amps.length >> 1];
+  return ns.filter(n => {
+    if (n.t1 - n.t0 < 0.15 && n.amp < 0.75 * med) return false;
+    return !ns.some(m => m !== n && m.amp > n.amp / 0.7 && HARMONIC_STEPS.includes(n.midi - m.midi) && m.t0 <= n.t0 + 0.08 && m.t1 >= n.t0 + 0.02);
+  });
+}
+async function transcribeAI(x, onPct) {
+  const { L, bp } = await loadBasicPitch();
+  const frames = [], onsets = [], contours = [];
+  await bp.evaluateModel(x, (f, o, c) => { frames.push(...f); onsets.push(...o); contours.push(...c); }, p => { if (onPct) onPct(p); });
+  const ev = L.noteFramesToTime(L.addPitchBendsToNoteEvents(contours, L.outputToNotesPoly(frames, onsets, 0.5, 0.3, 7)));
+  return cleanNotes(ev.filter(n => n.durationSeconds > 0.05).map(n => ({ midi: n.pitchMidi, t0: n.startTimeSeconds, t1: n.startTimeSeconds + n.durationSeconds, amp: n.amplitude })))
+    .sort((a, b) => a.t0 - b.t0 || a.midi - b.midi);
+}
+async function transcribeBest(tr, onPct) {
+  try { const n = await transcribeAI(tr.x, onPct); tr.aiNotes = true; return n; }
+  catch (e) { console.warn('TuneTwin: AI transcription unavailable, using simple detection.', e && (e.stack || e.message || e)); tr.aiNotes = false; return transcribe(tr.x); }
+}
+// Group notes that start together into chords.
+function chordStarts(notes) { const g = []; for (const n of notes) { const last = g[g.length - 1]; if (!last || n.t0 - last.t0 > 0.06) g.push({ t0: n.t0, notes: [n] }); else last.notes.push(n); } return g; }
+// ---- Score: notes snapped to a sixteenth-note grid and drawn with note values ----
+const VALUES = [16, 12, 8, 6, 4, 3, 2, 1];   // in sixteenths: whole, dotted half, half, dotted quarter, quarter, dotted eighth, eighth, sixteenth
+const snapValue = u => VALUES.reduce((b, v) => Math.abs(v - u) < Math.abs(b - u) ? v : b, 16);
+function drawScore(svg, notes, dur, opt) {
+  opt = opt || {};
+  const groups = chordStarts(notes), beat = estimateBeat(groups) || 0.6, grid = beat / 4;
+  const pps = clamp(18 / grid, 70, 180); NV.pps = pps;
+  const origin = groups.length ? groups[0].t0 : 0, X = t => LEFT + 34 + t * pps;
+  groups.forEach((g, i) => {
+    g.q = Math.round((g.t0 - origin) / grid);
+    const next = groups[i + 1], held = Math.max(...g.notes.map(n => n.t1 - n.t0)) / grid;
+    const ioi = next ? Math.round((next.t0 - origin) / grid) - g.q : Math.round(held);
+    g.v = snapValue(clamp(next ? Math.min(Math.max(1, ioi), Math.max(1, Math.round(held)) + 1) : held, 1, 16));
+    g.t = origin + g.q * grid;
+  });
+  const grand = notes.some(n => n.midi < 57), tTop = 58, tBase = tTop + 4 * SP, bTop = tBase + 70, bBase = bTop + 4 * SP;
+  const H = (grand ? bBase : tBase) + 50, minW = svg.parentNode ? svg.parentNode.clientWidth : 600;
+  const W = Math.max(minW, X(dur) + 60);
+  const yT = d => tBase - (d - 30) * HS, yB = d => bBase - (d - 18) * HS;
+  const font = "'Bravura','Apple Symbols','Noto Music','Segoe UI Symbol',serif";
+  let g = '';
+  if (opt.sel) { const a = X(opt.sel.a), b = X(opt.sel.b); g += `<rect x="${a}" y="0" width="${b - a}" height="${H}" fill="#f5c400" opacity=".16"/><line x1="${a}" x2="${a}" y1="0" y2="${H}" stroke="#e0b000" stroke-width="2"/><line x1="${b}" x2="${b}" y1="0" y2="${H}" stroke="#e0b000" stroke-width="2"/>`; }
+  const lines = top => { for (let i = 0; i < 5; i++) g += `<line x1="6" x2="${W - 6}" y1="${top + i * SP}" y2="${top + i * SP}" stroke="var(--mute)" stroke-opacity=".6"/>`; };
+  lines(tTop); if (grand) lines(bTop);
+  g += `<line x1="6" x2="6" y1="${tTop}" y2="${grand ? bBase : tBase}" stroke="var(--mute)" stroke-opacity=".8" stroke-width="2"/>`;
+  g += `<text x="12" y="${tBase + 7}" font-size="54" fill="var(--ink)" font-family="${font}">𝄞</text>`;
+  if (grand) g += `<text x="14" y="${bTop + 25}" font-size="34" fill="var(--ink)" font-family="${font}">𝄢</text>`;
+  const ts = top => `<text x="${LEFT + 4}" y="${top + 19}" font-size="21" font-weight="800" fill="var(--ink)" font-family="Georgia,serif">4</text><text x="${LEFT + 4}" y="${top + 39}" font-size="21" font-weight="800" fill="var(--ink)" font-family="Georgia,serif">4</text>`;
+  g += ts(tTop); if (grand) g += ts(bTop);
+  for (let k = 1, t = origin + beat * 4; t <= dur + 0.01; t += beat * 4, k++) {
+    const x = X(t) - 9;
+    g += `<line x1="${x}" x2="${x}" y1="${tTop}" y2="${grand ? bBase : tBase}" stroke="var(--mute)" stroke-opacity=".7" stroke-width="1.3"/><text x="${x + 3}" y="${tTop - 10}" font-size="10" fill="var(--mute)">${k + 1}</text>`;
+  }
+  groups.forEach((gr, i) => {
+    const next = groups[i + 1]; if (!next) return;
+    let gapU = Math.round((next.t0 - origin) / grid) - gr.q - gr.v, t = gr.t + gr.v * grid;
+    while (gapU >= 4) { g += `<text x="${X(t) - 5}" y="${tTop + 27}" font-size="30" fill="var(--mute)" font-family="${font}">𝄽</text>`; t += beat; gapU -= 4; }
+  });
+  const ledger = (x, y) => `<line x1="${x - 9}" x2="${x + 9}" y1="${y}" y2="${y}" stroke="var(--mute)"/>`;
+  for (const gr of groups) {
+    const x = X(gr.t), v = gr.v;
+    const parts = grand ? [gr.notes.filter(n => n.midi >= 60), gr.notes.filter(n => n.midi < 60)] : [gr.notes];
+    parts.forEach((ns, staffIdx) => {
+      if (!ns.length) return;
+      const treble = !grand || staffIdx === 0, Y = treble ? yT : yB, mid = treble ? 34 : 22;
+      const heads = ns.map(n => { const dd = dia(n.midi); return { n, d: dd.d, sharp: dd.sharp, y: Y(dd.d) }; }).sort((a, b) => a.d - b.d);
+      const up = heads.reduce((a, h) => a + h.d, 0) / heads.length < mid, hollow = v >= 8;
+      const col0 = opt.colour ? opt.colour(heads[0].n) : 'var(--ink)';
+      for (const h of heads) {
+        const col = opt.colour ? opt.colour(h.n) : 'var(--ink)';
+        if (treble) { for (let k = 28; k >= h.d; k -= 2) g += ledger(x, yT(k)); for (let k = 40; k <= h.d; k += 2) g += ledger(x, yT(k)); }
+        else { for (let k = 16; k >= h.d; k -= 2) g += ledger(x, yB(k)); for (let k = 28; k <= h.d; k += 2) g += ledger(x, yB(k)); }
+        const title = `<title>${midiName(h.n.midi)} at ${fmt(h.n.t0)}</title>`;
+        g += hollow
+          ? `<ellipse cx="${x}" cy="${h.y}" rx="5.6" ry="4" transform="rotate(-20 ${x} ${h.y})" fill="none" stroke="${col}" stroke-width="2">${title}</ellipse>`
+          : `<ellipse cx="${x}" cy="${h.y}" rx="6.2" ry="4.4" transform="rotate(-20 ${x} ${h.y})" fill="${col}">${title}</ellipse>`;
+        if (h.sharp) g += `<text x="${x - 18}" y="${h.y + 4.5}" font-size="14" fill="${col}">♯</text>`;
+        if (v === 12 || v === 6 || v === 3) g += `<circle cx="${x + 10}" cy="${h.y + (h.d % 2 === 0 ? -HS : 0)}" r="1.9" fill="${col}"/>`;
+      }
+      if (v < 16) {
+        const lo = heads[0].y, hi = heads[heads.length - 1].y, len = 3.4 * SP;
+        const sx = up ? x + 5.6 : x - 5.6, y1 = up ? lo : hi, y2 = up ? hi - len : lo + len;
+        g += `<line x1="${sx}" x2="${sx}" y1="${y1}" y2="${y2}" stroke="${col0}" stroke-width="1.5"/>`;
+        const flags = v === 2 || v === 3 ? 1 : v === 1 ? 2 : 0;
+        for (let f = 0; f < flags; f++) {
+          const fy = y2 + (up ? f * 7 : -f * 7);
+          g += `<path d="M${sx} ${fy} c 1 ${up ? 6 : -6} 9 ${up ? 8 : -8} 8 ${up ? 17 : -17}" fill="none" stroke="${col0}" stroke-width="2.2" stroke-linecap="round"/>`;
+        }
+      }
+    });
+  }
   svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
   svg.innerHTML = g;
   return { W, H, beat };
 }
 // After recording: draw a whole recording, with comparison colours once compared.
-const NV = { which: 'user', drawn: false };
+const NV = { which: 'user', drawn: false, sel: { ref: null, user: null } };
 function noteColour(which) {
   if (!result) return null;
   return n => {
@@ -2298,20 +2486,21 @@ async function renderNotes() {
   $('notesPanel').classList.toggle('hidden', !has); NV.drawn = false; $('playhead').classList.add('hidden');
   if (!has) return;
   if (!tracks[NV.which]) NV.which = tracks.user ? 'user' : 'ref';
-  $('nvTitle').textContent = '🎼 Music notes'; $('nvSeg').classList.remove('hidden'); $('nvCtrl').classList.remove('hidden');
+  $('nvTitle').textContent = '🎼 Music notes'; $('nvSeg').classList.remove('hidden'); $('nvCtrl').classList.remove('hidden'); $('trim').classList.remove('hidden'); $('selInfo').classList.remove('hidden');
   document.querySelectorAll('#nvSeg [data-nv]').forEach(b => { const on = b.dataset.nv === NV.which; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.disabled = !tracks[b.dataset.nv]; });
   const tr = tracks[NV.which], which = NV.which;
   if (!tr.notes) {
     $('nvInfo').textContent = 'Writing out the notes…';
-    if (!tr.notesP) tr.notesP = transcribe(tr.x);
+    if (!tr.notesP) tr.notesP = transcribeBest(tr, pct => { if (NV.which === which && tracks[which] === tr) $('nvInfo').textContent = `Writing out the notes with on-device AI… ${Math.round(pct * 100)}%`; });
     tr.notes = await tr.notesP;
     if (tracks[which] !== tr || NV.which !== which || (LIVE.on && LIVE.svg === $('staffSvg'))) return;
   }
-  const notes = tr.notes, col = noteColour(which), lay = drawStaff($('staffSvg'), notes, tr.buf.duration, { colour: col || undefined });
-  NV.drawn = true; $('nvLegend').classList.toggle('hidden', !col);
-  if (!notes.length) { $('nvInfo').textContent = 'No clear notes found yet. Single notes work best; on piano TuneTwin shows the strongest note of each chord.'; return; }
+  const notes = tr.notes, col = noteColour(which), lay = drawScore($('staffSvg'), notes, tr.buf.duration, { colour: col || undefined, sel: NV.sel[which] });
+  NV.drawn = true; drawTrim();
+  $('nvLegend').classList.toggle('hidden', !col);
+  if (!notes.length) { $('nvInfo').textContent = 'No clear notes found. Try a quieter room, with the iPad closer to the instrument.'; return; }
   const lo = Math.min(...notes.map(n => n.midi)), hi = Math.max(...notes.map(n => n.midi));
-  $('nvInfo').textContent = `${notes.length} notes · ${midiName(lo)} to ${midiName(hi)}${lay.beat ? ` · bar lines estimated from the tempo (about ${Math.round(60 / lay.beat)} beats a minute)` : ''}. Melody only: for chords, the strongest note is shown.`;
+  $('nvInfo').textContent = `${notes.length} notes · ${midiName(lo)} to ${midiName(hi)} · ♩ ≈ ${Math.round(60 / lay.beat)} · 4/4. ${tr.aiNotes ? 'Written out by on-device AI.' : 'Simple detection (AI not available on this device).'} Note lengths are rounded to the nearest beat division.`;
   nvKick();
 }
 $('nvSeg').addEventListener('click', e => { const b = e.target.closest('[data-nv]'); if (!b || b.disabled) return; NV.which = b.dataset.nv; renderNotes(); });
@@ -2319,16 +2508,17 @@ $('nvPlay').addEventListener('click', () => listen(NV.which, null, $('nvPlay')))
 $('staffWrap').addEventListener('click', e => {
   if (!NV.drawn || (LIVE.on && LIVE.svg === $('staffSvg'))) return;
   const r = $('staffWrap').getBoundingClientRect(), x = e.clientX - r.left + $('staffWrap').scrollLeft;
-  listen(NV.which, Math.max(0, (x - LEFT) / PPS - 0.3), $('nvPlay'));
+  listen(NV.which, Math.max(0, (x - LEFT - 34) / (NV.pps || PPS) - 0.3), $('nvPlay'));
 });
 let nvRaf = 0;
 function nvKick() { if (!nvRaf) nvRaf = requestAnimationFrame(nvFrame); }
 function nvFrame() {
   nvRaf = 0;
   const ph = $('playhead'), tr = tracks[NV.which];
-  if (!playInfo || !tr || playInfo.buf !== tr.buf || !NV.drawn) { ph.classList.add('hidden'); return; }
-  const t = getCtx().currentTime - playInfo.at, x = LEFT + t * PPS, w = $('staffWrap');
+  if (!playInfo || !tr || playInfo.buf !== tr.buf || !NV.drawn) { ph.classList.add('hidden'); $('trimHead').classList.add('hidden'); return; }
+  const t = playInfo.el ? playInfo.el.currentTime : getCtx().currentTime - playInfo.at, x = LEFT + 34 + t * (NV.pps || PPS), w = $('staffWrap');
   ph.classList.remove('hidden'); ph.style.transform = `translateX(${x}px)`;
+  const th = $('trimHead'), tw = $('trim').clientWidth; th.classList.remove('hidden'); th.style.transform = `translateX(${Math.min(tw - 2, t / tr.buf.duration * tw)}px)`;
   if (x < w.scrollLeft + 30 || x > w.scrollLeft + w.clientWidth - 80) w.scrollLeft = Math.max(0, x - 80);
   nvRaf = requestAnimationFrame(nvFrame);
 }
@@ -2344,8 +2534,8 @@ function liveStart(stream, svgId, wrapId, inLearn) {
     LIVE.buf = new Float32Array(2048); LIVE.fr = []; LIVE.t0 = c.currentTime; LIVE.sr = c.sampleRate;
     LIVE.svg = $(svgId); LIVE.wrap = $(wrapId); LIVE.on = true;
     if (inLearn) {
-      $('notesPanel').classList.remove('hidden'); $('nvTitle').textContent = '🎼 Live notes'; $('nvSeg').classList.add('hidden'); $('nvCtrl').classList.add('hidden'); $('nvLegend').classList.add('hidden');
-      $('playhead').classList.add('hidden'); NV.drawn = false; $('nvInfo').textContent = 'Play and watch your notes appear.';
+      $('notesPanel').classList.remove('hidden'); $('nvTitle').textContent = '🎼 Live notes'; $('nvSeg').classList.add('hidden'); $('nvCtrl').classList.add('hidden'); $('nvLegend').classList.add('hidden'); $('trim').classList.add('hidden'); $('selInfo').classList.add('hidden');
+      $('playhead').classList.add('hidden'); NV.drawn = false; $('nvInfo').textContent = 'Play and watch your notes appear. This is a quick sketch; the full score with note lengths is written out when you stop.';
     }
     let k = 0;
     LIVE.timer = setInterval(() => {
@@ -2369,8 +2559,390 @@ function liveStop() {
   try { LIVE.src && LIVE.src.disconnect(); LIVE.an && LIVE.an.disconnect(); LIVE.sink && LIVE.sink.disconnect(); } catch (e) {}
   LIVE.src = LIVE.an = LIVE.sink = null; LIVE.on = false;
 }
-new ResizeObserver(() => { if (NV.drawn && !LIVE.on) { const tr = tracks[NV.which]; if (tr && tr.notes) drawStaff($('staffSvg'), tr.notes, tr.buf.duration, { colour: noteColour(NV.which) || undefined }); } }).observe($('staffWrap'));
+new ResizeObserver(() => { if (NV.drawn && !LIVE.on) { const tr = tracks[NV.which]; if (tr && tr.notes) drawScore($('staffSvg'), tr.notes, tr.buf.duration, { colour: noteColour(NV.which) || undefined, sel: NV.sel[NV.which] }); drawTrim(); } }).observe($('staffWrap'));
 
+// ================= pitch-preserving track player (tempo, sections, loops) =================
+// Uses an <audio> element so slowing down keeps the pitch (preservesPitch), unlike Web Audio's playbackRate.
+const player = { el: null, raf: 0, loop: null, end: null, done: null };
+function wavBlob(buf) {
+  const sr = buf.sampleRate, n = buf.length, ch = buf.numberOfChannels, dv = new DataView(new ArrayBuffer(44 + n * 2));
+  const w = (o, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(o + i, str.charCodeAt(i)); };
+  w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+  const chans = Array.from({ length: ch }, (_, c) => buf.getChannelData(c));
+  for (let i = 0; i < n; i++) { let v = 0; for (let c = 0; c < ch; c++) v += chans[c][i]; v = Math.max(-1, Math.min(1, v / ch)); dv.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true); }
+  return new Blob([dv], { type: 'audio/wav' });
+}
+function trackUrl(tr) { if (!tr.url) tr.url = URL.createObjectURL(tr.blob || wavBlob(tr.buf)); return tr.url; }
+function playerFinish() {
+  const el = player.el; if (!el) return;
+  if (!el.paused) el.pause();
+  cancelAnimationFrame(player.raf); player.raf = 0; player.loop = null; player.end = null; player.monitor = null;
+  if (playInfo && playInfo.el === el) playInfo = null;
+  const d = player.done; player.done = null; if (d) d();
+}
+function playTrack(which, o) {
+  o = o || {};
+  if (playing) { try { playing.stop(); } catch (e) {} playing = null; }
+  playerFinish();
+  const tr = tracks[which]; if (!tr) return Promise.resolve();
+  const el = player.el || (player.el = new Audio());
+  el.preload = 'auto'; el.setAttribute('playsinline', '');
+  const src = trackUrl(tr); if (el.getAttribute('src') !== src) el.src = src;
+  el.preservesPitch = true; el.webkitPreservesPitch = true; el.mozPreservesPitch = true;
+  el.playbackRate = o.rate || 1; el.defaultPlaybackRate = o.rate || 1;
+  player.loop = o.loop || null; player.end = o.b != null ? o.b : null;
+  const t0 = o.t0 || 0;
+  playInfo = { buf: tr.buf, el };
+  return new Promise(res => {
+    player.done = res;
+    el.onended = () => playerFinish();
+    const monitor = () => {
+      if (el.paused) return;
+      const t = el.currentTime;
+      if (player.loop && t >= player.loop.b - 0.02) el.currentTime = player.loop.a;
+      else if (!player.loop && player.end != null && t >= player.end) { playerFinish(); return; }
+      player.raf = requestAnimationFrame(monitor);
+    };
+    player.monitor = monitor;
+    const go = () => { try { el.currentTime = t0; } catch (e) {} el.playbackRate = o.rate || 1; el.play().then(() => { nvKick(); monitor(); }).catch(() => playerFinish()); };
+    if (el.readyState >= 1) go(); else el.addEventListener('loadedmetadata', go, { once: true });
+    el.load && el.readyState < 1 && el.load();
+  });
+}
+
+// ================= tempo of the original + metronome =================
+let sampleTempo = 1;
+function tempoRate() { const p = curPiece(); return p ? (p.sample ? sampleTempo : (p.tempo || 1)) : 1; }
+async function setTempo(r) {
+  r = Math.round(clamp(r, 0.5, 1.5) * 100) / 100;
+  const p = curPiece(); if (!p) return;
+  if (p.sample) sampleTempo = r; else { p.tempo = r; delete p.bpm; await savePiece(p); }
+  if (player.el && playInfo && playInfo.el && tracks.ref && playInfo.buf === tracks.ref.buf) player.el.playbackRate = r;
+  renderTempo(); renderPieces();
+}
+function origBpm() { const p = curPiece(); return p && p.origBpm ? p.origBpm : (tracks.ref && tracks.ref.bpm) || null; }
+async function ensureOrigBpm() {
+  const tr = tracks.ref; if (!tr) return;
+  if (!tr.notes) { if (!tr.notesP) tr.notesP = transcribeBest(tr); tr.notes = await tr.notesP; }
+  const beat = estimateBeat(chordStarts(tr.notes)); if (!beat || tracks.ref !== tr) return;
+  tr.bpm = Math.round(60 / beat);
+  const p = curPiece(); if (p && !p.sample && p.origBpm !== tr.bpm) { p.origBpm = tr.bpm; await savePiece(p); }
+  renderTempo();
+}
+const METRO = { on: false, timer: null, next: 0, beat: 0 };
+function metroBpm() { const p = curPiece(); if (p && p.bpm) return p.bpm; const ob = origBpm(); return ob ? Math.round(ob * tempoRate()) : 80; }
+function metroClick(c, t, accent) {
+  const o = c.createOscillator(), g = c.createGain();
+  o.frequency.value = accent ? 1600 : 1000;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(accent ? 0.7 : 0.4, t + 0.003); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
+  o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + 0.07);
+}
+function metroStart() {
+  const c = getCtx(); c.resume && c.resume();
+  METRO.on = true; METRO.next = c.currentTime + 0.1; METRO.beat = 0;
+  clearInterval(METRO.timer);
+  METRO.timer = setInterval(() => { while (METRO.next < c.currentTime + 0.12) { metroClick(c, METRO.next, METRO.beat % 4 === 0); METRO.next += 60 / metroBpm(); METRO.beat++; } }, 25);
+}
+function metroStop() { METRO.on = false; clearInterval(METRO.timer); METRO.timer = null; }
+function renderTempo() {
+  const p = curPiece(), boxes = document.querySelectorAll('.tempoBox');
+  if (!p) { boxes.forEach(b => { b.innerHTML = ''; }); return; }
+  const r = tempoRate(), ob = origBpm(), last = curTakes().slice(-1)[0];
+  let lastTxt = '';
+  if (last && last.speed) { const sp = Math.round(last.speed); lastTxt = `Your last take: ${sp}% of the original’s speed (${sp < 97 ? (100 - sp) + '% slower' : sp > 103 ? (sp - 100) + '% faster' : 'right on tempo'}).`; }
+  const html = `<div class="tempo">
+    <div class="tr"><b>Tempo</b><button data-tempo="-" aria-label="Slower">−</button><span class="tv">${Math.round(r * 100)}%</span><button data-tempo="+" aria-label="Faster">+</button>${r !== 1 ? '<button class="link" data-tempo="1">Normal speed</button>' : ''}<span class="small mute">playback speed of the original${ob ? ` · original ≈ ${ob} bpm` : ''}</span></div>
+    <div class="tr"><b>Metronome</b><button class="metro${METRO.on ? ' on' : ''}" data-tempo="metro">${METRO.on ? '■ Stop' : '🔔 Start'}</button><button data-tempo="b-" aria-label="Fewer beats per minute">−</button><span class="bpm">♩ = ${metroBpm()}</span><button data-tempo="b+" aria-label="More beats per minute">+</button></div>
+    ${lastTxt ? `<div class="small" style="font-weight:600">${esc(lastTxt)}</div>` : ''}
+  </div>`;
+  boxes.forEach(b => { b.innerHTML = html; });
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-tempo]'); if (!b) return;
+  const k = b.dataset.tempo, p = curPiece(); if (!p) return;
+  if (k === '-') await setTempo(tempoRate() - 0.05);
+  else if (k === '+') await setTempo(tempoRate() + 0.05);
+  else if (k === '1') await setTempo(1);
+  else if (k === 'metro') { if (METRO.on) metroStop(); else metroStart(); renderTempo(); }
+  else if (k === 'b-' || k === 'b+') {
+    const v = clamp(metroBpm() + (k === 'b+' ? 2 : -2), 30, 240);
+    if (!p.sample) { p.bpm = v; await savePiece(p); } else p.bpm = v;
+    renderTempo();
+  }
+});
+
+// ================= select a section and loop it (iOS-style trim handles) =================
+function drawTrim() {
+  const cv = $('trimWave'), tr = tracks[NV.which], box = $('trim');
+  const W = box.clientWidth, H = box.clientHeight; if (!W || !tr) return;
+  const dpr = window.devicePixelRatio || 1; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+  const x = tr.x, cols = Math.floor(W / 3), per = Math.max(1, Math.floor(x.length / cols)); let mx = 1e-6; const peaks = new Float32Array(cols);
+  for (let c = 0; c < cols; c++) { let m = 0; const s0 = c * per, s1 = Math.min(x.length, s0 + per); for (let i = s0; i < s1; i += 4) { const v = Math.abs(x[i]); if (v > m) m = v; } peaks[c] = m; if (m > mx) mx = m; }
+  g.fillStyle = getComputedStyle(box).color;
+  for (let c = 0; c < cols; c++) { const h = Math.max(2, peaks[c] / mx * (H - 12)); g.fillRect(c * 3, (H - h) / 2, 2, h); }
+  renderSel();
+}
+function renderSel() {
+  const s = NV.sel[NV.which], tr = tracks[NV.which], el = $('trimSel');
+  el.classList.toggle('hidden', !s || !tr); $('selClear').classList.toggle('hidden', !s); $('loopBtn').disabled = !s;
+  if (!s || !tr) { $('selInfo').textContent = 'Drag across the bar above to select a section to repeat. Tap the notes or the bar to play from there.'; return; }
+  const d = tr.buf.duration;
+  el.style.left = (s.a / d * 100) + '%'; el.style.width = ((s.b - s.a) / d * 100) + '%';
+  $('selInfo').textContent = `Selected ${fmt(s.a)}–${fmt(s.b)} (${(s.b - s.a).toFixed(1)} s). Press Loop to repeat it${NV.which === 'ref' && tempoRate() !== 1 ? ` at ${Math.round(tempoRate() * 100)}% speed` : ''}. Drag the yellow handles to adjust.`;
+}
+function redrawStaffSel() { const tr = tracks[NV.which]; if (NV.drawn && tr && tr.notes) drawScore($('staffSvg'), tr.notes, tr.buf.duration, { colour: noteColour(NV.which) || undefined, sel: NV.sel[NV.which] }); }
+let trimDrag = null;
+const trimT = e => { const r = $('trim').getBoundingClientRect(), tr = tracks[NV.which]; return tr ? clamp((e.clientX - r.left) / r.width, 0, 1) * tr.buf.duration : 0; };
+$('trim').addEventListener('pointerdown', e => {
+  const tr = tracks[NV.which]; if (!tr) return;
+  const h = e.target.closest('[data-h]'), s = NV.sel[NV.which], t = trimT(e);
+  trimDrag = h && s ? { mode: h.dataset.h, moved: true } : { mode: 'new', t0: t, moved: false };
+  try { $('trim').setPointerCapture(e.pointerId); } catch (x) {}
+  e.preventDefault();
+});
+$('trim').addEventListener('pointermove', e => {
+  if (!trimDrag) return;
+  const t = trimT(e), s = NV.sel[NV.which], w = NV.which;
+  if (trimDrag.mode === 'new') {
+    if (!trimDrag.moved && Math.abs(t - trimDrag.t0) < 0.25) return;
+    trimDrag.moved = true;
+    const a = Math.min(trimDrag.t0, t), b = Math.max(trimDrag.t0, t);
+    if (s) { s.a = a; s.b = b; } else NV.sel[w] = { a, b };
+  } else if (s) {
+    if (trimDrag.mode === 'a') s.a = Math.min(t, s.b - 0.5); else s.b = Math.max(t, s.a + 0.5);
+  }
+  renderSel();
+});
+$('trim').addEventListener('pointerup', e => {
+  const d = trimDrag; trimDrag = null; if (!d) return;
+  const s = NV.sel[NV.which];
+  if (d.mode === 'new' && !d.moved) { listen(NV.which, d.t0, $('nvPlay')); return; }   // a tap plays from there
+  if (s && s.b - s.a < 0.5) NV.sel[NV.which] = null;
+  if (player.loop && NV.sel[NV.which]) player.loop = NV.sel[NV.which];
+  renderSel(); redrawStaffSel();
+});
+$('trim').addEventListener('pointercancel', () => { trimDrag = null; });
+$('selClear').addEventListener('click', () => { NV.sel[NV.which] = null; if (listenBtn === $('loopBtn')) { stopListen(); stopPlay(); } renderSel(); redrawStaffSel(); });
+$('loopBtn').addEventListener('click', async () => {
+  const b = $('loopBtn'), w = NV.which, s = NV.sel[w];
+  if (b.classList.contains('on')) { stopListen(); stopPlay(); return; }
+  if (!s || !tracks[w]) return;
+  stopListen(); stopPlay();
+  const tok = ++listenTok;
+  listenBtn = b; setListen(b, true); actBegin(S.cur);
+  await playTrack(w, { t0: s.a, loop: s, rate: w === 'ref' ? tempoRate() : 1 });
+  actEnd();
+  if (tok === listenTok && listenBtn === b) stopListen();
+});
+
+// ================= Learn: choose a new piece or one I'm working on =================
+let learnMode = 'pick', changingOriginal = false;
+function renderLearnMode() {
+  const p = curPiece();
+  if (learnMode === 'work' && !p) learnMode = 'pick';
+  $('learnPick').classList.toggle('hidden', learnMode !== 'pick');
+  $('learnWork').classList.toggle('hidden', learnMode !== 'work');
+  if (screen === 'learn') $('appTitle').textContent = learnMode === 'pick' ? 'Learn' : 'Learn a piece';
+  if (p) $('lwTitle').textContent = (p.assigned ? '★ ' : '') + p.title;
+  const list = instPieces();
+  $('lpList').innerHTML = list.length ? list.map(q => {
+    const x = pieceSummary(q), has = q.refName || q.refLink;
+    return `<button class="pcard${q.id === S.cur ? ' cur' : ''}" data-lp="${esc(q.id)}">
+      ${q.id === S.cur ? '<span class="now">Preparing now</span>' : ''}
+      <div class="t"><span class="tt">${q.assigned ? '★ ' : ''}${esc(q.title)}</span>${q.goal && GOALS[q.goal] ? `<span class="chip goal">${esc(GOALS[q.goal])}</span>` : ''}</div>
+      <div class="mt">${esc(instLabel(q.instrument))} · ${q.sample ? 'Sample piece (try Load demo take)' : has ? (q.refLink && !q.refName ? 'Video link saved' : 'Original saved') : 'No original yet'} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}</div>
+      <div class="ft"><span class="status ${x.st.cls}" style="margin:0">${esc(x.st.label)}</span><span class="sc">${x.est == null ? '–' : Math.round(x.est)}</span></div>
+    </button>`;
+  }).join('') : '<p class="small mute">No pieces yet. Tap “Learn a new piece” to add your first one.</p>';
+}
+$('lpNew').addEventListener('click', () => openEditor(null));
+$('lpList').addEventListener('click', e => {
+  const b = e.target.closest('[data-lp]'); if (!b) return;
+  if (S.cur !== b.dataset.lp) { S.cur = b.dataset.lp; resetBench(); renderAll(); loadCachedRef(); }
+  learnMode = 'work'; renderLearnMode(); renderVideo(); window.scrollTo(0, 0);
+});
+$('lwChange').addEventListener('click', () => { if (rec) { status2('Stop the recording first.', true); return; } learnMode = 'pick'; renderLearnMode(); unloadVideo(); window.scrollTo(0, 0); });
+// Once a piece has its original, hide Record / Upload / Video link (✎ Change original brings them back).
+function renderOriginalControls() {
+  const has = !!tracks.ref, recordingRef = !!(rec && recBtn === $('recRefBtn')), hide = has && !changingOriginal && !recordingRef;
+  $('recRefBtn').classList.toggle('hidden', hide);
+  $('refAddRow').classList.toggle('hidden', hide);
+  $('refHint').classList.toggle('hidden', hide);
+  if (hide) $('linkBox').classList.add('hidden');
+  $('refChange').classList.toggle('hidden', !has || recordingRef);
+  $('refChange').textContent = changingOriginal ? 'Keep current original' : '✎ Change original';
+}
+$('refChange').addEventListener('click', () => { changingOriginal = !changingOriginal; renderOriginalControls(); });
+
+// ================= progress report: a certificate you can share or export (not editable) =================
+let rpPeriod = '30', iconData = null;
+async function iconDataUrl() {
+  if (iconData !== null) return iconData;
+  try { const b = await (await fetch('icon-180.png')).blob(); iconData = await new Promise(r => { const f = new FileReader(); f.onload = () => r(f.result); f.onerror = () => r(''); f.readAsDataURL(b); }); }
+  catch (e) { iconData = ''; }
+  return iconData;
+}
+function rpDays() {
+  if (rpPeriod !== 'all') return parseInt(rpPeriod);
+  const ss = instSessions(); if (!ss.length) return 30;
+  return clamp(Math.ceil((today0().getTime() - parseDay(isoDay(ss[0].at)).getTime()) / DAY) + 1, 7, 365);
+}
+function certData() {
+  const days = rpDays(), d = reportData(days), ss = instSessions(), goal = S.settings.dailyGoal || 20;
+  const c = creditCalc(ss), hrs = (c.aMin + c.fMin) / 60, medals = MEDALS.filter(m => hrs >= m).length, next = MEDALS.find(m => hrs < m);
+  const takes = d.pieces.flatMap(x => (x.p.sample ? SAMPLE.takes : (S.takes[x.p.id] || [])).filter(t => new Date(t.at).getTime() >= d.from));
+  const avg = takes.length ? Math.round(takes.reduce((a, t) => a + t.overall, 0) / takes.length) : null;
+  const best = takes.length ? Math.max(...takes.map(t => t.overall)) : null;
+  const exams = (S.settings.exams || []).filter(x => new Date(x.at).getTime() >= d.from), examBest = exams.filter(x => x.avg != null).reduce((m, x) => Math.max(m, x.avg), -1);
+  const onTrack = d.pieces.filter(x => /On track|Target reached|Improving/.test(x.st.label)).length, reached = d.pieces.filter(x => x.st.label === 'Target reached').length;
+  const pr = S.settings.profile;
+  return Object.assign(d, { goal, streak: goalStreak(ss, goal), hrs, medals, next, takesN: takes.length, avg, best, exams, examBest, onTrack, reached,
+    name: pr && pr.name ? pr.name : 'TuneTwin student', inst: S.inst === 'all' ? 'All instruments' : instLabel(S.inst), sample: isSample() });
+}
+const xe = v => esc(String(v));
+function certSvg(d, icon) {
+  const W = 1000, M = 60, F = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif", SERIF = "Georgia,'Times New Roman',serif";
+  const INK = '#141738', MUTE = '#6a7084', GOLD = '#c9a227', IND = '#4b5bd6';
+  let y = 0, g = '';
+  // header
+  if (icon) g += `<image href="${icon}" x="${M}" y="56" width="84" height="84" clip-path="url(#round)"/>`;
+  g += `<text x="${M + 104}" y="96" font-family="${SERIF}" font-size="44" font-weight="700" fill="${INK}">Progress Report</text>`;
+  g += `<text x="${M + 106}" y="128" font-family="${F}" font-size="17" fill="${MUTE}" letter-spacing="1.5">TUNETWIN · CERTIFICATE OF PRACTICE</text>`;
+  g += `<text x="${W - M}" y="90" text-anchor="end" font-family="${F}" font-size="16" fill="${INK}" font-weight="600">${xe(fmtDate(d.from))} – ${xe(fmtDate(d.now))}</text>`;
+  g += `<text x="${W - M}" y="116" text-anchor="end" font-family="${F}" font-size="14" fill="${MUTE}">${rpPeriod === 'all' ? 'All time' : 'Last ' + d.days + ' days'} · issued ${xe(fmtDate(Date.now()))}</text>`;
+  g += `<line x1="${M}" x2="${W - M}" y1="166" y2="166" stroke="${GOLD}" stroke-width="2"/>`;
+  g += `<text x="${M}" y="206" font-family="${F}" font-size="15" fill="${MUTE}">This report records the practice of</text>`;
+  g += `<text x="${M}" y="252" font-family="${SERIF}" font-size="38" font-style="italic" fill="${INK}">${xe(d.name)}</text>`;
+  g += `<rect x="${W - M - 190}" y="214" width="190" height="40" rx="20" fill="#eef0fb"/><text x="${W - M - 95}" y="240" text-anchor="middle" font-family="${F}" font-size="16" font-weight="700" fill="${IND}">${xe(d.inst)}</text>`;
+  if (d.sample) g += `<text x="${M}" y="282" font-family="${F}" font-size="14" font-weight="700" fill="#e5484d">Sample data — start practising to create your own report</text>`;
+  // tiles
+  const pct = d.mins ? Math.round(100 * d.am / d.mins) : 0;
+  const tiles = [
+    [fmtMin(d.mins), 'Time practised', `${d.dcount} of ${d.days} days`, '#4b5bd6'],
+    [d.goalDays + ' days', 'Daily goal met', `goal ${d.goal} min a day`, '#21a87a'],
+    [d.streak + ' days', 'Current streak', 'in a row at goal', '#ff6b4a'],
+    [String(d.earned), 'Credits earned', `${d.total} in total`, '#f29b1f'],
+    [fmtHrs(d.hrs * 60) + ' h', 'Total hours', 'played, all time', '#4b5bd6'],
+    [`${d.medals} of ${MEDALS.length}`, 'Hour medals', d.next ? `next at ${d.next} h` : 'all earned', '#c9a227'],
+    [String(d.takesN), 'Takes recorded', 'compared with the original', '#7357ff'],
+    [d.avg == null ? '–' : String(d.avg), 'Average score', d.best == null ? 'no takes yet' : `best ${d.best}`, '#7357ff'],
+    [fmtMin(d.appMins), 'Recording & listening', 'measured in the app', '#0fae96'],
+    [pct + '%', 'On assigned pieces', fmtMin(d.am) + ' assigned', '#ff4f8b'],
+    [String(d.exams.length), 'Mock exams', d.examBest >= 0 ? `best ${d.examBest}` : 'none yet', '#2a2f8f'],
+    [`${d.onTrack} of ${d.pieces.length}`, 'Pieces on track', `${d.reached} at target`, '#21a87a']
+  ];
+  y = 300; const tw = (W - 2 * M - 3 * 16) / 4, th = 112;
+  tiles.forEach((t, i) => {
+    const x = M + (i % 4) * (tw + 16), ty = y + Math.floor(i / 4) * (th + 16);
+    g += `<rect x="${x}" y="${ty}" width="${tw}" height="${th}" rx="16" fill="#f4f5fb"/><rect x="${x}" y="${ty}" width="${tw}" height="6" rx="3" fill="${t[3]}"/>`;
+    g += `<text x="${x + 18}" y="${ty + 54}" font-family="${F}" font-size="${t[0].length > 9 ? 25 : 31}" font-weight="800" fill="${INK}">${xe(t[0])}</text>`;
+    g += `<text x="${x + 18}" y="${ty + 80}" font-family="${F}" font-size="15" font-weight="700" fill="${INK}">${xe(t[1])}</text>`;
+    g += `<text x="${x + 18}" y="${ty + 99}" font-family="${F}" font-size="12.5" fill="${MUTE}">${xe(t[2])}</text>`;
+  });
+  y += 3 * (th + 16) + 22;
+  // day-by-day chart (weeks when the period is long)
+  let bins = d.daily.map(x => ({ t: x.t, v: x.practice }));
+  if (bins.length > 31) { const w = []; for (let i = 0; i < bins.length; i += 7) w.push({ t: bins[i].t, v: bins.slice(i, i + 7).reduce((a, x) => a + x.v, 0) }); bins = w; }
+  const weekly = d.daily.length > 31, ch = 130, cw = W - 2 * M, goalV = weekly ? d.goal * 7 : d.goal;
+  g += `<text x="${M}" y="${y}" font-family="${F}" font-size="19" font-weight="800" fill="${INK}">Practice ${weekly ? 'week by week' : 'day by day'}</text>`;
+  y += 16;
+  const mx = Math.max(goalV * 1.3, ...bins.map(b => b.v), 1), bw = cw / bins.length;
+  g += `<rect x="${M}" y="${y}" width="${cw}" height="${ch}" rx="12" fill="#f8f9fd"/>`;
+  bins.forEach((b, i) => { const h = (ch - 26) * b.v / mx; if (h > 0) g += `<rect x="${M + i * bw + bw * 0.2}" y="${y + ch - 16 - h}" width="${bw * 0.6}" height="${h}" rx="3" fill="${IND}"/>`; });
+  const gy = y + ch - 16 - (ch - 26) * goalV / mx;
+  g += `<line x1="${M + 8}" x2="${W - M - 8}" y1="${gy}" y2="${gy}" stroke="#e5484d" stroke-dasharray="6 5" stroke-width="1.5"/><rect x="${M + 8}" y="${gy - 19}" width="92" height="17" rx="5" fill="#fff" opacity=".9"/><text x="${M + 14}" y="${gy - 6}" font-family="${F}" font-size="12" font-weight="700" fill="#e5484d">goal ${goalV} min</text>`;
+  const step = Math.ceil(bins.length / 8);
+  bins.forEach((b, i) => { if (i % step === 0) g += `<text x="${M + i * bw + bw / 2}" y="${y + ch - 3}" text-anchor="middle" font-family="${F}" font-size="11" fill="${MUTE}">${xe(fmtShort(b.t))}</text>`; });
+  y += ch + 44;
+  // pieces
+  g += `<text x="${M}" y="${y}" font-family="${F}" font-size="19" font-weight="800" fill="${INK}">Pieces</text>`;
+  y += 14;
+  const list = d.pieces.slice(0, 10);
+  if (!list.length) { g += `<text x="${M}" y="${y + 30}" font-family="${F}" font-size="15" fill="${MUTE}">No pieces yet.</text>`; y += 50; }
+  list.forEach(x => {
+    const target = x.p.targetScore || 85, sc = x.est;
+    g += `<rect x="${M}" y="${y}" width="${cw}" height="64" rx="12" fill="#f8f9fd"/>`;
+    g += `<text x="${M + 16}" y="${y + 27}" font-family="${F}" font-size="16.5" font-weight="700" fill="${INK}">${x.p.assigned ? '★ ' : ''}${xe(x.p.title.length > 34 ? x.p.title.slice(0, 33) + '…' : x.p.title)}</text>`;
+    g += `<text x="${M + 16}" y="${y + 49}" font-family="${F}" font-size="12.5" fill="${MUTE}">${xe([GOALS[x.p.goal] ? 'For ' + GOALS[x.p.goal].toLowerCase() : '', 'target ' + target + (x.p.targetDate ? ' by ' + fmtShort(parseDay(x.p.targetDate)) : ''), fmtMin(x.pm) + ' practised', x.takesIn + ' take' + (x.takesIn === 1 ? '' : 's')].filter(Boolean).join(' · '))}</text>`;
+    const bx = M + 470, bwid = 230, col = sc == null ? '#d5dcec' : sc >= target ? IND : sc >= target - 15 ? '#e09b12' : '#e5484d';
+    g += `<rect x="${bx}" y="${y + 26}" width="${bwid}" height="12" rx="6" fill="#e6e9f3"/>`;
+    if (sc != null) g += `<rect x="${bx}" y="${y + 26}" width="${bwid * clamp(sc, 0, 100) / 100}" height="12" rx="6" fill="${col}"/>`;
+    g += `<rect x="${bx + bwid * target / 100 - 1}" y="${y + 20}" width="2.5" height="24" fill="#e5484d"/>`;
+    g += `<text x="${bx + bwid + 18}" y="${y + 39}" font-family="${F}" font-size="22" font-weight="800" fill="${INK}">${sc == null ? '–' : sc}</text>`;
+    g += `<text x="${W - M - 16}" y="${y + 38}" text-anchor="end" font-family="${F}" font-size="13.5" font-weight="700" fill="${col === '#d5dcec' ? MUTE : col}">${xe(x.st.label)}</text>`;
+    y += 74;
+  });
+  if (d.pieces.length > list.length) { g += `<text x="${M}" y="${y + 6}" font-family="${F}" font-size="13" fill="${MUTE}">and ${d.pieces.length - list.length} more</text>`; y += 20; }
+  // footer + seal
+  y += 26;
+  g += `<line x1="${M}" x2="${W - M}" y1="${y}" y2="${y}" stroke="${GOLD}" stroke-width="1.5"/>`;
+  g += `<text x="${M}" y="${y + 34}" font-family="${F}" font-size="13" fill="${MUTE}">Generated by TuneTwin on ${xe(fmtDate(Date.now()))} from the practice log on this device.</text>`;
+  g += `<text x="${M}" y="${y + 54}" font-family="${F}" font-size="13" fill="${MUTE}">Practice time is measured by the timer and while recording or listening in the app.</text>`;
+  const sx = W - M - 46, sy = y + 40;
+  g += `<circle cx="${sx}" cy="${sy}" r="40" fill="${GOLD}"/><circle cx="${sx}" cy="${sy}" r="33" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  g += `<text x="${sx}" y="${sy - 4}" text-anchor="middle" font-family="${F}" font-size="22" fill="#fff">★</text><text x="${sx}" y="${sy + 16}" text-anchor="middle" font-family="${F}" font-size="10" font-weight="800" fill="#fff" letter-spacing="1">TUNETWIN</text>`;
+  const H = y + 100;
+  const frame = `<rect x="0" y="0" width="${W}" height="${H}" fill="#fffdf7"/><rect x="14" y="14" width="${W - 28}" height="${H - 28}" rx="22" fill="none" stroke="${GOLD}" stroke-width="3"/><rect x="24" y="24" width="${W - 48}" height="${H - 48}" rx="16" fill="none" stroke="${INK}" stroke-opacity=".18" stroke-width="1"/>`;
+  return { W, H, svg: `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><defs><clipPath id="round"><rect x="${M}" y="56" width="84" height="84" rx="20"/></clipPath></defs>${frame}${g}</svg>` };
+}
+async function renderCert() {
+  document.querySelectorAll('#rpPeriod [data-rp]').forEach(b => { const on = b.dataset.rp === rpPeriod; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+  const c = certSvg(certData(), await iconDataUrl());
+  $('certBox').innerHTML = c.svg;
+}
+$('rpPeriod').addEventListener('click', e => { const b = e.target.closest('[data-rp]'); if (!b) return; rpPeriod = b.dataset.rp; renderCert(); });
+// --- export: SVG → canvas → PNG / single-page PDF (JPEG inside) ---
+async function certCanvas() {
+  const c = certSvg(certData(), await iconDataUrl()), scale = 2;
+  const img = new Image(); img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(c.svg);
+  await (img.decode ? img.decode() : new Promise((r, j) => { img.onload = r; img.onerror = j; }));
+  const cv = document.createElement('canvas'); cv.width = c.W * scale; cv.height = c.H * scale;
+  const g = cv.getContext('2d'); g.fillStyle = '#fffdf7'; g.fillRect(0, 0, cv.width, cv.height); g.drawImage(img, 0, 0, cv.width, cv.height);
+  return cv;
+}
+const b64ToBytes = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+function bytesToB64(u) { let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); }
+function jpegToPdf(jpeg, w, h) {
+  const pw = 595.28, ph = +(h * pw / w).toFixed(2), enc = new TextEncoder(), parts = [], offs = [];
+  let len = 0; const add = x => { const b = typeof x === 'string' ? enc.encode(x) : x; parts.push(b); len += b.length; };
+  const obj = (n, body) => { offs[n] = len; add(`${n} 0 obj\n`); body(); add('\nendobj\n'); };
+  add('%PDF-1.4\n%\xE2\xE3\xCF\xD3\n');
+  obj(1, () => add('<< /Type /Catalog /Pages 2 0 R >>'));
+  obj(2, () => add('<< /Type /Pages /Kids [3 0 R] /Count 1 >>'));
+  obj(3, () => add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pw} ${ph}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>`));
+  obj(4, () => { add(`<< /Type /XObject /Subtype /Image /Width ${w} /Height ${h} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`); add(jpeg); add('\nendstream'); });
+  const content = `q ${pw} 0 0 ${ph} 0 0 cm /Im0 Do Q`;
+  obj(5, () => add(`<< /Length ${content.length} >>\nstream\n${content}\nendstream`));
+  const xref = len; add(`xref\n0 6\n0000000000 65535 f \n${[1, 2, 3, 4, 5].map(n => String(offs[n]).padStart(10, '0') + ' 00000 n \n').join('')}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+  const out = new Uint8Array(len); let o = 0; parts.forEach(p => { out.set(p, o); o += p.length; }); return out;
+}
+async function certFile(kind) {
+  const cv = await certCanvas(), stamp = isoDay(Date.now()), base = 'TuneTwin-progress-report-' + stamp;
+  if (kind === 'png') { const b64 = cv.toDataURL('image/png').split(',')[1]; return { name: base + '.png', b64, mime: 'image/png' }; }
+  const jpeg = b64ToBytes(cv.toDataURL('image/jpeg', 0.92).split(',')[1]);
+  return { name: base + '.pdf', b64: bytesToB64(jpegToPdf(jpeg, cv.width, cv.height)), mime: 'application/pdf' };
+}
+function rpNote(m, err) { $('rpNote').textContent = m; $('rpNote').className = 'notice' + (err ? ' err' : ''); }
+async function deliver(kind, share) {
+  rpNote('Preparing…');
+  try {
+    const f = await certFile(kind);
+    if (NATIVE && FS && SHARE) {
+      const w = await FS.writeFile({ path: f.name, directory: 'CACHE', data: f.b64, recursive: true });
+      await SHARE.share({ title: 'TuneTwin progress report', files: [w.uri], dialogTitle: 'Share progress report' });
+      rpNote(''); return;
+    }
+    const blob = new Blob([b64ToBytes(f.b64)], { type: f.mime }), file = typeof File === 'function' ? new File([blob], f.name, { type: f.mime }) : null;
+    if (share && file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'TuneTwin progress report' }); rpNote(''); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    rpNote('Saved ' + f.name + '.');
+  } catch (e) { if (/cancel|abort/i.test((e && (e.message || e.name)) || '')) rpNote(''); else rpNote('Could not create the file on this device.', true); }
+}
+$('rpShare').addEventListener('click', () => deliver('pdf', true));
+$('rpPdf').addEventListener('click', () => deliver('pdf', false));
+$('rpImg').addEventListener('click', () => deliver('png', false));
 pickCurrent(); renderAll(); show(route());
 initStore().then(showBackup);
 })();
