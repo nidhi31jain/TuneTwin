@@ -14,6 +14,12 @@ function doPost(e) {
   try {
     const d = JSON.parse(e.postData.contents || '{}');
     if (!d.id || String(d.id).length > 64) return out_('bad request');
+    if (d.action === 'feedback') {   // feature ideas, questions and problems sent from Settings › Feedback
+      const fb = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Feedback') || SpreadsheetApp.getActiveSpreadsheet().insertSheet('Feedback');
+      if (fb.getLastRow() === 0) { fb.appendRow(['received', 'type', 'message', 'name', 'email', 'platform', 'app_version', 'device']); fb.setFrozenRows(1); }
+      fb.appendRow([new Date(), clean_(d.type, 30), clean_(d.message, 4000), clean_(d.name, 80), clean_(d.email, 120), clean_(d.platform, 20), clean_(d.version, 30), clean_(d.device, 200)]);
+      return out_('ok');
+    }
     const sh = sheet_();
     const row = findRow_(sh, d.id);
     if (d.action === 'delete') {

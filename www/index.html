@@ -265,6 +265,49 @@ padding:calc(env(safe-area-inset-top) + 28px) max(22px,env(safe-area-inset-right
 .repcard{background:linear-gradient(120deg,#5a3a00,#b77a12 55%,#f2b53a)}
 .cert{margin-top:14px;background:#fff;border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
 .cert svg{display:block;width:100%;height:auto}
+.tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+@media(min-width:820px){.tools{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tool{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:2px;min-height:118px;padding:16px;border:0;border-radius:20px;background:var(--paper);box-shadow:var(--shadow)}
+.tool .ti{font-size:30px;line-height:1;margin-bottom:8px}.tool b{font-size:16px}.tool small{font-size:12.5px;color:var(--mute);font-weight:500}
+.center{justify-content:center}
+.tuner{text-align:center}
+.tustrings{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.tustrings button{min-width:54px;min-height:48px;border-radius:14px;font:800 16px var(--round)}
+.tustrings button.lock{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tustrings button.near{border-color:var(--blue);color:var(--blue)}
+.tustrings button.ok::after{content:"✓";position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--green);color:#fff;font-size:12px;display:grid;place-items:center}
+#tuGauge{width:100%;max-width:420px;height:auto;display:block;margin:0 auto}
+.tunote{font:800 76px/1 var(--round);margin-top:-6px}.tunote small{font-size:28px;color:var(--mute);margin-left:2px}
+.tuhz{color:var(--mute);font-variant-numeric:tabular-nums;min-height:24px}
+.tuhint{font:800 22px var(--round);min-height:32px;margin-top:4px}
+.tuhint.ok{color:var(--green)}.tuhint.lo,.tuhint.hi{color:var(--amber)}
+.nqstaff{background:#fffdf6;border:1px solid var(--line);border-radius:18px;display:block;width:100%;max-width:520px;margin:10px auto;height:auto}
+@media(prefers-color-scheme:dark){.nqstaff{background:#1a1b22}}
+.nqbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font:800 18px var(--round)}
+.nqbar .t{font-size:30px;font-variant-numeric:tabular-nums}
+.letters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;max-width:560px;margin:8px auto 0}
+.letters button{min-height:58px;font:800 24px var(--round);border-radius:14px;padding:0}
+.letters button.good{background:var(--green);color:#fff;border-color:var(--green)}.letters button.bad{background:var(--red);color:#fff;border-color:var(--red)}
+.keys{position:relative;height:150px;max-width:560px;margin:8px auto 0;display:flex;user-select:none;-webkit-user-select:none}
+.keys .w{flex:1;border:1px solid var(--line);background:#fff;border-radius:0 0 10px 10px;min-height:0;padding:0;align-items:flex-end;justify-content:center;padding-bottom:8px;font:700 13px var(--font);color:#8a8fa3}
+.keys .b{position:absolute;top:0;width:9%;height:60%;background:#1b1d26;border:0;border-radius:0 0 8px 8px;min-height:0;padding:0;z-index:2}
+.keys .w.good{background:#c8f1df}.keys .w.bad{background:#ffd5d5}
+.shake{animation:shake .35s}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.flashok{animation:flashok .5s}@keyframes flashok{30%{box-shadow:0 0 0 6px rgba(33,168,122,.35)}}
+.ivs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.ivs button{flex-direction:column;align-items:flex-start;min-height:62px;text-align:left;gap:0;padding:8px 14px}
+.ivs button b{font-size:16px}.ivs button small{font-size:12px;color:var(--mute);font-weight:500}
+.ivs button.good{background:var(--green-bg);border-color:var(--green)}.ivs button.bad{background:var(--red-bg);border-color:var(--red)}
+.mbpm{font:800 88px/1 var(--round);font-variant-numeric:tabular-nums;text-align:center;margin:8px 0}
+.mdots{display:flex;justify-content:center;gap:12px;margin:12px 0}
+.mdots i{width:22px;height:22px;border-radius:50%;background:var(--sunk);transition:background .06s}
+.mdots i.on{background:var(--blue)}.mdots i.on.acc{background:var(--amber)}
+input[type=range]{width:100%;accent-color:var(--blue)}
+.tour{position:fixed;top:0;left:0;right:0;bottom:0;z-index:95}
+.tourspot{position:fixed;border-radius:18px;box-shadow:0 0 0 9999px rgba(10,11,16,.62);transition:all .3s ease;pointer-events:none}
+.tourspot.none{top:50%!important;left:50%!important;width:0!important;height:0!important}
+.tourcard{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--paper);border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:top .3s ease}
+textarea{font:16px var(--font);border:1px solid var(--line);border-radius:12px;background:var(--sunk);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
 .hidden{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
 @media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
@@ -338,6 +381,14 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   </div>
   <button class="examcard" data-go="exam"><span class="ic">🎓</span><span><b>Mock exam</b><small>Play your pieces one after another, like the real thing</small></span><span class="chev">›</span></button>
   <button class="examcard repcard" data-go="progress"><span class="ic">📜</span><span><b>Progress report</b><small>Your certificate of practice: share it or export it as a PDF</small></span><span class="chev">›</span></button>
+  <h2 style="margin:24px 0 0">Tools &amp; games</h2>
+  <div class="tools">
+    <button class="tool" data-go="notegame"><span class="ti">🎼</span><b>Note Quest</b><small>Learn to read notes fast</small></button>
+    <button class="tool" data-go="tuner"><span class="ti">🎸</span><b>Tuner</b><small>Guitar, ukulele, violin, any instrument</small></button>
+    <button class="tool" data-go="ear"><span class="ti">👂</span><b>Ear training</b><small>Recognise intervals by ear</small></button>
+    <button class="tool" data-go="metro"><span class="ti">⏱</span><b>Metronome</b><small>Keep time, tap tempo</small></button>
+  </div>
+  <p class="small mute" style="text-align:center;margin-top:22px" id="homeVer"></p>
 </section>
 
 <!-- ===================== LEARN (record & compare) ===================== -->
@@ -415,6 +466,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <button class="listen" id="nvPlay" data-pausable="1">▶ Listen</button>
       <button class="listen" id="loopBtn" data-pausable="1" data-idle="🔁 Loop selection" data-busy="■ Stop loop" disabled>🔁 Loop selection</button>
       <button class="link hidden" id="selClear">Clear selection</button>
+      <label class="chk" style="margin-left:auto;min-height:40px"><input type="checkbox" id="nvNames"> Note names</label>
     </div>
     <p class="small mute" id="selInfo" style="margin:6px 0 0">Drag across the bar above to select a section to repeat. Tap the notes or the bar to play from there.</p>
     <div class="legend hidden" id="nvLegend"><span><i style="background:var(--blue)"></i>Matched</span><span><i style="background:var(--amber)"></i>Close or timing slip</span><span><i style="background:var(--red)"></i>Different from the original</span></div>
@@ -575,6 +627,83 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <p class="small mute">Made from the practice log on this device. Share sends a PDF you can email to your teacher, send in WhatsApp or save to Files.</p>
 </section>
 
+<!-- ===================== TUNER ===================== -->
+<section class="screen hidden" data-screen="tuner">
+  <div class="chips" id="tuInst" role="tablist" aria-label="Instrument to tune"></div>
+  <div class="panel tuner" style="margin-top:6px">
+    <div class="tustrings" id="tuStrings"></div>
+    <svg id="tuGauge" viewBox="0 0 300 172" role="img" aria-label="Tuning gauge"></svg>
+    <div class="tunote" aria-live="polite"><span id="tuNote">–</span><small id="tuOct"></small></div>
+    <div class="tuhz" id="tuHz">Press Start, then play one string at a time.</div>
+    <div class="tuhint" id="tuHint"></div>
+    <div class="row center" style="margin-top:12px"><button class="go" id="tuStart">🎤 Start tuner</button><button id="tuRef">🔈 Play string</button></div>
+    <div class="row center small mute" style="margin-top:12px">A4 = <button data-a4="-" aria-label="Lower A4">−</button><b id="tuA4" style="color:var(--ink)">440</b> Hz <button data-a4="+" aria-label="Raise A4">+</button></div>
+  </div>
+  <p class="small mute" style="margin-top:12px">Tap a string to tune just that one, or leave them all unselected and TuneTwin picks the nearest string. Play each string on its own and let it ring.</p>
+</section>
+
+<!-- ===================== NOTE QUEST ===================== -->
+<section class="screen hidden" data-screen="notegame">
+  <div id="nqSetup">
+    <p class="lead">A note appears on the staff: name it as fast as you can. How many can you get in 60 seconds?</p>
+    <div class="panel">
+      <h3>Clef</h3><div class="seg" id="nqClef"><button data-v="treble">𝄞 Treble</button><button data-v="bass">𝄢 Bass</button><button data-v="both">Both</button></div>
+      <h3 style="margin-top:14px">Level</h3><div class="seg" id="nqLevel"><button data-v="1">1 · On the staff</button><button data-v="2">2 · + 1 ledger line</button><button data-v="3">3 · + 2 ledger lines</button></div>
+      <h3 style="margin-top:14px">Answer by</h3><div class="seg" id="nqMode"><button data-v="tap">Letters</button><button data-v="keys">Piano keys</button><button data-v="play">🎤 Playing it</button></div>
+      <div class="row" style="margin-top:18px"><button class="go" id="nqStart">▶ Start 60-second round</button></div>
+      <p class="small mute" id="nqBest" style="margin-top:10px"></p>
+    </div>
+  </div>
+  <div id="nqRun" class="hidden">
+    <div class="panel" id="nqPanel">
+      <div class="nqbar"><span>✓ <span id="nqScore">0</span> · 🔥 <span id="nqStreak">0</span></span><span class="t" id="nqTime">60</span><button class="link" id="nqStop">End</button></div>
+      <svg class="nqstaff" id="nqStaff" viewBox="0 0 360 190" role="img" aria-label="Note to name"></svg>
+      <div class="small mute" id="nqMsg" style="text-align:center;min-height:22px"></div>
+      <div class="letters" id="nqLetters"></div>
+      <div class="keys hidden" id="nqKeys"></div>
+      <div class="hidden" id="nqListen" style="text-align:center;margin-top:8px"><b>🎤 Play the note on your instrument</b><div class="small mute" id="nqHeard">Listening…</div></div>
+    </div>
+  </div>
+  <div id="nqResult" class="hidden">
+    <div class="panel">
+      <div class="kicker">Round complete</div>
+      <div class="big" id="nqFinal" style="margin-top:6px">0</div>
+      <div id="nqFinalTxt" style="font-weight:600"></div>
+      <h3 style="margin-top:16px">Notes to review</h3>
+      <div id="nqMissed" class="small"></div>
+      <div class="row" style="margin-top:16px"><button class="go" id="nqAgain">▶ Play again</button><button id="nqSettings">Change settings</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EAR TRAINING ===================== -->
+<section class="screen hidden" data-screen="ear">
+  <p class="lead">Listen to two notes and name the distance between them (the interval). The songs help you remember how each one sounds.</p>
+  <div class="panel">
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" id="earLevel"><button data-v="1">Easy</button><button data-v="2">Medium</button><button data-v="3">All 12</button></div>
+      <div class="seg" id="earDir"><button data-v="up">Up</button><button data-v="down">Down</button><button data-v="both">Together</button></div>
+    </div>
+    <div class="nqbar" style="margin-top:16px"><span>Question <span id="earQ">1</span> of 10</span><span>✓ <span id="earScore">0</span></span></div>
+    <div class="row center" style="margin-top:14px"><button class="go" id="earPlay">▶ Play interval</button><button id="earNext" class="hidden">Next ›</button></div>
+    <div class="tuhint" id="earMsg" style="text-align:center"></div>
+    <div class="ivs" id="earOpts"></div>
+    <p class="small mute" id="earBest" style="margin-top:12px"></p>
+  </div>
+</section>
+
+<!-- ===================== METRONOME ===================== -->
+<section class="screen hidden" data-screen="metro">
+  <div class="panel" style="text-align:center">
+    <div class="mbpm" id="mBpm">80</div><div class="small mute">beats per minute</div>
+    <div class="mdots" id="mDots"></div>
+    <input type="range" id="mSlider" min="30" max="240" value="80" aria-label="Beats per minute">
+    <div class="row center" style="margin-top:10px"><button data-mb="-5">−5</button><button data-mb="-1">−1</button><button data-mb="1">+1</button><button data-mb="5">+5</button></div>
+    <div class="row center" style="margin-top:12px"><span class="small mute">Beats per bar</span><div class="seg" id="mBeats"><button data-v="2">2</button><button data-v="3">3</button><button data-v="4">4</button><button data-v="6">6</button></div></div>
+    <div class="row center" style="margin-top:16px"><button class="go" id="mStart">▶ Start</button><button id="mTap">👆 Tap tempo</button></div>
+  </div>
+</section>
+
 <!-- ===================== MOCK EXAM ===================== -->
 <section class="screen hidden" data-screen="exam">
   <div id="exSetup">
@@ -646,10 +775,26 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <div class="row" id="backup"><button id="bkSave">Download backup</button><label class="btn">Restore backup<input type="file" id="bkLoad" accept=".json,application/json"></label></div>
     <div class="small mute notice" id="bkNote"></div>
   </div>
+  <div class="panel sec" id="fbPanel">
+    <h2>Feedback &amp; questions</h2>
+    <p class="small mute">Ask a question, report a problem or suggest a feature. It goes straight to the TuneTwin team.</p>
+    <div class="seg" id="fbType"><button data-v="idea">💡 Feature idea</button><button data-v="question">❓ Question</button><button data-v="problem">🐞 Problem</button></div>
+    <textarea id="fbText" rows="5" placeholder="Tell us more…" style="margin-top:12px;min-height:120px;padding:12px;line-height:1.45" aria-label="Your message"></textarea>
+    <label class="chk"><input type="checkbox" id="fbReply" checked> <span>It’s OK to reply to me by email</span></label>
+    <div class="row"><button class="go" id="fbSend">Send</button></div>
+    <div class="notice" id="fbNote" role="status"></div>
+  </div>
   <div class="panel sec">
     <h2>Help</h2>
-    <div class="row"><a class="btn" href="guide.html">How to use TuneTwin</a><a class="btn" href="privacy.html">Privacy</a></div>
-    <p class="small mute" style="margin-top:12px" id="aboutLine">TuneTwin</p>
+    <div class="row"><button id="tourAgain">🧭 Take the tour</button><a class="btn" href="guide.html">How to use TuneTwin</a><a class="btn" href="privacy.html">Privacy</a></div>
+  </div>
+  <div class="panel sec">
+    <h2>About</h2>
+    <div class="row" style="gap:14px"><img src="icon-180.png" alt="" style="width:56px;height:56px;border-radius:14px"><div><b style="font-size:18px">TuneTwin</b><div class="small mute" id="aboutLine">Version</div></div></div>
+    <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:700">What’s new in this version</summary>
+      <ul class="small" id="whatsNew" style="margin:8px 0 0;padding-left:1.2em"></ul>
+    </details>
+    <p class="small mute" style="margin-top:12px">Note transcription uses Spotify’s open-source Basic Pitch with TensorFlow.js (Apache 2.0), running on this device. <a href="vendor/NOTICE.txt">Open-source notices</a></p>
   </div>
 </section>
 
@@ -697,6 +842,16 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <button id="edDelete" class="danger hidden">Delete piece</button>
     </div>
     <div class="notice" id="edNote"></div>
+  </div>
+</div>
+
+<div class="tour hidden" id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tourspot" id="tourSpot"></div>
+  <div class="tourcard" id="tourCard">
+    <div class="kicker" id="tourStep"></div>
+    <h3 id="tourTitle" style="font-size:19px;margin:4px 0 6px"></h3>
+    <p id="tourText" style="margin:0"></p>
+    <div class="row" style="margin-top:14px;justify-content:space-between"><button class="link" id="tourSkip">Skip tour</button><div class="row"><button id="tourBack">‹ Back</button><button class="go" id="tourNext">Next ›</button></div></div>
   </div>
 </div>
 
@@ -957,7 +1112,9 @@ const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // ================= app config =================
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.0.0', APP_BUILD = '1';
+// Where feedback emails go. Set it with: npm run set-support -- you@example.com (or edit this line).
+const SUPPORT_EMAIL = '';
 // Google Apps Script web-app URL that appends sign-ups to your Google Sheet.
 // See docs/SIGNUPS.md. Leave empty to keep sign-ups on the device only.
 const SIGNUP_URL = '';
@@ -1010,7 +1167,7 @@ const saveSettings = () => writeDoc('settings', S.settings);
 async function deletePiece(pid) { S.pieces = S.pieces.filter(p => p.id !== pid); delete S.takes[pid]; await removeDoc('p-' + pid); await removeDoc('t-' + pid); }
 function useLocal(why) { S.mode = 'local'; lsLoad(); note(why); afterLoad(); }
 let loadedOnce = false;
-function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); syncSignup(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
+function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); syncSignup(); if (S.settings.welcomeDone || S.settings.profile) maybeTour(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
 async function initStore() {
   if (NATIVE && FS) {
     S.mode = 'local';
@@ -1378,7 +1535,7 @@ function renderScope() {
 function renderSample() { $('sampleNote').classList.toggle('hidden', !isSample() && S.cur !== 'sample'); }
 function renderAll() {
   renderInsts(); renderPieces(); renderReport(); renderScope(); renderTimerOptions(); renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMail(); renderSample();
-  renderLearnPicker(); renderLearnMode(); renderOriginalControls(); renderMilestones(); renderHome(); renderProfile(); renderSettings(); renderTempo(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup(); if (screen === 'progress') renderCert();
+  renderLearnPicker(); renderLearnMode(); renderOriginalControls(); renderMilestones(); renderHome(); renderProfile(); renderSettings(); renderTempo(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup(); if (screen === 'progress') renderCert(); if (screen === 'notegame') nqRenderSetup(); if (screen === 'tuner' && !TU.mic) { TU.inst = null; renderTuner(); }
   $('demo').classList.toggle('hidden', S.cur !== 'sample');
   $('compare').textContent = S.cur === 'sample' ? 'Compare (sample)' : 'Compare & save';
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
@@ -1843,7 +2000,7 @@ $('bkLoad').addEventListener('change', async e => {
 });
 
 // ================= app shell: screens, home, credits medals =================
-const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Settings', exam: 'Mock exam', progress: 'Progress report' };
+const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Settings', exam: 'Mock exam', progress: 'Progress report', tuner: 'Tuner', notegame: 'Note Quest', ear: 'Ear training', metro: 'Metronome' };
 let screen = 'home';
 function show(name) {
   if (!TITLES[name]) name = 'home';
@@ -1856,6 +2013,10 @@ function show(name) {
   if (name === 'learn') { renderLearnMode(); renderVideo(); } else unloadVideo();
   if (name === 'exam' && !EX.running) renderExamSetup();
   if (name === 'progress') renderCert();
+  if (name !== 'tuner') tunerStop(); else renderTuner();
+  if (name !== 'notegame') nqEnd(true); else nqRenderSetup();
+  if (name === 'ear') earRender();
+  if (name === 'metro') mRender();
   requestAnimationFrame(() => { renderDays(); drawProgress(); drawTempo(); });
 }
 const route = () => location.hash.replace(/^#\/?/, '') || 'home';
@@ -1942,9 +2103,9 @@ $('wGo').addEventListener('click', async () => {
   if (!validEmail(email)) { wNote('Check your email address.'); return; }
   S.settings.profile = { id: uid() + uid(), name: name.slice(0, 80), email: email.slice(0, 120), consent: $('wConsent').checked, at: new Date().toISOString(), synced: false };
   S.settings.welcomeDone = true;
-  $('welcome').classList.add('hidden'); renderAll(); await saveSettings(); syncSignup();
+  $('welcome').classList.add('hidden'); renderAll(); await saveSettings(); syncSignup(); maybeTour();
 });
-$('wSkip').addEventListener('click', async () => { S.settings.welcomeDone = true; $('welcome').classList.add('hidden'); await saveSettings(); });
+$('wSkip').addEventListener('click', async () => { S.settings.welcomeDone = true; $('welcome').classList.add('hidden'); await saveSettings(); maybeTour(); });
 function platformName() { return NATIVE && CAP.getPlatform ? CAP.getPlatform() : 'web'; }
 async function postSignup(body) {
   // text/plain keeps this a "simple" request, so Apps Script needs no CORS preflight.
@@ -1965,7 +2126,7 @@ function renderProfile() {
   if (document.activeElement !== $('pEmail')) $('pEmail').value = pr.email || '';
   $('pConsent').checked = !!pr.consent;
   $('pRemove').classList.toggle('hidden', !S.settings.profile);
-  $('aboutLine').textContent = `TuneTwin ${APP_VERSION} · ${platformName() === 'web' ? 'Web' : platformName() === 'ios' ? 'iPhone & iPad' : 'Android'}`;
+  $('aboutLine').textContent = `Version ${APP_VERSION} (build ${APP_BUILD}) · ${platformName() === 'web' ? 'Web' : platformName() === 'ios' ? 'iPhone & iPad' : 'Android'}`;
 }
 function pNote(m, err) { $('pNote').textContent = m; $('pNote').className = 'notice' + (err ? ' err' : ''); }
 $('pSave').addEventListener('click', async () => {
@@ -2270,17 +2431,19 @@ $('exAgain').addEventListener('click', () => { EX.order = []; renderExamSetup();
 
 // ================= music notes: transcription, staff drawing, moving bar line =================
 // Melody transcription: per-frame pitch by autocorrelation, then frames grouped into notes.
-const NP = 4096, npRe = new Float64Array(NP), npIm = new Float64Array(NP), npWins = {};
+const NP = 4096, npBufs = { 4096: [new Float64Array(4096), new Float64Array(4096)], 8192: null }, npWins = {};
 const hannN = n => npWins[n] || (npWins[n] = Float64Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1))));
-function framePitch(x, off, len, sr) {
-  const w = hannN(len); let s = 0;
+function framePitch(x, off, len, sr, fmin) {
+  const NP = len <= 2048 ? 4096 : 8192;
+  if (!npBufs[NP]) npBufs[NP] = [new Float64Array(NP), new Float64Array(NP)];
+  const [npRe, npIm] = npBufs[NP], w = hannN(len); let s = 0;
   for (let i = 0; i < NP; i++) { if (i < len) { const v = x[off + i] || 0; s += v * v; npRe[i] = v * w[i]; } else npRe[i] = 0; npIm[i] = 0; }
   const rms = Math.sqrt(s / len); if (rms < 1e-4) return { midi: NaN, rms };
   fft(npRe, npIm);
   for (let k = 0; k < NP; k++) { npRe[k] = npRe[k] * npRe[k] + npIm[k] * npIm[k]; npIm[k] = 0; }
   fft(npRe, npIm);
   const a0 = npRe[0]; if (a0 <= 0) return { midi: NaN, rms };
-  const minL = Math.floor(sr / 1100), maxL = Math.min(len - 2, Math.ceil(sr / 60));
+  const minL = Math.floor(sr / 1100), maxL = Math.min(len - 2, Math.ceil(sr / (fmin || 60)));
   let mx = -Infinity; for (let l = minL; l <= maxL; l++) if (npRe[l] > mx) mx = npRe[l];
   if (mx / a0 < 0.35) return { midi: NaN, rms };
   const thr = 0.86 * mx;
@@ -2453,6 +2616,7 @@ function drawScore(svg, notes, dur, opt) {
           ? `<ellipse cx="${x}" cy="${h.y}" rx="5.6" ry="4" transform="rotate(-20 ${x} ${h.y})" fill="none" stroke="${col}" stroke-width="2">${title}</ellipse>`
           : `<ellipse cx="${x}" cy="${h.y}" rx="6.2" ry="4.4" transform="rotate(-20 ${x} ${h.y})" fill="${col}">${title}</ellipse>`;
         if (h.sharp) g += `<text x="${x - 18}" y="${h.y + 4.5}" font-size="14" fill="${col}">♯</text>`;
+        if (NV.names) g += `<text x="${x}" y="${(treble ? tBase : bBase) + 30 + heads.indexOf(h) * 11}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${col}">${NOTE[h.n.midi % 12]}</text>`;
         if (v === 12 || v === 6 || v === 3) g += `<circle cx="${x + 10}" cy="${h.y + (h.d % 2 === 0 ? -HS : 0)}" r="1.9" fill="${col}"/>`;
       }
       if (v < 16) {
@@ -2472,7 +2636,7 @@ function drawScore(svg, notes, dur, opt) {
   return { W, H, beat };
 }
 // After recording: draw a whole recording, with comparison colours once compared.
-const NV = { which: 'user', drawn: false, sel: { ref: null, user: null } };
+const NV = { which: 'user', drawn: false, sel: { ref: null, user: null }, names: false };
 function noteColour(which) {
   if (!result) return null;
   return n => {
@@ -2943,6 +3107,380 @@ async function deliver(kind, share) {
 $('rpShare').addEventListener('click', () => deliver('pdf', true));
 $('rpPdf').addEventListener('click', () => deliver('pdf', false));
 $('rpImg').addEventListener('click', () => deliver('png', false));
+// ================= shared: microphone analyser + a simple piano-like note =================
+async function micOpen(fft) {
+  const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  const c = getCtx(); c.resume && c.resume();
+  const src = c.createMediaStreamSource(stream), an = c.createAnalyser(); an.fftSize = fft || 4096;
+  const sink = c.createGain(); sink.gain.value = 0; src.connect(an); an.connect(sink); sink.connect(c.destination);
+  return { an, sr: c.sampleRate, buf: new Float32Array(an.fftSize), stop() { try { src.disconnect(); an.disconnect(); sink.disconnect(); } catch (e) {} stream.getTracks().forEach(t => t.stop()); } };
+}
+function playNote(midi, dur, when, vol) {
+  dur = dur || 1; const c = getCtx(); c.resume && c.resume();
+  const t = c.currentTime + (when || 0), f = 440 * 2 ** ((midi - 69) / 12), out = c.createGain();
+  out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(vol || 0.45, t + 0.012); out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  out.connect(c.destination);
+  [[1, 1], [2, 0.4], [3, 0.18], [4, 0.08], [5, 0.04]].forEach(([h, a]) => { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * h; g.gain.value = a; o.connect(g); g.connect(out); o.start(t); o.stop(t + dur + 0.05); });
+}
+const pcName = m => NOTE[((Math.round(m) % 12) + 12) % 12];
+
+// ================= tuner =================
+const TUNINGS = {
+  chromatic: { label: 'Chromatic', s: [] }, guitar: { label: 'Guitar', s: [40, 45, 50, 55, 59, 64] }, ukulele: { label: 'Ukulele', s: [67, 60, 64, 69] },
+  violin: { label: 'Violin', s: [55, 62, 69, 76] }, viola: { label: 'Viola', s: [48, 55, 62, 69] }, cello: { label: 'Cello', s: [36, 43, 50, 57] }, bass: { label: 'Bass guitar', s: [28, 33, 38, 43] }
+};
+const TU = { inst: null, lock: null, mic: null, timer: null, hist: [], shown: 0, okSince: 0, ok: {}, a4: 440, cur: null, target: null, miss: 0, hasPitch: false };
+const tuLow = () => TU.inst === 'bass' || TU.inst === 'cello';
+function renderTuner() {
+  const ts = S.settings.tuner || {}; TU.a4 = ts.a4 || 440;
+  if (!TU.inst) TU.inst = ts.inst || (TUNINGS[S.inst] ? S.inst : 'chromatic');
+  $('tuInst').innerHTML = Object.entries(TUNINGS).map(([k, v]) => `<button data-tu="${k}" role="tab" class="${k === TU.inst ? 'cur' : ''}" aria-selected="${k === TU.inst}">${v.label}</button>`).join('');
+  const st = TUNINGS[TU.inst].s;
+  $('tuStrings').innerHTML = st.map((m, i) => `<button data-ts="${i}" class="${TU.lock === i ? 'lock' : ''}${TU.cur === i && TU.lock == null ? ' near' : ''}${TU.ok[TU.inst + i] ? ' ok' : ''}" aria-pressed="${TU.lock === i}" aria-label="String ${pcName(m)}${Math.floor(m / 12) - 1}">${pcName(m)}<sub style="font-size:11px">${Math.floor(m / 12) - 1}</sub></button>`).join('');
+  $('tuA4').textContent = TU.a4;
+  $('tuStart').textContent = TU.mic ? '■ Stop tuner' : '🎤 Start tuner';
+  drawGauge(TU.shown, !!TU.mic && TU.hasPitch);
+}
+function drawGauge(c, on) {
+  const cx = 150, cy = 150, r = 118, ang = v => (-60 + (v + 50) / 100 * 120) * Math.PI / 180;
+  const pt = (v, rr) => [cx + rr * Math.sin(ang(v)), cy - rr * Math.cos(ang(v))];
+  const arc = (a, b, rr) => { const [x1, y1] = pt(a, rr), [x2, y2] = pt(b, rr); return `M${x1.toFixed(1)} ${y1.toFixed(1)} A${rr} ${rr} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`; };
+  let g = `<path d="${arc(-50, 50, r)}" fill="none" stroke="var(--sunk)" stroke-width="18" stroke-linecap="round"/><path d="${arc(-5, 5, r)}" fill="none" stroke="var(--green)" stroke-width="18" opacity=".6"/>`;
+  for (let v = -50; v <= 50; v += 10) { const [x1, y1] = pt(v, r - 15), [x2, y2] = pt(v, r - (v === 0 ? 32 : 24)); g += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--mute)" stroke-width="${v === 0 ? 2.5 : 1.4}"/>`; }
+  const [lx, ly] = pt(-50, r + 18), [rx, ry] = pt(50, r + 18);
+  g += `<text x="${lx}" y="${ly + 4}" text-anchor="middle" font-size="13" fill="var(--mute)">♭</text><text x="${rx}" y="${ry + 4}" text-anchor="middle" font-size="13" fill="var(--mute)">♯</text>`;
+  const cc = clamp(c, -50, 50), [nx, ny] = pt(cc, r - 8), col = !on ? 'var(--line)' : Math.abs(c) <= 5 ? 'var(--green)' : 'var(--amber)';
+  g += `<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="${col}" stroke-width="4.5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="10" fill="${col}"/>`;
+  if (on) g += `<text x="${cx}" y="${cy + 21}" text-anchor="middle" font-size="13" font-weight="700" fill="var(--mute)">${c > 0 ? '+' : ''}${Math.round(c)} cents</text>`;
+  $('tuGauge').innerHTML = g;
+}
+async function tunerStart() {
+  if (TU.mic) return;
+  try { TU.mic = await micOpen(tuLow() ? 8192 : 4096); }
+  catch (e) { $('tuHz').textContent = 'The microphone is blocked. Allow it in Settings › TuneTwin › Microphone.'; return; }
+  TU.hist = []; TU.miss = 0; TU.timer = setInterval(tunerTick, 50); renderTuner();
+  $('tuHz').textContent = 'Listening… play one string and let it ring.';
+}
+function tunerStop() {
+  if (TU.timer) clearInterval(TU.timer); TU.timer = null;
+  if (TU.mic) { TU.mic.stop(); TU.mic = null; }
+  TU.hasPitch = false; if ($('tuStart')) $('tuStart').textContent = '🎤 Start tuner';
+}
+function tunerTick() {
+  const m = TU.mic; if (!m) return;
+  m.an.getFloatTimeDomainData(m.buf);
+  const len = tuLow() ? 4096 : 2048, p = framePitch(m.buf, m.buf.length - len, len, m.sr, tuLow() ? 35 : 60);
+  if (!isFinite(p.midi) || p.rms < 0.006) {
+    if (++TU.miss > 14 && TU.hasPitch) { TU.hasPitch = false; TU.hist = []; TU.okSince = 0; $('tuHint').textContent = ''; $('tuHint').className = 'tuhint'; drawGauge(TU.shown, false); }
+    return;
+  }
+  TU.miss = 0;
+  const midi = p.midi - 12 * Math.log2(TU.a4 / 440);
+  TU.hist.push(midi); if (TU.hist.length > 7) TU.hist.shift();
+  const med = TU.hist.slice().sort((a, b) => a - b)[TU.hist.length >> 1], st = TUNINGS[TU.inst].s;
+  let target, idx = null;
+  if (TU.lock != null) { idx = TU.lock; target = st[idx]; }
+  else if (st.length) { idx = st.reduce((b, s, i) => Math.abs(s - med) < Math.abs(st[b] - med) ? i : b, 0); target = st[idx]; }
+  else target = Math.round(med);
+  const cents = 100 * (med - target), prev = TU.cur;
+  TU.shown += (clamp(cents, -60, 60) - TU.shown) * 0.35; TU.hasPitch = true; TU.target = target; TU.cur = idx;
+  $('tuNote').textContent = pcName(target); $('tuOct').textContent = Math.floor(target / 12) - 1;
+  $('tuHz').textContent = `${(440 * 2 ** ((p.midi - 69) / 12)).toFixed(1)} Hz · target ${(TU.a4 * 2 ** ((target - 69) / 12)).toFixed(1)} Hz`;
+  const h = $('tuHint');
+  if (Math.abs(cents) <= 5) {
+    h.textContent = 'In tune ✓'; h.className = 'tuhint ok';
+    if (!TU.okSince) TU.okSince = Date.now();
+    else if (Date.now() - TU.okSince > 900 && idx != null && st.length && !TU.ok[TU.inst + idx]) { TU.ok[TU.inst + idx] = true; renderTuner(); return; }
+  } else {
+    TU.okSince = 0;
+    h.textContent = cents < 0 ? (cents < -100 ? 'Much too low: tune up ↑' : 'Tune up ↑') : (cents > 100 ? 'Much too high: tune down ↓' : 'Tune down ↓');
+    h.className = 'tuhint ' + (cents < 0 ? 'lo' : 'hi');
+  }
+  if (prev !== TU.cur && st.length && TU.lock == null) renderTuner(); else drawGauge(TU.shown, true);
+}
+function tuSave() { S.settings.tuner = { inst: TU.inst, a4: TU.a4 }; saveSettings(); }
+$('tuInst').addEventListener('click', e => { const b = e.target.closest('[data-tu]'); if (!b) return; const was = !!TU.mic; tunerStop(); TU.inst = b.dataset.tu; TU.lock = null; TU.cur = null; TU.shown = 0; tuSave(); renderTuner(); if (was) tunerStart(); });
+$('tuStrings').addEventListener('click', e => { const b = e.target.closest('[data-ts]'); if (!b) return; const i = +b.dataset.ts; TU.lock = TU.lock === i ? null : i; TU.okSince = 0; renderTuner(); });
+$('tuStart').addEventListener('click', () => { if (TU.mic) { tunerStop(); renderTuner(); } else tunerStart(); });
+$('tuRef').addEventListener('click', () => {
+  const st = TUNINGS[TU.inst].s, m = TU.lock != null ? st[TU.lock] : TU.target != null ? TU.target : (st[0] != null ? st[0] : 69);
+  playNote(m + 12 * Math.log2(TU.a4 / 440), 2.5, 0, 0.5);
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-a4]'); if (!b) return; TU.a4 = clamp(TU.a4 + (b.dataset.a4 === '+' ? 1 : -1), 430, 450); tuSave(); renderTuner(); });
+
+// ================= Note Quest: name the note on the staff =================
+const NQ_RANGES = { treble: [[64, 77], [60, 81], [57, 84]], bass: [[43, 57], [40, 60], [36, 64]], alto: [[53, 67], [50, 71], [47, 74]] };
+const NATURAL = [0, 2, 4, 5, 7, 9, 11];
+const NQ = { clef: 'treble', level: '1', mode: 'tap', running: false, end: 0, timer: null, q: null, qClef: 'treble', score: 0, streak: 0, best: 0, tries: 0, missed: [], lock: false, mic: null, micTimer: null, hist: [], armed: true };
+function nqPrefs() { const p = S.settings.nq || {}; NQ.clef = p.clef || 'treble'; NQ.level = p.level || '1'; NQ.mode = p.mode || 'tap'; }
+function nqSavePrefs() { const p = S.settings.nq = S.settings.nq || {}; p.clef = NQ.clef; p.level = NQ.level; p.mode = NQ.mode; saveSettings(); }
+function segSet(id, v) { document.querySelectorAll('#' + id + ' [data-v]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
+function nqRenderSetup() {
+  if (NQ.running) return;
+  nqPrefs();
+  $('nqSetup').classList.toggle('hidden', !$('nqResult').classList.contains('hidden')); $('nqRun').classList.add('hidden');
+  if (!document.querySelector('#nqClef [data-v="alto"]')) $('nqClef').insertAdjacentHTML('beforeend', '<button data-v="alto">Alto (viola)</button>');
+  segSet('nqClef', NQ.clef); segSet('nqLevel', NQ.level); segSet('nqMode', NQ.mode);
+  const best = ((S.settings.nq || {}).best || {})[NQ.clef + '-' + NQ.level];
+  $('nqBest').textContent = best ? `Your best for this clef and level: ${best} notes.` : 'No score yet for this clef and level.';
+}
+['nqClef', 'nqLevel', 'nqMode'].forEach(id => $(id).addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  if (id === 'nqClef') NQ.clef = b.dataset.v; else if (id === 'nqLevel') NQ.level = b.dataset.v; else NQ.mode = b.dataset.v;
+  nqSavePrefs(); nqRenderSetup();
+}));
+function nqStaffSvg(midi, clef, col) {
+  const top = 62, SPq = 12, H2 = SPq / 2, base = top + 4 * SPq;           // bottom line y
+  const bottomD = clef === 'treble' ? 30 : clef === 'bass' ? 18 : 24;     // diatonic number of the bottom line (E4 / G2 / F3)
+  const y = d => base - (d - bottomD) * H2, d = dia(midi).d, x = 215;
+  const font = "'Bravura','Apple Symbols','Noto Music','Segoe UI Symbol',serif";
+  let g = '';
+  for (let i = 0; i < 5; i++) g += `<line x1="16" x2="344" y1="${top + i * SPq}" y2="${top + i * SPq}" stroke="var(--mute)" stroke-opacity=".7" stroke-width="1.4"/>`;
+  g += clef === 'treble' ? `<text x="22" y="${base + 10}" font-size="78" fill="var(--ink)" font-family="${font}">𝄞</text>`
+    : clef === 'bass' ? `<text x="24" y="${top + 34}" font-size="50" fill="var(--ink)" font-family="${font}">𝄢</text>`
+    : `<text x="24" y="${base + 1}" font-size="56" fill="var(--ink)" font-family="${font}">𝄡</text>`;
+  for (let k = bottomD - 2; k >= d; k -= 2) g += `<line x1="${x - 17}" x2="${x + 17}" y1="${y(k)}" y2="${y(k)}" stroke="var(--mute)" stroke-width="1.6"/>`;
+  for (let k = bottomD + 10; k <= d; k += 2) g += `<line x1="${x - 17}" x2="${x + 17}" y1="${y(k)}" y2="${y(k)}" stroke="var(--mute)" stroke-width="1.6"/>`;
+  g += `<ellipse cx="${x}" cy="${y(d)}" rx="10" ry="7" transform="rotate(-18 ${x} ${y(d)})" fill="none" stroke="${col || 'var(--ink)'}" stroke-width="3.6"/>`;
+  return g;
+}
+function nqBuildAnswers() {
+  $('nqLetters').classList.toggle('hidden', NQ.mode !== 'tap'); $('nqKeys').classList.toggle('hidden', NQ.mode !== 'keys'); $('nqListen').classList.toggle('hidden', NQ.mode !== 'play');
+  $('nqLetters').innerHTML = NATURAL.map(pc => `<button data-pc="${pc}">${NOTE[pc]}</button>`).join('');
+  let k = NATURAL.map(pc => `<button class="w" data-pc="${pc}">${NOTE[pc]}</button>`).join('');
+  [[1, 1], [3, 2], [6, 4], [8, 5], [10, 6]].forEach(([pc, after]) => { k += `<button class="b" data-pc="${pc}" style="left:${(after / 7 * 100 - 4.5).toFixed(2)}%" aria-label="${NOTE[pc]}"></button>`; });
+  $('nqKeys').innerHTML = k;
+}
+function nqNext() {
+  const clef = NQ.clef === 'both' ? (Math.random() < 0.5 ? 'treble' : 'bass') : NQ.clef;
+  const [lo, hi] = NQ_RANGES[clef][+NQ.level - 1], pool = [];
+  for (let m = lo; m <= hi; m++) if (NATURAL.includes(m % 12) && m !== NQ.q) pool.push(m);
+  NQ.q = pool[Math.floor(Math.random() * pool.length)]; NQ.qClef = clef; NQ.lock = false; NQ.armed = false;
+  $('nqStaff').innerHTML = nqStaffSvg(NQ.q, clef); $('nqMsg').textContent = '';
+  document.querySelectorAll('#nqLetters button, #nqKeys button').forEach(b => b.classList.remove('good', 'bad'));
+}
+function nqAnswer(pc, btn) {
+  if (!NQ.running || NQ.lock) return;
+  NQ.lock = true; NQ.tries++;
+  const ok = pc === NQ.q % 12, panel = $('nqPanel');
+  panel.classList.remove('shake', 'flashok'); void panel.offsetWidth;
+  if (ok) {
+    NQ.score++; NQ.streak++; NQ.best = Math.max(NQ.best, NQ.streak);
+    if (btn) btn.classList.add('good'); panel.classList.add('flashok');
+    $('nqStaff').innerHTML = nqStaffSvg(NQ.q, NQ.qClef, 'var(--green)'); $('nqMsg').textContent = NOTE[NQ.q % 12] + ' ✓';
+    playNote(NQ.q, 0.7, 0, 0.35);
+    setTimeout(() => { if (NQ.running) nqNext(); }, 380);
+  } else {
+    NQ.streak = 0; NQ.missed.push({ midi: NQ.q, clef: NQ.qClef });
+    if (btn) btn.classList.add('bad'); panel.classList.add('shake');
+    $('nqStaff').innerHTML = nqStaffSvg(NQ.q, NQ.qClef, 'var(--red)'); $('nqMsg').textContent = `That was ${NOTE[NQ.q % 12]} (${midiName(NQ.q)})`;
+    playNote(NQ.q, 0.9, 0, 0.35);
+    setTimeout(() => { if (NQ.running) nqNext(); }, 1100);
+  }
+  $('nqScore').textContent = NQ.score; $('nqStreak').textContent = NQ.streak;
+}
+$('nqLetters').addEventListener('click', e => { const b = e.target.closest('[data-pc]'); if (b) nqAnswer(+b.dataset.pc, b); });
+$('nqKeys').addEventListener('click', e => { const b = e.target.closest('[data-pc]'); if (b) nqAnswer(+b.dataset.pc, b); });
+async function nqStart() {
+  NQ.running = true; NQ.score = 0; NQ.streak = 0; NQ.best = 0; NQ.tries = 0; NQ.missed = []; NQ.q = null;
+  $('nqSetup').classList.add('hidden'); $('nqResult').classList.add('hidden'); $('nqRun').classList.remove('hidden');
+  $('nqScore').textContent = '0'; $('nqStreak').textContent = '0';
+  nqBuildAnswers(); nqNext();
+  NQ.end = Date.now() + 60000;
+  NQ.timer = setInterval(() => { const left = Math.max(0, Math.ceil((NQ.end - Date.now()) / 1000)); $('nqTime').textContent = left; if (!left) nqEnd(false); }, 200);
+  if (NQ.mode === 'play') {
+    try { NQ.mic = await micOpen(4096); } catch (e) { $('nqHeard').textContent = 'The microphone is blocked. Allow it in Settings › TuneTwin › Microphone, or choose Letters.'; return; }
+    NQ.hist = [];
+    NQ.micTimer = setInterval(() => {
+      const m = NQ.mic; if (!m || NQ.lock) return;
+      m.an.getFloatTimeDomainData(m.buf);
+      const p = framePitch(m.buf, m.buf.length - 2048, 2048, m.sr, 60);
+      if (!isFinite(p.midi) || p.rms < 0.01) { NQ.armed = true; NQ.hist = []; $('nqHeard').textContent = 'Listening…'; return; }
+      const pc = ((Math.round(p.midi) % 12) + 12) % 12; $('nqHeard').textContent = 'Hearing ' + NOTE[pc];
+      NQ.hist.push(pc); if (NQ.hist.length > 5) NQ.hist.shift();
+      if (NQ.hist.length === 5 && NQ.hist.every(v => v === pc)) {
+        if (!NQ.armed && pc === (NQ.lastPc == null ? -1 : NQ.lastPc)) return;   // still the previous note ringing
+        NQ.lastPc = pc; NQ.hist = []; nqAnswer(pc, null);
+      }
+    }, 60);
+  }
+}
+function nqEnd(silent) {
+  if (NQ.timer) clearInterval(NQ.timer); NQ.timer = null;
+  if (NQ.micTimer) clearInterval(NQ.micTimer); NQ.micTimer = null;
+  if (NQ.mic) { NQ.mic.stop(); NQ.mic = null; }
+  if (!NQ.running) return;
+  NQ.running = false;
+  if (silent) { $('nqRun').classList.add('hidden'); $('nqResult').classList.add('hidden'); $('nqSetup').classList.remove('hidden'); return; }
+  const key = NQ.clef + '-' + NQ.level, store = S.settings.nq = S.settings.nq || {}, best = store.best = store.best || {}, prevBest = best[key] || 0;
+  if (NQ.score > prevBest) best[key] = NQ.score;
+  saveSettings();
+  const acc = NQ.tries ? Math.round(100 * NQ.score / NQ.tries) : 0;
+  $('nqRun').classList.add('hidden'); $('nqResult').classList.remove('hidden');
+  $('nqFinal').innerHTML = NQ.score + '<small> notes</small>';
+  $('nqFinalTxt').textContent = `${acc}% correct · longest streak ${NQ.best}${NQ.score > prevBest ? ' · 🏆 New best!' : prevBest ? ` · best ${prevBest}` : ''}`;
+  const uniq = {}; NQ.missed.forEach(m => { const k = m.clef + m.midi; uniq[k] = uniq[k] || Object.assign({ n: 0 }, m); uniq[k].n++; });
+  const miss = Object.values(uniq);
+  $('nqMissed').innerHTML = miss.length ? `<div class="row">${miss.map(m => `<span class="chip">${midiName(m.midi)} · ${m.clef}${m.n > 1 ? ' ×' + m.n : ''}</span>`).join('')}</div>` : 'None. Perfect round! 🎉';
+}
+$('nqStart').addEventListener('click', nqStart);
+$('nqAgain').addEventListener('click', nqStart);
+$('nqStop').addEventListener('click', () => nqEnd(false));
+$('nqSettings').addEventListener('click', () => { $('nqResult').classList.add('hidden'); $('nqSetup').classList.remove('hidden'); nqRenderSetup(); });
+
+// ================= ear training: intervals =================
+const IVS = [[1, 'Minor 2nd', 'Jaws theme'], [2, 'Major 2nd', 'Happy Birthday'], [3, 'Minor 3rd', 'Greensleeves'], [4, 'Major 3rd', 'When the Saints'], [5, 'Perfect 4th', 'Here Comes the Bride'],
+  [6, 'Tritone', 'The Simpsons theme'], [7, 'Perfect 5th', 'Twinkle Twinkle'], [8, 'Minor 6th', 'The Entertainer'], [9, 'Major 6th', 'My Bonnie'], [10, 'Minor 7th', 'Somewhere (West Side Story)'],
+  [11, 'Major 7th', 'Take On Me'], [12, 'Octave', 'Somewhere Over the Rainbow']];
+const EAR_LEVELS = { 1: [4, 7, 12], 2: [3, 4, 5, 7, 9, 12], 3: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] };
+const EAR = { level: '1', dir: 'up', q: 0, score: 0, cur: null, answered: false, done: false };
+function earRender() {
+  const p = S.settings.ear || {}; EAR.level = p.level || EAR.level; EAR.dir = p.dir || EAR.dir;
+  segSet('earLevel', EAR.level); segSet('earDir', EAR.dir);
+  $('earQ').textContent = Math.min(10, EAR.q + 1); $('earScore').textContent = EAR.score;
+  $('earOpts').innerHTML = EAR_LEVELS[EAR.level].map(n => { const iv = IVS[n - 1]; return `<button data-iv="${n}"><b>${iv[1]}</b><small>like “${iv[2]}”</small></button>`; }).join('');
+  const best = ((p.best || {})[EAR.level + '-' + EAR.dir]);
+  $('earBest').textContent = best != null ? `Best for this level: ${best} / 10` : '';
+  $('earNext').classList.add('hidden'); $('earPlay').textContent = EAR.done ? '↻ Play again' : '▶ Play interval';
+}
+function earSound() {
+  const { root, iv } = EAR.cur;
+  if (EAR.dir === 'up') { playNote(root, 1, 0); playNote(root + iv, 1.2, 0.8); }
+  else if (EAR.dir === 'down') { playNote(root + iv, 1, 0); playNote(root, 1.2, 0.8); }
+  else { playNote(root, 1.6, 0, 0.35); playNote(root + iv, 1.6, 0, 0.35); }
+}
+$('earPlay').addEventListener('click', () => {
+  if (EAR.done) { EAR.done = false; EAR.q = 0; EAR.score = 0; EAR.cur = null; $('earMsg').textContent = ''; earRender(); }
+  if (!EAR.cur) { const set = EAR_LEVELS[EAR.level]; EAR.cur = { root: 55 + Math.floor(Math.random() * 15), iv: set[Math.floor(Math.random() * set.length)] }; EAR.answered = false; }
+  earSound();
+});
+$('earOpts').addEventListener('click', e => {
+  const b = e.target.closest('[data-iv]'); if (!b || !EAR.cur || EAR.answered) return;
+  EAR.answered = true; const n = +b.dataset.iv, ok = n === EAR.cur.iv;
+  if (ok) { EAR.score++; b.classList.add('good'); $('earMsg').textContent = 'Correct ✓'; $('earMsg').className = 'tuhint ok'; }
+  else { b.classList.add('bad'); const r = $('earOpts').querySelector(`[data-iv="${EAR.cur.iv}"]`); if (r) r.classList.add('good'); $('earMsg').textContent = `It was a ${IVS[EAR.cur.iv - 1][1].toLowerCase()}`; $('earMsg').className = 'tuhint lo'; }
+  $('earScore').textContent = EAR.score;
+  if (EAR.q >= 9) {
+    EAR.done = true; const p = S.settings.ear = S.settings.ear || {}, best = p.best = p.best || {}, k = EAR.level + '-' + EAR.dir;
+    if (best[k] == null || EAR.score > best[k]) best[k] = EAR.score; saveSettings();
+    $('earMsg').textContent += ` · Finished: ${EAR.score} / 10`; $('earPlay').textContent = '↻ Play again';
+  } else $('earNext').classList.remove('hidden');
+});
+$('earNext').addEventListener('click', () => { EAR.q++; EAR.cur = null; $('earMsg').textContent = ''; earRender(); $('earPlay').click(); });
+['earLevel', 'earDir'].forEach(id => $(id).addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return;
+  if (id === 'earLevel') EAR.level = b.dataset.v; else EAR.dir = b.dataset.v;
+  const p = S.settings.ear = S.settings.ear || {}; p.level = EAR.level; p.dir = EAR.dir; saveSettings();
+  EAR.q = 0; EAR.score = 0; EAR.cur = null; EAR.done = false; $('earMsg').textContent = ''; earRender();
+}));
+
+// ================= metronome tool (tap tempo, beats per bar) =================
+const MT = { bpm: 80, beats: 4, on: false, timer: null, next: 0, beat: 0, taps: [] };
+function mRender() {
+  const p = S.settings.metro || {}; if (!MT.on) { MT.bpm = p.bpm || MT.bpm; MT.beats = p.beats || MT.beats; }
+  $('mBpm').textContent = MT.bpm; $('mSlider').value = MT.bpm; segSet('mBeats', String(MT.beats));
+  if ($('mDots').children.length !== MT.beats) $('mDots').innerHTML = Array.from({ length: MT.beats }, (_, i) => `<i class="${i === 0 ? 'acc' : ''}"></i>`).join('');
+  $('mStart').textContent = MT.on ? '■ Stop' : '▶ Start';
+}
+function mSave() { S.settings.metro = { bpm: MT.bpm, beats: MT.beats }; saveSettings(); }
+function mSetBpm(v) { MT.bpm = clamp(Math.round(v), 30, 240); mRender(); mSave(); }
+function mStart() {
+  const c = getCtx(); c.resume && c.resume(); MT.on = true; MT.next = c.currentTime + 0.1; MT.beat = 0;
+  MT.timer = setInterval(() => {
+    while (MT.next < c.currentTime + 0.12) {
+      const i = MT.beat % MT.beats, t = MT.next; metroClick(c, t, i === 0);
+      setTimeout(() => { const dots = $('mDots').children; [...dots].forEach((d, k) => d.classList.toggle('on', k === i)); setTimeout(() => dots[i] && dots[i].classList.remove('on'), 120); }, Math.max(0, (t - c.currentTime) * 1000));
+      MT.next += 60 / MT.bpm; MT.beat++;
+    }
+  }, 25);
+  mRender();
+}
+function mStop() { MT.on = false; clearInterval(MT.timer); MT.timer = null; [...$('mDots').children].forEach(d => d.classList.remove('on')); mRender(); }
+$('mStart').addEventListener('click', () => MT.on ? mStop() : mStart());
+$('mSlider').addEventListener('input', e => mSetBpm(+e.target.value));
+document.addEventListener('click', e => { const b = e.target.closest('[data-mb]'); if (b) mSetBpm(MT.bpm + +b.dataset.mb); });
+$('mBeats').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; MT.beats = +b.dataset.v; $('mDots').innerHTML = ''; mRender(); mSave(); });
+$('mTap').addEventListener('click', () => {
+  const now = performance.now(); MT.taps = MT.taps.filter(t => now - t < 2500); MT.taps.push(now);
+  if (MT.taps.length >= 2) { const iv = []; for (let i = 1; i < MT.taps.length; i++) iv.push(MT.taps[i] - MT.taps[i - 1]); mSetBpm(60000 / (iv.slice(-4).reduce((a, b) => a + b, 0) / Math.min(4, iv.length))); }
+});
+// ================= music-notes name toggle =================
+$('nvNames').addEventListener('change', e => { NV.names = e.target.checked; redrawStaffSel(); });
+
+// ================= feedback =================
+let fbType = 'idea';
+segSet('fbType', fbType);
+$('fbType').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; fbType = b.dataset.v; segSet('fbType', fbType); });
+$('fbSend').addEventListener('click', async () => {
+  const msg = $('fbText').value.trim(), note = (m, err) => { $('fbNote').textContent = m; $('fbNote').className = 'notice' + (err ? ' err' : ''); };
+  if (msg.length < 3) { note('Please write a few words first.', true); return; }
+  const label = { idea: 'Feature idea', question: 'Question', problem: 'Problem' }[fbType], pr = S.settings.profile, reply = $('fbReply').checked && pr && pr.email;
+  const device = `${platformName()} · ${navigator.userAgent.replace(/^.*?\(([^)]*)\).*$/, '$1')}`;
+  if (SIGNUP_URL) {
+    try {
+      await postSignup({ action: 'feedback', id: uid() + uid(), type: label, message: msg.slice(0, 4000), email: reply ? pr.email : '', name: reply && pr.name ? pr.name : '', platform: platformName(), version: APP_VERSION + ' (' + APP_BUILD + ')', device: device.slice(0, 200) });
+      $('fbText').value = ''; note('Thank you! Your message was sent.'); return;
+    } catch (e) { /* offline: fall back to email or share */ }
+  }
+  const body = `${msg}\n\n— ${label} · TuneTwin ${APP_VERSION} (build ${APP_BUILD}) · ${device}${reply ? '\nReply to: ' + pr.email : ''}`;
+  if (SUPPORT_EMAIL) {
+    const href = 'mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent('TuneTwin ' + label) + '&body=' + encodeURIComponent(body);
+    if (NATIVE) window.open(href, '_system'); else location.href = href;
+    note('Your email app should open with the message filled in. Press Send there.'); return;
+  }
+  try {
+    if (NATIVE && SHARE) await SHARE.share({ title: 'TuneTwin ' + label, text: body });
+    else if (navigator.share) await navigator.share({ title: 'TuneTwin ' + label, text: body });
+    else { await navigator.clipboard.writeText(body); note('Copied. Paste it into an email to the TuneTwin team.'); return; }
+    note('');
+  } catch (e) { if (!/cancel|abort/i.test((e && (e.message || e.name)) || '')) note('Could not send just now.', true); }
+});
+
+// ================= version & what's new =================
+const WHATS_NEW = ['Home dashboard with tiles, mock exam and progress report', 'Learn a piece: original from a file, a recording or a YouTube/Vimeo video; record and compare', 'Music notes written out by on-device AI, with note values and a moving bar line', 'Loop any section, slow the original down without changing pitch, metronome', 'Mock exam mode with a result sheet', 'Progress report certificate: share or export as PDF', 'Tools: tuner, Note Quest note-reading game, ear training and metronome', 'Practice logged while recording or listening; credits and hour medals', 'Guided tour, feedback and settings'];
+$('whatsNew').innerHTML = WHATS_NEW.map(t => `<li>${esc(t)}</li>`).join('');
+$('homeVer').textContent = `TuneTwin ${APP_VERSION} (build ${APP_BUILD})`;
+
+// ================= guided tour =================
+const TOUR = [
+  { sel: null, t: 'Welcome to TuneTwin 👋', x: 'A quick tour of the app: it takes about a minute. You can replay it any time from Settings.' },
+  { sel: '#hero', t: 'The piece you’re preparing', x: 'Your current piece, its score against the target and the days left. Practise or record a take straight from here.' },
+  { sel: '.t-learn', t: 'Learn a piece', x: 'Add the original, record yourself and compare. TuneTwin writes out the notes and shows where your notes and timing differ.' },
+  { sel: '.t-time', t: 'Practice time', x: 'The timer, your daily chart and practice log. Time also counts automatically while you record or listen.' },
+  { sel: '.t-pieces', t: 'My pieces', x: 'All your pieces with goals like exams, targets and progress. Tap one to make it the piece you’re preparing.' },
+  { sel: '.t-credits', t: 'Credits & medals', x: 'Earn credits for practice (faster on assigned pieces) and medals for every hour milestone.' },
+  { sel: '[data-screen="home"] .examcard:not(.repcard)', t: 'Mock exam', x: 'Play your pieces one after another like the real exam, then get a result sheet.' },
+  { sel: '[data-screen="home"] .repcard', t: 'Progress report', x: 'A certificate of your practice to share with your teacher or export as a PDF.' },
+  { sel: '.tools', t: 'Tools & games', x: 'A tuner, the Note Quest note-reading game, ear training and a metronome.' },
+  { sel: '.tabbar', t: 'Get around', x: 'Use the tabs at the bottom to jump between Home, Learn, Practice, Pieces and Credits.' },
+  { sel: '#avatarBtn', t: 'Settings & help', x: 'Your details, backup, the guide, feedback and this tour live here. Happy practising! 🎶' }
+];
+let tourI = 0, tourTok = 0;
+function maybeTour() { if (!S.settings.tourDone) setTimeout(() => startTour(), 400); }
+function startTour() { go('home'); tourI = 0; $('tour').classList.remove('hidden'); setTimeout(tourShow, 120); }
+function tourEnd() { $('tour').classList.add('hidden'); window.scrollTo(0, 0); if (!S.settings.tourDone) { S.settings.tourDone = true; saveSettings(); } }
+function tourShow() {
+  const st = TOUR[tourI], el = st.sel ? document.querySelector(st.sel) : null, spot = $('tourSpot'), card = $('tourCard');
+  $('tourStep').textContent = `Step ${tourI + 1} of ${TOUR.length}`; $('tourTitle').textContent = st.t; $('tourText').textContent = st.x;
+  $('tourBack').disabled = tourI === 0; $('tourNext').textContent = tourI === TOUR.length - 1 ? 'Done ✓' : 'Next ›';
+  if (!el || !el.getClientRects().length) { spot.classList.add('none'); card.style.top = Math.max(80, innerHeight / 2 - 110) + 'px'; return; }
+  const fixed = !!el.closest('.tabbar, .appbar'), tok = ++tourTok;
+  if (!fixed) el.scrollIntoView({ block: 'center' });
+  setTimeout(() => {
+    if (tok !== tourTok) return;
+    const r = el.getBoundingClientRect(), pad = 8;
+    spot.classList.remove('none');
+    Object.assign(spot.style, { top: (r.top - pad) + 'px', left: (r.left - pad) + 'px', width: (r.width + pad * 2) + 'px', height: (r.height + pad * 2) + 'px' });
+    const ch = card.offsetHeight || 190, below = r.bottom + pad + 12, above = r.top - pad - 12 - ch;
+    card.style.top = (below + ch < innerHeight - 8 ? below : above >= 8 ? above : Math.max(8, innerHeight - ch - 8)) + 'px';
+  }, 60);
+}
+$('tourNext').addEventListener('click', () => { if (tourI >= TOUR.length - 1) tourEnd(); else { tourI++; tourShow(); } });
+$('tourBack').addEventListener('click', () => { if (tourI > 0) { tourI--; tourShow(); } });
+$('tourSkip').addEventListener('click', tourEnd);
+$('tourAgain').addEventListener('click', startTour);
+window.addEventListener('resize', () => { if (!$('tour').classList.contains('hidden')) tourShow(); });
+
 pickCurrent(); renderAll(); show(route());
 initStore().then(showBackup);
 })();

@@ -26,6 +26,10 @@ Each sign-up becomes a row in your Google Sheet:
 
 If you change the script later, use **Deploy › Manage deployments › Edit › New version** so the URL stays the same.
 
+## Feedback
+
+Messages from **Settings › Feedback & questions** (feature ideas, questions, problems) are added to a **Feedback** tab in the same sheet: when received, type, message, name and email (only if the user allows replies), platform, app version and device. Without the sheet URL, Send opens the email app addressed to `SUPPORT_EMAIL` (set it with `npm run set-support -- you@example.com`), or the share sheet if that's empty too.
+
 ## How it behaves
 
 - Sign-ups made offline are sent the next time the app is online.

@@ -11,7 +11,8 @@
     "build:ios:sim": "npm run sync && xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build/DerivedData build",
     "icon": "swift scripts/make-icon.swift resources/icon-1024.png 1024 && swift scripts/make-icon.swift www/icon-180.png 180 && swift scripts/make-icon.swift www/icon-512.png 512 && cp resources/icon-1024.png ios/App/App/Assets.xcassets/AppIcon.appiconset/AppIcon-512@2x.png",
     "serve": "npx --yes http-server www -p 8080 -c-1",
-    "vendor": "esbuild scripts/vendor/basic-pitch-entry.js --bundle --minify --format=iife --target=safari15 --alias:@tensorflow/tfjs=./scripts/vendor/tfjs-shim.js --outfile=www/vendor/basic-pitch.js && mkdir -p www/models/basic-pitch && cp node_modules/@spotify/basic-pitch/model/* www/models/basic-pitch/"
+    "vendor": "esbuild scripts/vendor/basic-pitch-entry.js --bundle --minify --format=iife --target=safari15 --alias:@tensorflow/tfjs=./scripts/vendor/tfjs-shim.js --outfile=www/vendor/basic-pitch.js && mkdir -p www/models/basic-pitch && cp node_modules/@spotify/basic-pitch/model/* www/models/basic-pitch/",
+    "set-support": "node scripts/set-support-email.js"
   },
   "engines": {
     "node": ">=20"
