@@ -6,13 +6,13 @@ TuneTwin is a web app (`www/`) packaged as a native app with [Capacitor](https:/
 
 | Platform | Status | Minimum version |
 |---|---|---|
-| iPhone | ✅ Xcode project in `ios/` | iOS 14.0 |
-| iPad (all models that run iOS 14) | ✅ same app, universal | iPadOS 14.0 |
+| iPhone | ✅ Xcode project in `ios/` | iOS 15.0 |
+| iPad (all models that run iPadOS 15) | ✅ same app, universal | iPadOS 15.0 |
 | Mac with Apple silicon | ✅ via "Designed for iPad" (opt in on App Store Connect) | macOS 11 |
 | Android phones & tablets | 🔜 one command away, see [docs/ANDROID.md](docs/ANDROID.md) | Android 6.0 (API 23) |
-| Web browser | ✅ open `www/index.html` or host `www/` anywhere | Safari 14 / Chrome 80 |
+| Web browser | ✅ open `www/index.html` or host `www/` anywhere | Safari 15 / Chrome 80 |
 
-iOS 14 runs on every iPhone from the iPhone 6s (2015) onwards and every iPad from the iPad Air 2 / iPad mini 4 / iPad 5th gen onwards, so TuneTwin reaches the same devices as an iOS 13 build would.
+iOS 15 runs on every iPhone from the iPhone 6s (2015) onwards and every iPad from the iPad Air 2 / iPad mini 4 / iPad 5th gen onwards, so TuneTwin reaches the same devices as an iOS 13 or 14 build would (Xcode 27 cannot target anything older than iOS 15).
 
 ## What it does
 

@@ -34,7 +34,7 @@ Plug in an iPhone and an iPad (or use simulators) and check:
 - [ ] Dark mode
 - [ ] Quit and reopen the app: data is still there
 
-Oldest device to test if you can: an iPhone 6s/SE (1st gen) or iPad Air 2 on iOS 14–15.
+Oldest device to test if you can: an iPhone 6s/SE (1st gen) or iPad Air 2 on iOS 15.
 
 ## 4. Create the app in App Store Connect
 

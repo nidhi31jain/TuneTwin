@@ -335,7 +335,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 </section>
 
 <script>
-{
+(function () {
 // ---- analysis core: features, alignment, scoring ----
 const SR = 22050, N = 4096;
 const NOTE = ['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
@@ -1332,7 +1332,7 @@ $('bkLoad').addEventListener('change', async e => {
 
 pickCurrent(); renderAll();
 initStore().then(showBackup);
-}
+})();
 </script>
 </body>
 </html>
