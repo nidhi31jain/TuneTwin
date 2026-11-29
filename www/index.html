@@ -308,6 +308,19 @@ input[type=range]{width:100%;accent-color:var(--blue)}
 .tourspot.none{top:50%!important;left:50%!important;width:0!important;height:0!important}
 .tourcard{position:fixed;left:16px;right:16px;max-width:420px;margin:0 auto;background:var(--paper);border-radius:20px;padding:18px;box-shadow:0 18px 50px rgba(0,0,0,.35);transition:top .3s ease}
 textarea{font:16px var(--font);border:1px solid var(--line);border-radius:12px;background:var(--sunk);color:var(--ink);width:100%;-webkit-appearance:none;appearance:none}
+.gempill{min-height:38px;border-radius:99px;padding:0 14px;font:700 15px var(--round);background:linear-gradient(135deg,#ede7ff,#dcd2ff);color:#5b2fd6;border:0}
+@media(prefers-color-scheme:dark){.gempill{background:#2a2346;color:#c9b8ff}}
+.creditBig.gem{background:linear-gradient(135deg,#9b6dff,#5b2fd6);-webkit-background-clip:text;background-clip:text}
+.toast{position:fixed;left:50%;bottom:calc(var(--tab) + env(safe-area-inset-bottom) + 18px);transform:translateX(-50%);z-index:96;background:#1d1a33;color:#fff;font-weight:700;padding:12px 18px;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+.toast.pop{animation:pop .35s ease}@keyframes pop{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
+#tuNeck{width:100%;max-width:360px;height:auto;display:block;margin:0 auto 6px;cursor:pointer}
+#tuNeck .vib{animation:vib .09s linear infinite alternate}@keyframes vib{from{transform:translateX(-1.2px)}to{transform:translateX(1.2px)}}
+@media(prefers-reduced-motion:reduce){#tuNeck .vib{animation:none}}
+.tuner{position:relative;overflow:hidden}
+.confetti{position:absolute;top:0;left:0;right:0;bottom:0;pointer-events:none}
+.confetti i{position:absolute;top:-20px;font-style:normal;font-size:22px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(520px) rotate(540deg);opacity:0}}
+.tunote.win{animation:winpop .6s ease}@keyframes winpop{40%{transform:scale(1.25);color:var(--green)}}
 .hidden{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
 @media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
@@ -367,7 +380,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <!-- ===================== HOME ===================== -->
 <section class="screen" data-screen="home">
   <div class="today-date" id="todayDate"></div>
-  <h1 class="hello" id="hello">Hello</h1>
+  <div class="row" style="justify-content:space-between;align-items:flex-end"><h1 class="hello" id="hello">Hello</h1><button class="gempill" data-go="credits" aria-label="Gems">💎 <b id="gemCount">0</b></button></div>
   <div class="chips" id="insts" role="tablist" aria-label="Instrument"></div>
   <div class="notice" id="saveNote"></div>
   <div class="sample hidden" id="sampleNote">You’re looking at <b>sample data</b> so you can see how everything works. Nothing here is saved. Add your first piece or start the timer to begin your own record.</div>
@@ -603,6 +616,23 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div class="row small mute" style="margin-top:16px">Daily goal <input type="number" id="goalIn" min="5" max="240" step="5" style="width:6em" aria-label="Daily goal in minutes"> min</div>
     </div>
   </div>
+  <div class="panel sec" id="gemsPanel">
+    <h2>💎 Gems</h2>
+    <div class="creditBig gem" id="gTotal">0<small>gems</small></div>
+    <div class="small mute" id="gWeek" style="margin-top:6px"></div>
+    <div class="grid2" style="margin-top:16px">
+      <div><h3>Gems by tool</h3><div class="bars" id="gBy" style="margin-top:8px"></div><h3 style="margin-top:16px">Time on tools, last 30 days</h3><div class="bars" id="gTime" style="margin-top:8px"></div></div>
+      <div><h3>Recent gems</h3><div id="gRecent"></div></div>
+    </div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">How to earn gems</summary>
+      <ul class="small" style="margin:8px 0 0;padding-left:1.2em">
+        <li><b>Note Quest</b>: 1 for every 5 correct notes, +2 for 90% accuracy or better, +1 for a streak of 10, +3 for a new personal best</li>
+        <li><b>Ear training</b>: 1 for finishing a round, +2 for 7/10 or better, +3 for a perfect 10</li>
+        <li><b>Tuner</b>: 1 for tuning every string of your instrument (once a day)</li>
+        <li><b>Metronome</b>: 1 for practising 5 minutes or more with it (up to 3 a day)</li>
+      </ul>
+    </details>
+  </div>
   <div class="panel sec">
     <h2>Hour milestones</h2>
     <p class="small mute" id="msLead">Every hour you play counts towards your next medal.</p>
@@ -631,13 +661,15 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <section class="screen hidden" data-screen="tuner">
   <div class="chips" id="tuInst" role="tablist" aria-label="Instrument to tune"></div>
   <div class="panel tuner" style="margin-top:6px">
+    <svg id="tuNeck" viewBox="0 0 300 210" role="img" aria-label="Strings of the instrument"></svg>
     <div class="tustrings" id="tuStrings"></div>
     <svg id="tuGauge" viewBox="0 0 300 172" role="img" aria-label="Tuning gauge"></svg>
     <div class="tunote" aria-live="polite"><span id="tuNote">–</span><small id="tuOct"></small></div>
     <div class="tuhz" id="tuHz">Press Start, then play one string at a time.</div>
     <div class="tuhint" id="tuHint"></div>
     <div class="row center" style="margin-top:12px"><button class="go" id="tuStart">🎤 Start tuner</button><button id="tuRef">🔈 Play string</button></div>
-    <div class="row center small mute" style="margin-top:12px">A4 = <button data-a4="-" aria-label="Lower A4">−</button><b id="tuA4" style="color:var(--ink)">440</b> Hz <button data-a4="+" aria-label="Raise A4">+</button></div>
+    <div class="confetti" id="tuConfetti" aria-hidden="true"></div>
+    <div class="row center small mute" style="margin-top:12px"><label class="chk" style="min-height:40px;margin-right:12px"><input type="checkbox" id="tuSound" checked> 🔔 Sounds</label> A4 = <button data-a4="-" aria-label="Lower A4">−</button><b id="tuA4" style="color:var(--ink)">440</b> Hz <button data-a4="+" aria-label="Raise A4">+</button></div>
   </div>
   <p class="small mute" style="margin-top:12px">Tap a string to tune just that one, or leave them all unselected and TuneTwin picks the nearest string. Play each string on its own and let it ring.</p>
 </section>
@@ -653,6 +685,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div class="row" style="margin-top:18px"><button class="go" id="nqStart">▶ Start 60-second round</button></div>
       <p class="small mute" id="nqBest" style="margin-top:10px"></p>
     </div>
+    <div class="panel sec"><h2>Your Note Quest stats</h2><div id="nqStats"></div></div>
   </div>
   <div id="nqRun" class="hidden">
     <div class="panel" id="nqPanel">
@@ -669,6 +702,8 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div class="kicker">Round complete</div>
       <div class="big" id="nqFinal" style="margin-top:6px">0</div>
       <div id="nqFinalTxt" style="font-weight:600"></div>
+      <div id="nqFinalSpeed" class="small" style="margin-top:4px"></div>
+      <div id="nqFinalGems" style="margin-top:8px;font-weight:700;color:#7c4dff"></div>
       <h3 style="margin-top:16px">Notes to review</h3>
       <div id="nqMissed" class="small"></div>
       <div class="row" style="margin-top:16px"><button class="go" id="nqAgain">▶ Play again</button><button id="nqSettings">Change settings</button></div>
@@ -845,6 +880,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   </div>
 </div>
 
+<div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
 <div class="tour hidden" id="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
   <div class="tourspot" id="tourSpot"></div>
   <div class="tourcard" id="tourCard">
@@ -1535,7 +1571,7 @@ function renderScope() {
 function renderSample() { $('sampleNote').classList.toggle('hidden', !isSample() && S.cur !== 'sample'); }
 function renderAll() {
   renderInsts(); renderPieces(); renderReport(); renderScope(); renderTimerOptions(); renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMail(); renderSample();
-  renderLearnPicker(); renderLearnMode(); renderOriginalControls(); renderMilestones(); renderHome(); renderProfile(); renderSettings(); renderTempo(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup(); if (screen === 'progress') renderCert(); if (screen === 'notegame') nqRenderSetup(); if (screen === 'tuner' && !TU.mic) { TU.inst = null; renderTuner(); }
+  renderLearnPicker(); renderLearnMode(); renderOriginalControls(); renderMilestones(); renderGems(); renderHome(); renderProfile(); renderSettings(); renderTempo(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup(); if (screen === 'progress') renderCert(); if (screen === 'notegame') nqRenderSetup(); if (screen === 'tuner' && !TU.mic) { TU.inst = null; renderTuner(); }
   $('demo').classList.toggle('hidden', S.cur !== 'sample');
   $('compare').textContent = S.cur === 'sample' ? 'Compare (sample)' : 'Compare & save';
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
@@ -2962,6 +2998,10 @@ function certData() {
   const exams = (S.settings.exams || []).filter(x => new Date(x.at).getTime() >= d.from), examBest = exams.filter(x => x.avg != null).reduce((m, x) => Math.max(m, x.avg), -1);
   const onTrack = d.pieces.filter(x => /On track|Target reached|Improving/.test(x.st.label)).length, reached = d.pieces.filter(x => x.st.label === 'Target reached').length;
   const pr = S.settings.profile;
+  const tl = toolLog().filter(e => new Date(e.at).getTime() >= d.from), nq = tl.filter(e => e.tool === 'nq' && e.tries), er = tl.filter(e => e.tool === 'ear');
+  const nqT = nq.reduce((a, e) => a + e.tries, 0), nqS = nq.reduce((a, e) => a + e.score, 0), nqRt = nq.filter(e => e.avgMs);
+  Object.assign(d, { gems: gemTotal(d.from), gemsAll: gemTotal(), nqSecs: nq.reduce((a, e) => a + e.secs, 0), nqRounds: nq.length, nqAcc: nqT ? Math.round(100 * nqS / nqT) : null,
+    nqSpeed: nqRt.length ? nqRt.reduce((a, e) => a + e.avgMs, 0) / nqRt.length / 1000 : null, earRounds: er.length, earAvg: er.length ? Math.round(10 * er.reduce((a, e) => a + e.score, 0) / er.length) / 10 : null, toolSecs: tl.reduce((a, e) => a + (e.secs || 0), 0) });
   return Object.assign(d, { goal, streak: goalStreak(ss, goal), hrs, medals, next, takesN: takes.length, avg, best, exams, examBest, onTrack, reached,
     name: pr && pr.name ? pr.name : 'TuneTwin student', inst: S.inst === 'all' ? 'All instruments' : instLabel(S.inst), sample: isSample() });
 }
@@ -2995,7 +3035,11 @@ function certSvg(d, icon) {
     [fmtMin(d.appMins), 'Recording & listening', 'measured in the app', '#0fae96'],
     [pct + '%', 'On assigned pieces', fmtMin(d.am) + ' assigned', '#ff4f8b'],
     [String(d.exams.length), 'Mock exams', d.examBest >= 0 ? `best ${d.examBest}` : 'none yet', '#2a2f8f'],
-    [`${d.onTrack} of ${d.pieces.length}`, 'Pieces on track', `${d.reached} at target`, '#21a87a']
+    [`${d.onTrack} of ${d.pieces.length}`, 'Pieces on track', `${d.reached} at target`, '#21a87a'],
+    [d.gems + ' 💎', 'Gems earned', `${d.gemsAll} in total`, '#7c4dff'],
+    [fmtMin(d.nqSecs / 60), 'Note Quest', `${d.nqRounds} round${d.nqRounds === 1 ? '' : 's'}`, '#4b5bd6'],
+    [d.nqAcc == null ? '–' : d.nqAcc + '%', 'Note-reading accuracy', d.nqSpeed ? `${d.nqSpeed.toFixed(1)} s per note` : 'no rounds yet', '#21a87a'],
+    [d.earAvg == null ? '–' : d.earAvg + '/10', 'Ear training', `${d.earRounds} round${d.earRounds === 1 ? '' : 's'} · ${fmtMin(d.toolSecs / 60)} on tools`, '#ff6b4a']
   ];
   y = 300; const tw = (W - 2 * M - 3 * 16) / 4, th = 112;
   tiles.forEach((t, i) => {
@@ -3005,7 +3049,7 @@ function certSvg(d, icon) {
     g += `<text x="${x + 18}" y="${ty + 80}" font-family="${F}" font-size="15" font-weight="700" fill="${INK}">${xe(t[1])}</text>`;
     g += `<text x="${x + 18}" y="${ty + 99}" font-family="${F}" font-size="12.5" fill="${MUTE}">${xe(t[2])}</text>`;
   });
-  y += 3 * (th + 16) + 22;
+  y += Math.ceil(tiles.length / 4) * (th + 16) + 22;
   // day-by-day chart (weeks when the period is long)
   let bins = d.daily.map(x => ({ t: x.t, v: x.practice }));
   if (bins.length > 31) { const w = []; for (let i = 0; i < bins.length; i += 7) w.push({ t: bins[i].t, v: bins.slice(i, i + 7).reduce((a, x) => a + x.v, 0) }); bins = w; }
@@ -3137,10 +3181,76 @@ function renderTuner() {
   $('tuInst').innerHTML = Object.entries(TUNINGS).map(([k, v]) => `<button data-tu="${k}" role="tab" class="${k === TU.inst ? 'cur' : ''}" aria-selected="${k === TU.inst}">${v.label}</button>`).join('');
   const st = TUNINGS[TU.inst].s;
   $('tuStrings').innerHTML = st.map((m, i) => `<button data-ts="${i}" class="${TU.lock === i ? 'lock' : ''}${TU.cur === i && TU.lock == null ? ' near' : ''}${TU.ok[TU.inst + i] ? ' ok' : ''}" aria-pressed="${TU.lock === i}" aria-label="String ${pcName(m)}${Math.floor(m / 12) - 1}">${pcName(m)}<sub style="font-size:11px">${Math.floor(m / 12) - 1}</sub></button>`).join('');
-  $('tuA4').textContent = TU.a4;
+  drawNeck();
+  $('tuA4').textContent = TU.a4; $('tuSound').checked = tuSoundOn();
   $('tuStart').textContent = TU.mic ? '■ Stop tuner' : '🎤 Start tuner';
   drawGauge(TU.shown, !!TU.mic && TU.hasPitch);
 }
+// Headstock + neck with every string; the one being tuned lights up and vibrates, tuned ones turn green.
+function drawNeck() {
+  const st = TUNINGS[TU.inst].s, svg = $('tuNeck'), n = st.length;
+  svg.classList.toggle('hidden', !n); if (!n) return;
+  const bowed = ['violin', 'viola', 'cello'].includes(TU.inst), cx = 150, nutY = 92, gap = n === 6 ? 15 : 18;
+  const xs = st.map((_, i) => cx + (i - (n - 1) / 2) * gap), half = Math.ceil(n / 2);
+  const wood = bowed ? '#8a4b1f' : '#5b3a24', head = bowed ? '#6e3814' : '#3d2616';
+  let g = '';
+  // neck + fretboard
+  const nw = (n - 1) * gap + 34;
+  g += `<rect x="${cx - nw / 2}" y="${nutY}" width="${nw}" height="${210 - nutY}" fill="${bowed ? '#1f1a17' : wood}"/>`;
+  if (!bowed) for (let f = 1; f <= 3; f++) { const fy = nutY + f * 34; g += `<line x1="${cx - nw / 2}" x2="${cx + nw / 2}" y1="${fy}" y2="${fy}" stroke="#c9c2b5" stroke-width="2.2"/>`; }
+  if (!bowed && TU.inst !== 'bass') g += `<circle cx="${cx}" cy="${nutY + 51}" r="3.5" fill="#e9e2d0"/>`;
+  // headstock
+  const hw = nw + 24;
+  g += bowed ? `<path d="M${cx - hw / 2} ${nutY} L${cx - hw / 2 + 4} 30 Q${cx} 6 ${cx + hw / 2 - 4} 30 L${cx + hw / 2} ${nutY} Z" fill="${head}"/><circle cx="${cx}" cy="22" r="11" fill="none" stroke="#a9673a" stroke-width="4"/>`
+    : `<path d="M${cx - hw / 2} ${nutY} L${cx - hw / 2 - 6} 14 Q${cx} 2 ${cx + hw / 2 + 6} 14 L${cx + hw / 2} ${nutY} Z" fill="${head}"/>`;
+  g += `<rect x="${cx - nw / 2}" y="${nutY - 4}" width="${nw}" height="6" rx="2" fill="#efe8d6"/>`;
+  // pegs: first half on the left (lowest string nearest the nut), the rest on the right (last string nearest the nut)
+  const step = Math.min(26, 66 / Math.max(1, half - 1)), pegY = i => nutY - 16 - (i < half ? i : n - 1 - i) * step;
+  st.forEach((m, i) => {
+    const left = i < half, py = pegY(i), px = left ? cx - hw / 2 - 2 : cx + hw / 2 + 2, x = xs[i];
+    const active = TU.hasPitch && TU.cur === i || TU.lock === i, ok = TU.ok[TU.inst + i];
+    const col = ok ? 'var(--green)' : active ? 'var(--blue)' : '#d9d4c7', w = 1.2 + (n - 1 - i) * (TU.inst === 'ukulele' ? 0.25 : 0.45);
+    g += `<line x1="${x}" y1="${nutY}" x2="${left ? px + 10 : px - 10}" y2="${py}" stroke="${col}" stroke-width="${Math.max(1, w * 0.8)}" opacity=".9"/>`;
+    g += `<line class="${active && TU.hasPitch ? 'vib' : ''}" x1="${x}" y1="${nutY}" x2="${x}" y2="210" stroke="${col}" stroke-width="${active ? w + 1.2 : w}" style="transform-box:fill-box"/>`;
+    g += `<circle cx="${px}" cy="${py}" r="8" fill="${ok ? 'var(--green)' : active ? 'var(--blue)' : '#c9c2b5'}" stroke="#fff" stroke-width="2"/>`;
+    g += `<text x="${left ? px - 14 : px + 14}" y="${py + 5}" text-anchor="${left ? 'end' : 'start'}" font-size="15" font-weight="800" fill="${ok ? 'var(--green)' : active ? 'var(--blue)' : 'var(--ink)'}">${pcName(m)}${Math.floor(m / 12) - 1}${ok ? ' ✓' : ''}</text>`;
+    g += `<rect data-ts="${i}" x="${x - gap / 2}" y="${nutY}" width="${gap}" height="${210 - nutY}" fill="transparent"/><circle data-ts="${i}" cx="${px}" cy="${py}" r="16" fill="transparent"/>`;
+  });
+  svg.innerHTML = g;
+}
+$('tuNeck').addEventListener('click', e => { const t = e.target.closest('[data-ts]'); if (!t) return; const i = +t.getAttribute('data-ts'); TU.lock = TU.lock === i ? null : i; TU.okSince = 0; renderTuner(); });
+// ---- celebration: achievement ding, fanfare, clapping, confetti (all synthesised, no audio files) ----
+function tuSoundOn() { return (S.settings.tuner || {}).sound !== false; }
+function dingSound() {
+  const c = getCtx(); c.resume && c.resume(); const t = c.currentTime;
+  [[1318.5, 0, 0.5], [1975.5, 0.09, 0.42]].forEach(([f, d, v]) => {
+    const o = c.createOscillator(), o2 = c.createOscillator(), g = c.createGain();
+    o.type = 'sine'; o.frequency.value = f; o2.type = 'sine'; o2.frequency.value = f * 2.76;
+    const g2 = c.createGain(); g2.gain.value = 0.18; o2.connect(g2); g2.connect(g); o.connect(g); g.connect(c.destination);
+    g.gain.setValueAtTime(0.0001, t + d); g.gain.exponentialRampToValueAtTime(v, t + d + 0.008); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 1.1);
+    o.start(t + d); o2.start(t + d); o.stop(t + d + 1.2); o2.stop(t + d + 1.2);
+  });
+}
+function clapSound(seconds) {
+  const c = getCtx(), t0 = c.currentTime + 0.35, len = Math.floor(c.sampleRate * 0.03), nb = c.createBuffer(1, len, c.sampleRate), d = nb.getChannelData(0);
+  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+  const claps = Math.round(seconds * 18);
+  for (let k = 0; k < claps; k++) {
+    const t = t0 + Math.random() * seconds, src = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = nb; bp.type = 'bandpass'; bp.frequency.value = 900 + Math.random() * 1600; bp.Q.value = 0.9;
+    g.gain.value = 0.25 + Math.random() * 0.35 * (1 - (t - t0) / seconds);
+    src.connect(bp); bp.connect(g); g.connect(c.destination); src.start(t);
+  }
+}
+function fanfare() { [72, 76, 79, 84].forEach((m, i) => playNote(m, i === 3 ? 1.4 : 0.5, i * 0.13, 0.4)); }
+function celebrate() {
+  if (tuSoundOn()) { fanfare(); clapSound(1.8); }
+  const box = $('tuConfetti'), em = ['🎉', '✨', '🎶', '⭐', '🎵', '💫'];
+  box.innerHTML = Array.from({ length: 26 }, () => `<i style="left:${Math.random() * 96}%;animation-delay:${(Math.random() * 0.5).toFixed(2)}s">${em[Math.floor(Math.random() * em.length)]}</i>`).join('');
+  setTimeout(() => { box.innerHTML = ''; }, 2600);
+  $('tuHint').textContent = 'All strings in tune! 🎉'; $('tuHint').className = 'tuhint ok';
+}
+$('tuSound').addEventListener('change', e => { S.settings.tuner = Object.assign(S.settings.tuner || {}, { sound: e.target.checked }); saveSettings(); if (e.target.checked) dingSound(); });
 function drawGauge(c, on) {
   const cx = 150, cy = 150, r = 118, ang = v => (-60 + (v + 50) / 100 * 120) * Math.PI / 180;
   const pt = (v, rr) => [cx + rr * Math.sin(ang(v)), cy - rr * Math.cos(ang(v))];
@@ -3158,10 +3268,11 @@ async function tunerStart() {
   if (TU.mic) return;
   try { TU.mic = await micOpen(tuLow() ? 8192 : 4096); }
   catch (e) { $('tuHz').textContent = 'The microphone is blocked. Allow it in Settings › TuneTwin › Microphone.'; return; }
-  TU.hist = []; TU.miss = 0; TU.timer = setInterval(tunerTick, 50); renderTuner();
+  TU.hist = []; TU.miss = 0; TU.ok = {}; TU.started = Date.now(); TU.gemmed = false; TU.timer = setInterval(tunerTick, 50); renderTuner();
   $('tuHz').textContent = 'Listening… play one string and let it ring.';
 }
 function tunerStop() {
+  if (TU.mic && TU.started) { const secs = Math.round((Date.now() - TU.started) / 1000); if (secs >= 5) { logTool({ tool: 'tuner', secs, inst: TU.inst, tuned: Object.keys(TU.ok).filter(k => k.startsWith(TU.inst)).length }); saveSettings(); } TU.started = 0; }
   if (TU.timer) clearInterval(TU.timer); TU.timer = null;
   if (TU.mic) { TU.mic.stop(); TU.mic = null; }
   TU.hasPitch = false; if ($('tuStart')) $('tuStart').textContent = '🎤 Start tuner';
@@ -3190,15 +3301,22 @@ function tunerTick() {
   if (Math.abs(cents) <= 5) {
     h.textContent = 'In tune ✓'; h.className = 'tuhint ok';
     if (!TU.okSince) TU.okSince = Date.now();
-    else if (Date.now() - TU.okSince > 900 && idx != null && st.length && !TU.ok[TU.inst + idx]) { TU.ok[TU.inst + idx] = true; renderTuner(); return; }
+    else if (!st.length && !TU.dinged && Date.now() - TU.okSince > 1500) { TU.dinged = true; if (tuSoundOn()) dingSound(); }
+    else if (Date.now() - TU.okSince > 900 && idx != null && st.length && !TU.ok[TU.inst + idx]) {
+      TU.ok[TU.inst + idx] = true;
+      const allDone = st.every((_, i) => TU.ok[TU.inst + i]);
+      if (allDone) celebrate(); else { if (tuSoundOn()) dingSound(); const n = $('tuNote').parentNode; n.classList.remove('win'); void n.offsetWidth; n.classList.add('win'); }
+      if (!TU.gemmed && allDone && !gemsToday('tuner').length) { TU.gemmed = true; awardGems(1, `Tuned your ${TUNINGS[TU.inst].label.toLowerCase()}`, 'tuner'); saveSettings(); }
+      renderTuner(); return;
+    }
   } else {
-    TU.okSince = 0;
+    TU.okSince = 0; TU.dinged = false;
     h.textContent = cents < 0 ? (cents < -100 ? 'Much too low: tune up ↑' : 'Tune up ↑') : (cents > 100 ? 'Much too high: tune down ↓' : 'Tune down ↓');
     h.className = 'tuhint ' + (cents < 0 ? 'lo' : 'hi');
   }
   if (prev !== TU.cur && st.length && TU.lock == null) renderTuner(); else drawGauge(TU.shown, true);
 }
-function tuSave() { S.settings.tuner = { inst: TU.inst, a4: TU.a4 }; saveSettings(); }
+function tuSave() { S.settings.tuner = Object.assign(S.settings.tuner || {}, { inst: TU.inst, a4: TU.a4 }); saveSettings(); }
 $('tuInst').addEventListener('click', e => { const b = e.target.closest('[data-tu]'); if (!b) return; const was = !!TU.mic; tunerStop(); TU.inst = b.dataset.tu; TU.lock = null; TU.cur = null; TU.shown = 0; tuSave(); renderTuner(); if (was) tunerStart(); });
 $('tuStrings').addEventListener('click', e => { const b = e.target.closest('[data-ts]'); if (!b) return; const i = +b.dataset.ts; TU.lock = TU.lock === i ? null : i; TU.okSince = 0; renderTuner(); });
 $('tuStart').addEventListener('click', () => { if (TU.mic) { tunerStop(); renderTuner(); } else tunerStart(); });
@@ -3211,7 +3329,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-a4]'
 // ================= Note Quest: name the note on the staff =================
 const NQ_RANGES = { treble: [[64, 77], [60, 81], [57, 84]], bass: [[43, 57], [40, 60], [36, 64]], alto: [[53, 67], [50, 71], [47, 74]] };
 const NATURAL = [0, 2, 4, 5, 7, 9, 11];
-const NQ = { clef: 'treble', level: '1', mode: 'tap', running: false, end: 0, timer: null, q: null, qClef: 'treble', score: 0, streak: 0, best: 0, tries: 0, missed: [], lock: false, mic: null, micTimer: null, hist: [], armed: true };
+const NQ = { rts: [], startedAt: 0, shownAt: 0, clef: 'treble', level: '1', mode: 'tap', running: false, end: 0, timer: null, q: null, qClef: 'treble', score: 0, streak: 0, best: 0, tries: 0, missed: [], lock: false, mic: null, micTimer: null, hist: [], armed: true };
 function nqPrefs() { const p = S.settings.nq || {}; NQ.clef = p.clef || 'treble'; NQ.level = p.level || '1'; NQ.mode = p.mode || 'tap'; }
 function nqSavePrefs() { const p = S.settings.nq = S.settings.nq || {}; p.clef = NQ.clef; p.level = NQ.level; p.mode = NQ.mode; saveSettings(); }
 function segSet(id, v) { document.querySelectorAll('#' + id + ' [data-v]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }); }
@@ -3223,6 +3341,7 @@ function nqRenderSetup() {
   segSet('nqClef', NQ.clef); segSet('nqLevel', NQ.level); segSet('nqMode', NQ.mode);
   const best = ((S.settings.nq || {}).best || {})[NQ.clef + '-' + NQ.level];
   $('nqBest').textContent = best ? `Your best for this clef and level: ${best} notes.` : 'No score yet for this clef and level.';
+  renderNqStats();
 }
 ['nqClef', 'nqLevel', 'nqMode'].forEach(id => $(id).addEventListener('click', e => {
   const b = e.target.closest('[data-v]'); if (!b) return;
@@ -3255,13 +3374,13 @@ function nqNext() {
   const clef = NQ.clef === 'both' ? (Math.random() < 0.5 ? 'treble' : 'bass') : NQ.clef;
   const [lo, hi] = NQ_RANGES[clef][+NQ.level - 1], pool = [];
   for (let m = lo; m <= hi; m++) if (NATURAL.includes(m % 12) && m !== NQ.q) pool.push(m);
-  NQ.q = pool[Math.floor(Math.random() * pool.length)]; NQ.qClef = clef; NQ.lock = false; NQ.armed = false;
+  NQ.q = pool[Math.floor(Math.random() * pool.length)]; NQ.qClef = clef; NQ.lock = false; NQ.armed = false; NQ.shownAt = performance.now();
   $('nqStaff').innerHTML = nqStaffSvg(NQ.q, clef); $('nqMsg').textContent = '';
   document.querySelectorAll('#nqLetters button, #nqKeys button').forEach(b => b.classList.remove('good', 'bad'));
 }
 function nqAnswer(pc, btn) {
   if (!NQ.running || NQ.lock) return;
-  NQ.lock = true; NQ.tries++;
+  NQ.lock = true; NQ.tries++; NQ.rts.push(performance.now() - NQ.shownAt);
   const ok = pc === NQ.q % 12, panel = $('nqPanel');
   panel.classList.remove('shake', 'flashok'); void panel.offsetWidth;
   if (ok) {
@@ -3282,7 +3401,7 @@ function nqAnswer(pc, btn) {
 $('nqLetters').addEventListener('click', e => { const b = e.target.closest('[data-pc]'); if (b) nqAnswer(+b.dataset.pc, b); });
 $('nqKeys').addEventListener('click', e => { const b = e.target.closest('[data-pc]'); if (b) nqAnswer(+b.dataset.pc, b); });
 async function nqStart() {
-  NQ.running = true; NQ.score = 0; NQ.streak = 0; NQ.best = 0; NQ.tries = 0; NQ.missed = []; NQ.q = null;
+  NQ.running = true; NQ.score = 0; NQ.streak = 0; NQ.best = 0; NQ.tries = 0; NQ.missed = []; NQ.q = null; NQ.rts = []; NQ.startedAt = Date.now();
   $('nqSetup').classList.add('hidden'); $('nqResult').classList.add('hidden'); $('nqRun').classList.remove('hidden');
   $('nqScore').textContent = '0'; $('nqStreak').textContent = '0';
   nqBuildAnswers(); nqNext();
@@ -3311,11 +3430,22 @@ function nqEnd(silent) {
   if (NQ.mic) { NQ.mic.stop(); NQ.mic = null; }
   if (!NQ.running) return;
   NQ.running = false;
-  if (silent) { $('nqRun').classList.add('hidden'); $('nqResult').classList.add('hidden'); $('nqSetup').classList.remove('hidden'); return; }
+  const secs = Math.min(60, (Date.now() - NQ.startedAt) / 1000), acc = NQ.tries ? Math.round(100 * NQ.score / NQ.tries) : 0;
+  const avgMs = NQ.rts.length ? NQ.rts.reduce((a, b) => a + b, 0) / NQ.rts.length : null, npm = secs > 1 ? NQ.score / (secs / 60) : 0;
+  if (NQ.tries) logTool({ tool: 'nq', secs: Math.round(secs), score: NQ.score, tries: NQ.tries, acc, avgMs: avgMs && Math.round(avgMs), npm: Math.round(npm * 10) / 10, clef: NQ.clef, level: NQ.level, mode: NQ.mode, streak: NQ.best });
+  if (silent) { saveSettings(); $('nqRun').classList.add('hidden'); $('nqResult').classList.add('hidden'); $('nqSetup').classList.remove('hidden'); nqRenderSetup(); return; }
   const key = NQ.clef + '-' + NQ.level, store = S.settings.nq = S.settings.nq || {}, best = store.best = store.best || {}, prevBest = best[key] || 0;
   if (NQ.score > prevBest) best[key] = NQ.score;
+  const parts = [], base = Math.floor(NQ.score / 5);
+  if (base) parts.push([base, base + ' for notes']);
+  if (acc >= 90 && NQ.tries >= 10) parts.push([2, '2 for accuracy']);
+  if (NQ.best >= 10) parts.push([1, '1 for a streak']);
+  if (NQ.score > prevBest && NQ.score >= 5) parts.push([3, '3 for a new best']);
+  const gems = parts.reduce((a, p) => a + p[0], 0);
+  if (gems) awardGems(gems, `Note Quest: ${NQ.score} notes${NQ.score > prevBest && NQ.score >= 5 ? ', new best!' : ''}`, 'nq');
   saveSettings();
-  const acc = NQ.tries ? Math.round(100 * NQ.score / NQ.tries) : 0;
+  $('nqFinalSpeed').textContent = avgMs ? `Speed: ${(avgMs / 1000).toFixed(1)} s per note · ${npm.toFixed(1)} correct notes a minute · ${Math.round(secs)} s played` : '';
+  $('nqFinalGems').textContent = gems ? `💎 +${gems} gems (${parts.map(p => p[1]).join(', ')})` : 'Get 5 correct notes to earn a gem.';
   $('nqRun').classList.add('hidden'); $('nqResult').classList.remove('hidden');
   $('nqFinal').innerHTML = NQ.score + '<small> notes</small>';
   $('nqFinalTxt').textContent = `${acc}% correct · longest streak ${NQ.best}${NQ.score > prevBest ? ' · 🏆 New best!' : prevBest ? ` · best ${prevBest}` : ''}`;
@@ -3351,6 +3481,7 @@ function earSound() {
 }
 $('earPlay').addEventListener('click', () => {
   if (EAR.done) { EAR.done = false; EAR.q = 0; EAR.score = 0; EAR.cur = null; $('earMsg').textContent = ''; earRender(); }
+  if (EAR.q === 0 && !EAR.cur) EAR.startedAt = Date.now();
   if (!EAR.cur) { const set = EAR_LEVELS[EAR.level]; EAR.cur = { root: 55 + Math.floor(Math.random() * 15), iv: set[Math.floor(Math.random() * set.length)] }; EAR.answered = false; }
   earSound();
 });
@@ -3362,6 +3493,8 @@ $('earOpts').addEventListener('click', e => {
   $('earScore').textContent = EAR.score;
   if (EAR.q >= 9) {
     EAR.done = true; const p = S.settings.ear = S.settings.ear || {}, best = p.best = p.best || {}, k = EAR.level + '-' + EAR.dir;
+    logTool({ tool: 'ear', secs: Math.round((Date.now() - (EAR.startedAt || Date.now())) / 1000), score: EAR.score, level: EAR.level, dir: EAR.dir });
+    awardGems(1 + (EAR.score >= 7 ? 2 : 0) + (EAR.score === 10 ? 3 : 0), `Ear training: ${EAR.score}/10${EAR.score === 10 ? ', perfect!' : ''}`, 'ear');
     if (best[k] == null || EAR.score > best[k]) best[k] = EAR.score; saveSettings();
     $('earMsg').textContent += ` · Finished: ${EAR.score} / 10`; $('earPlay').textContent = '↻ Play again';
   } else $('earNext').classList.remove('hidden');
@@ -3385,7 +3518,7 @@ function mRender() {
 function mSave() { S.settings.metro = { bpm: MT.bpm, beats: MT.beats }; saveSettings(); }
 function mSetBpm(v) { MT.bpm = clamp(Math.round(v), 30, 240); mRender(); mSave(); }
 function mStart() {
-  const c = getCtx(); c.resume && c.resume(); MT.on = true; MT.next = c.currentTime + 0.1; MT.beat = 0;
+  const c = getCtx(); c.resume && c.resume(); MT.on = true; MT.next = c.currentTime + 0.1; MT.beat = 0; MT.started = Date.now();
   MT.timer = setInterval(() => {
     while (MT.next < c.currentTime + 0.12) {
       const i = MT.beat % MT.beats, t = MT.next; metroClick(c, t, i === 0);
@@ -3395,7 +3528,9 @@ function mStart() {
   }, 25);
   mRender();
 }
-function mStop() { MT.on = false; clearInterval(MT.timer); MT.timer = null; [...$('mDots').children].forEach(d => d.classList.remove('on')); mRender(); }
+function mStop() {
+  if (MT.on && MT.started) { const secs = Math.round((Date.now() - MT.started) / 1000); if (secs >= 10) { logTool({ tool: 'metro', secs, bpm: MT.bpm }); if (secs >= 300 && gemsToday('metro').length < 3) awardGems(1, `Metronome: ${fmtMin(secs / 60)} in time`, 'metro'); saveSettings(); } MT.started = 0; }
+  MT.on = false; clearInterval(MT.timer); MT.timer = null; [...$('mDots').children].forEach(d => d.classList.remove('on')); mRender(); }
 $('mStart').addEventListener('click', () => MT.on ? mStop() : mStart());
 $('mSlider').addEventListener('input', e => mSetBpm(+e.target.value));
 document.addEventListener('click', e => { const b = e.target.closest('[data-mb]'); if (b) mSetBpm(MT.bpm + +b.dataset.mb); });
@@ -3480,6 +3615,64 @@ $('tourBack').addEventListener('click', () => { if (tourI > 0) { tourI--; tourSh
 $('tourSkip').addEventListener('click', tourEnd);
 $('tourAgain').addEventListener('click', startTour);
 window.addEventListener('resize', () => { if (!$('tour').classList.contains('hidden')) tourShow(); });
+
+// ================= gems 💎 and tool stats =================
+// Gems reward skill work in the tools (separate from practice credits). Every tool session is logged for stats and the report.
+const TOOL_NAMES = { nq: 'Note Quest', ear: 'Ear training', tuner: 'Tuner', metro: 'Metronome' };
+function gemsList() { return S.settings.gems || []; }
+function gemTotal(from) { return gemsList().filter(g => !from || new Date(g.at).getTime() >= from).reduce((a, g) => a + g.n, 0); }
+function toolLog() { return S.settings.toolLog || []; }
+function logTool(e) { const l = S.settings.toolLog = toolLog(); l.push(Object.assign({ at: new Date().toISOString() }, e)); if (l.length > 2000) l.splice(0, l.length - 2000); }
+function awardGems(n, why, tool) {
+  if (n <= 0) return;
+  const g = S.settings.gems = gemsList(); g.push({ at: new Date().toISOString(), n, why, tool }); if (g.length > 1500) g.splice(0, g.length - 1500);
+  toast(`+${n} 💎 ${why}`); renderGemPill();
+}
+function gemsToday(tool) { const t0 = today0().getTime(); return gemsList().filter(g => g.tool === tool && new Date(g.at).getTime() >= t0); }
+let toastT = null;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.remove('hidden'); t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hidden'), 2800); }
+function renderGemPill() { $('gemCount').textContent = gemTotal(); }
+function renderGems() {
+  renderGemPill();
+  const wk = today0().getTime() - 6 * DAY, d30 = today0().getTime() - 29 * DAY;
+  $('gTotal').innerHTML = gemTotal() + '<small>gems</small>';
+  $('gWeek').textContent = `${gemTotal(wk)} this week · ${gemTotal(d30)} in the last 30 days`;
+  const by = {}, time = {}; Object.keys(TOOL_NAMES).forEach(k => { by[k] = 0; time[k] = 0; });
+  gemsList().forEach(g => { if (by[g.tool] != null) by[g.tool] += g.n; });
+  toolLog().filter(e => new Date(e.at).getTime() >= d30).forEach(e => { if (time[e.tool] != null) time[e.tool] += e.secs || 0; });
+  const mxG = Math.max(1, ...Object.values(by)), mxT = Math.max(1, ...Object.values(time));
+  $('gBy').innerHTML = Object.keys(TOOL_NAMES).map(k => `<div class="bar wide"><span class="nm">${TOOL_NAMES[k]}</span><div class="track"><i style="width:${100 * by[k] / mxG}%;background:#7c4dff"></i></div><span class="num">${by[k]} 💎</span></div>`).join('');
+  $('gTime').innerHTML = Object.keys(TOOL_NAMES).map(k => `<div class="bar wide"><span class="nm">${TOOL_NAMES[k]}</span><div class="track"><i style="width:${100 * time[k] / mxT}%;background:var(--green)"></i></div><span class="num">${fmtMin(time[k] / 60)}</span></div>`).join('');
+  const rec = gemsList().slice(-8).reverse();
+  $('gRecent').innerHTML = rec.length ? rec.map(g => `<div class="row small" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>${esc(g.why)}</span><span><b>+${g.n} 💎</b> <span class="mute">${esc(fmtShort(g.at))}</span></span></div>`).join('') : '<p class="small mute">No gems yet. Play Note Quest or Ear training to earn your first.</p>';
+}
+// Note Quest stats: time, accuracy, speed, chart of recent rounds
+function nqStats() {
+  const r = toolLog().filter(e => e.tool === 'nq' && e.tries > 0);
+  const secs = r.reduce((a, e) => a + e.secs, 0), tries = r.reduce((a, e) => a + e.tries, 0), score = r.reduce((a, e) => a + e.score, 0);
+  const rts = r.filter(e => e.avgMs).map(e => e.avgMs);
+  return { rounds: r.length, secs, acc: tries ? Math.round(100 * score / tries) : null, avgS: rts.length ? rts.reduce((a, b) => a + b, 0) / rts.length / 1000 : null, recent: r.slice(-12), gems: gemsList().filter(g => g.tool === 'nq').reduce((a, g) => a + g.n, 0) };
+}
+function renderNqStats() {
+  const st = nqStats();
+  if (!st.rounds) { $('nqStats').innerHTML = '<p class="small mute">Play a round to see your time, accuracy and speed here.</p>'; return; }
+  const k = [[fmtMin(st.secs / 60), 'Time played'], [st.rounds, 'Rounds'], [st.acc + '%', 'Accuracy'], [st.avgS ? st.avgS.toFixed(1) + ' s' : '–', 'Per note'], [st.gems + ' 💎', 'Gems earned']];
+  let html = `<div class="cats" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr));margin-top:6px">${k.map(([b, s]) => `<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>`;
+  // speed vs accuracy over recent rounds
+  const R = st.recent, W = 520, H = 170, L = 34, Rr = 40, T = 14, B = 26, n = R.length;
+  const npmMax = Math.max(10, ...R.map(e => e.npm || 0)), X = i => L + (n === 1 ? (W - L - Rr) / 2 : i * (W - L - Rr) / (n - 1));
+  const YA = v => T + (1 - v / 100) * (H - T - B), YS = v => T + (1 - v / npmMax) * (H - T - B);
+  let g = '';
+  [0, 50, 100].forEach(v => g += `<line x1="${L}" x2="${W - Rr}" y1="${YA(v)}" y2="${YA(v)}" stroke="var(--line)"/><text x="${L - 6}" y="${YA(v) + 4}" text-anchor="end" font-size="11" fill="var(--green)">${v}%</text>`);
+  [0, npmMax / 2, npmMax].forEach(v => g += `<text x="${W - Rr + 6}" y="${YS(v) + 4}" font-size="11" fill="var(--blue)">${Math.round(v)}</text>`);
+  const path = (f) => R.map((e, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + f(e).toFixed(1)).join('');
+  g += `<path d="${path(e => YA(e.acc))}" fill="none" stroke="var(--green)" stroke-width="2.5"/><path d="${path(e => YS(e.npm || 0))}" fill="none" stroke="var(--blue)" stroke-width="2.5"/>`;
+  R.forEach((e, i) => { g += `<circle cx="${X(i)}" cy="${YA(e.acc)}" r="3.5" fill="var(--green)"><title>${esc(fmtShort(e.at))}: ${e.acc}% accuracy</title></circle><circle cx="${X(i)}" cy="${YS(e.npm || 0)}" r="3.5" fill="var(--blue)"><title>${esc(fmtShort(e.at))}: ${(e.npm || 0).toFixed(1)} notes a minute</title></circle>`; });
+  g += `<text x="${L}" y="${H - 6}" font-size="11" fill="var(--mute)">older</text><text x="${W - Rr}" y="${H - 6}" text-anchor="end" font-size="11" fill="var(--mute)">latest round</text>`;
+  html += `<h3 style="margin-top:16px">Speed vs accuracy, last ${n} round${n === 1 ? '' : 's'}</h3><div class="fig short" style="min-height:0;background:var(--sunk)"><svg viewBox="0 0 ${W} ${H}" style="position:static;width:100%;height:auto;display:block">${g}</svg></div>
+    <div class="legend"><span><i style="background:var(--green)"></i>Accuracy (%)</span><span><i style="background:var(--blue)"></i>Speed (correct notes a minute)</span></div>`;
+  $('nqStats').innerHTML = html;
+}
 
 pickCurrent(); renderAll(); show(route());
 initStore().then(showBackup);
