@@ -71,7 +71,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
 
   <nav aria-label="Sections">
     <a href="#start">Getting started</a><a href="#home">Home</a><a href="#learn">Learn a piece</a><a href="#time">Practice time</a>
-    <a href="#pieces">My pieces</a><a href="#credits">Credits</a><a href="#report">Reports</a><a href="#profile">Profile &amp; backup</a><a href="#tips">Tips</a><a href="#help">Help</a>
+    <a href="#pieces">My pieces</a><a href="#exam">Mock exam</a><a href="#credits">Credits</a><a href="#report">Reports</a><a href="#profile">Settings</a><a href="#tips">Tips</a><a href="#help">Help</a>
   </nav>
 
   <section class="card" id="start">
@@ -106,10 +106,26 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
     <h2><span class="ic t1"><svg><use href="#i-wave"/></svg></span>Learn a piece: record &amp; compare</h2>
     <p>Choose the piece at the top, then follow the three steps.</p>
     <ol class="steps">
-      <li><div><b>Original piece.</b> Press <span class="key">Upload</span> to pick an audio or video file (MP3, M4A, WAV, MP4, MOV, Voice Memos), or <span class="key">● Record</span> to record it, for example your teacher playing. TuneTwin remembers it on this device, so you only add it once.</div></li>
-      <li><div><b>My playing.</b> Press <span class="key">● Record</span> and play, then <span class="key">■ Stop</span>. Or upload a recording you made earlier. Tick <b>Play the original while I record</b> to play along (use headphones).</div></li>
+      <li><div><b>Original piece.</b> Press <span class="key">● Record</span> to record it (for example your teacher playing), <span class="key">⤒ Upload file</span> to pick an audio or video file (MP3, M4A, WAV, MP4, MOV, Voice Memos), or <span class="key">🔗 Video link</span> to paste a YouTube or Vimeo link. TuneTwin remembers the original on this device, so you only add it once.</div></li>
+      <li><div><b>My playing.</b> Press <span class="key">● Record</span> and play, then <span class="key">■ Stop</span>. The button shows how long you’ve been recording. Press <span class="key">▶ Listen</span> to hear yourself. Tick <b>Play the original while I record</b> to play along (use headphones).</div></li>
       <li><div><b>Compare.</b> Choose <b>Whole piece</b> or one section in “This take covers”, then press <span class="key">Compare &amp; save</span>. It takes a few seconds and runs entirely on your device.</div></li>
     </ol>
+    <ul>
+      <li>Started recording by mistake? Press <span class="key">↺ Reset</span> next to the Record button. It throws the recording away so you can start again.</li>
+      <li><span class="key">▶ Listen</span> plays the original or your recording; press <span class="key">■ Stop</span> to stop it.</li>
+    </ul>
+    <h3>🎼 Music notes</h3>
+    <p>While you record, a <b>Live notes</b> staff appears and your notes scroll across it as you play. When you stop, the whole recording is written out as notes. Switch between <b>My playing</b> and <b>Original</b>.</p>
+    <ul>
+      <li>Press <span class="key">▶ Listen</span> and a red line moves through the notes as the music plays. Tap anywhere on the staff to play from that point.</li>
+      <li>After <span class="key">Compare</span>, notes are coloured: <span class="sw" style="background:#4b5bd6"></span>matched, <span class="sw" style="background:#e09b12"></span>close or a timing slip, <span class="sw" style="background:#e5484d"></span>different from the original.</li>
+      <li>Notes sit where you played them in time; the faint line after each note shows how long it lasted. Bar lines are estimated from your tempo.</li>
+      <li>TuneTwin writes out the <b>melody</b>. On piano, each chord shows its strongest note. Single notes, a quiet room and a clear tone give the best result.</li>
+    </ul>
+    <h3>Using a YouTube or Vimeo video</h3>
+    <p>Paste the link and press <span class="key">Add</span>: the video appears in TuneTwin. Turn the volume up and press <span class="key">● Record the video’s sound</span>. The video starts playing, TuneTwin records it through the microphone, and recording stops by itself when the video ends. The recording is saved on your device as the piece’s original, so <span class="key">▶ Listen</span> plays it and you never need the link again. If the video doesn’t start by itself, tap play on it.</p>
+    <p class="mute">Why not download the audio directly? YouTube and Vimeo don’t allow apps to download or extract their audio, and Apple doesn’t allow it in App Store apps either.</p>
+    <p>If the video says it <b>can’t be played here</b>, its owner only allows it on certain websites. Play it on another device, such as a computer or TV, and press <span class="key">● Record</span> while it plays.</p>
     <h3>Reading your result</h3>
     <ul>
       <li><b>Score /100</b>: the overall match (70% notes, 30% timing).</li>
@@ -127,8 +143,10 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
     <ul>
       <li>Choose <b>What are you playing?</b>, then <span class="key">▶ Start</span>. <span class="key">❚❚ Pause</span> for a break, <span class="key">▶ Resume</span> to carry on.</li>
       <li><span class="key">■ Stop &amp; save</span> logs the session. Sessions under a minute aren’t logged. <span class="key">Discard</span> (tap twice) throws it away.</li>
-      <li>The timer keeps going if you leave the app, and picks up when you come back.</li>
-      <li>Forgot to start it? Open <b>Add time I forgot to log</b>, enter minutes and date, and press <span class="key">Add session</span>. These show as <i>manual</i> in your log.</li>
+      <li>When you switch to another app, the timer <b>pauses</b> and carries on when you come back. After a break of more than 30 minutes, or the next day, the time before the break is saved and a fresh session starts. You can turn this off in Settings.</li>
+      <li><b>Logged automatically:</b> whenever you <b>record</b> or <b>listen</b> (Learn a piece, video sound, Hear both, mock exam), that time is added to the piece you’re working on. Recordings you reset don’t count, and having the app open doesn’t count. Sessions close together are merged into one <i>live</i> entry in your log.</li>
+      <li>Only measured time counts (recording, listening or the timer), so practice can’t be added afterwards.</li>
+      <li>Under the timer you can see today’s recording &amp; listening time.</li>
     </ul>
     <p><b>Last 14 days</b> shows a bar per day: dark = assigned pieces, light = other playing, red dashed line = your daily goal. <b>What you played</b> shows time per piece over 30 days. The <b>Practice log</b> lists every session; tap <span class="key">Delete</span> twice to remove a mistake.</p>
   </section>
@@ -140,6 +158,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
       <li><b>Tap a piece card</b> to make it the piece you’re <b>preparing now</b>. Home, the timer and Learn a piece all use it.</li>
       <li>Each card shows the goal (Exam, Concert, Lesson, Competition), target, number of takes, a progress bar with a red target mark, the status and the current score.</li>
       <li><span class="key">+ Add a piece</span> creates a new one; <span class="key">✎ Edit this piece</span> changes the selected one.</li>
+      <li><b>Original recording</b>: when adding or editing a piece, add the music you’re learning from with <span class="key">⤒ Upload file</span>, <span class="key">● Record</span> (then <span class="key">▶ Listen</span> to check it), or <span class="key">🔗 Video link</span>. It’s saved when you press <span class="key">Save piece</span>.</li>
     </ul>
     <h3>Piece settings</h3>
     <ul>
@@ -161,6 +180,17 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
     <div class="tip">Deleting a piece also deletes its takes. Your practice time and credits are kept.</div>
   </section>
 
+  <section class="card" id="exam">
+    <h2><span class="ic t0">🎓</span>Mock exam</h2>
+    <p>Practise the real thing: play your pieces one after another, with no stopping in between. Open it from the <b>Mock exam</b> card on Home, or from My pieces.</p>
+    <ol class="steps">
+      <li><div><b>Choose your pieces</b> by tapping them in the order you’ll play them. The number shows the order. Pick a get-ready countdown (5 or 10 seconds, or none).</div></li>
+      <li><div>Press <span class="key">🎓 Start mock exam</span>. For each piece press <span class="key">▶ Start this piece</span>, wait for the countdown, play, then press <span class="key">■ Finished this piece</span>. <span class="key">↺ Reset</span> restarts the current piece.</div></li>
+      <li><div>After the last piece, TuneTwin scores each one against its saved original and shows your <b>exam result</b>: an overall score, plus score, notes and timing for each piece. Press <span class="key">▶ Listen</span> to hear any piece back.</div></li>
+    </ol>
+    <div class="tip">A piece gets a score only if its original is saved (Learn a piece › Original piece). Each mock exam adds a take to every piece and counts towards your practice time and credits. Past results are listed on the Mock exam screen.</div>
+  </section>
+
   <section class="card" id="credits">
     <h2><span class="ic t4"><svg><use href="#i-star"/></svg></span>Credits &amp; medals</h2>
     <div class="scroll"><table>
@@ -178,16 +208,18 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
     <p>At the bottom of <b>My pieces</b>:</p>
     <ol class="steps">
       <li><div>Type your teacher’s email (or several, separated by commas). It’s remembered for next time.</div></li>
-      <li><div>Choose the period: last 7, 14 or 30 days. The preview shows exactly what will be sent: time practised, credits earned, goals met, and each piece’s score, target and status.</div></li>
+      <li><div>Choose the period: last 7, 14 or 30 days. The preview shows exactly what will be sent: time practised, credits earned, goals met, recording &amp; listening time, each piece’s score, target and status, and a <b>day-by-day</b> list of practice and recording &amp; listening time.</div></li>
       <li><div>Press <span class="key">Open in my email app</span> and press Send in Mail. Or <span class="key">Share…</span> to send it with Messages, WhatsApp or any app, or <span class="key">Copy text</span>.</div></li>
     </ol>
   </section>
 
   <section class="card" id="profile">
-    <h2><span class="ic t0"><svg><use href="#i-user"/></svg></span>Profile, privacy &amp; backup</h2>
+    <h2><span class="ic t0"><svg><use href="#i-user"/></svg></span>Settings, privacy &amp; backup</h2>
     <p>Tap the round button with your initial (top right).</p>
     <ul>
       <li><b>Your details</b>: change your name, email, or whether we may email you for feedback. <span class="key">Remove my details</span> (tap twice) deletes them from TuneTwin’s records.</li>
+      <li><b>Practice timer</b>: choose whether the timer pauses when you switch apps.</li>
+      <li><b>Sample &amp; reset</b>: switch off <b>Show the sample piece</b> to hide “Twinkle Twinkle”. <span class="key">Reset everything</span> (tap twice) deletes all pieces, takes, practice time, credits and saved recordings on the device and starts fresh. Your name and email are kept. Make a backup first if you might want your data back.</li>
       <li><b>Backup</b>: <span class="key">Download backup</span> creates a file you can save to iCloud Drive or Google Drive. <span class="key">Restore backup</span> brings it back, or moves your progress to a new phone. A restore replaces what’s on the device.</li>
     </ul>
     <div class="tip warn"><b>Back up now and then.</b> Your pieces, practice and recordings are stored only on this device. Deleting the app deletes them.</div>
@@ -213,7 +245,7 @@ summary{cursor:pointer;font-weight:700;min-height:28px}
     <details><summary>“Could not read that file”</summary><p>Try an M4A, MP3 or WAV file. Some formats (such as AMR) aren’t supported. Voice Memos files work.</p></details>
     <details><summary>The score seems wrong or very low</summary><p>Check you played the same section and key as the original, and that “This take covers” is set correctly. Background music or talking also confuses the comparison.</p></details>
     <details><summary>My original recording is gone</summary><p>Originals are remembered per device. On a new device, add the file again once.</p></details>
-    <details><summary>I forgot to stop the timer</summary><p>Sessions over 3 hours ask you to confirm. Press <span class="key">Discard</span> and add the real time with <b>Add time I forgot to log</b>.</p></details>
+    <details><summary>I forgot to stop the timer</summary><p>Sessions over 3 hours ask you to confirm. Press <span class="key">Discard</span> to throw that session away. Only time measured by the timer is logged, so practice can’t be added afterwards.</p></details>
     <details><summary>Can I delete a mistake?</summary><p>Yes. Practice sessions and takes each have a <span class="key">Delete</span> button (tap twice to confirm).</p></details>
     <p style="margin-top:16px">Still stuck, or have an idea? Email <a href="mailto:vjain143@gmail.com?subject=TuneTwin%20help">vjain143@gmail.com</a>.</p>
   </section>

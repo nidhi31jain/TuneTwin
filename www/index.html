@@ -220,6 +220,31 @@ padding:calc(env(safe-area-inset-top) + 28px) max(22px,env(safe-area-inset-right
 .welcome .fine{font-size:12px;opacity:.65;text-align:center}
 .welcome .fine a{color:#fff}
 .welcome .notice{color:#ffd1d1}
+.listen:not(:disabled){background:var(--blue-bg);color:var(--blue);border-color:transparent}
+.listen.on{background:var(--blue);color:#fff}
+.rec.on{animation:recpulse 1.2s infinite}@keyframes recpulse{50%{box-shadow:0 0 0 6px rgba(229,72,77,.18)}}
+.video{position:relative;padding-top:56.25%;border-radius:16px;overflow:hidden;background:#000}
+.video iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
+.examcard{width:100%;margin-top:14px;display:flex;align-items:center;gap:14px;text-align:left;justify-content:flex-start;border:0;border-radius:22px;padding:16px 18px;min-height:78px;color:#fff;background:linear-gradient(120deg,#141738,#2a2f8f 60%,#5b5cf0);box-shadow:0 10px 26px rgba(42,47,143,.3)}
+.examcard .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:grid;place-items:center;font-size:24px;flex:none}
+.examcard b{display:block;font-size:17px}.examcard small{display:block;opacity:.8;font-size:13px;font-weight:500}.examcard .chev{margin-left:auto;font-size:28px;opacity:.7}
+.exlist{display:grid;gap:10px;margin-top:6px}
+.exitem{justify-content:flex-start;gap:14px;text-align:left;min-height:62px;border-radius:16px;background:var(--sunk);border:2px solid transparent;font-weight:400;width:100%}
+.exitem b{display:block;font-weight:700}.exitem small{display:block;color:var(--mute);font-size:13px}
+.exitem .exn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;flex:none}
+.exitem.on{border-color:var(--blue);background:var(--blue-bg)}.exitem.on .exn{background:var(--blue);border-color:var(--blue);color:#fff}
+.exstage{text-align:center;padding:32px 20px}
+.exstage h2{font-size:clamp(26px,5vw,36px);margin:6px 0 10px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.exbig{font:800 clamp(64px,16vw,120px)/1 var(--round);font-variant-numeric:tabular-nums;margin:18px 0 10px}
+.exbig.rec{color:var(--red)}
+.seg{display:inline-flex;background:var(--sunk);border-radius:12px;padding:3px;gap:2px}
+.seg button{min-height:34px;border:0;background:transparent;border-radius:9px;font-size:14px;padding:0 12px}
+.seg button.on{background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.staffwrap{position:relative;overflow-x:auto;overflow-y:hidden;background:#fffdf6;border-radius:16px;margin-top:10px;-webkit-overflow-scrolling:touch;border:1px solid var(--line);cursor:pointer}
+@media(prefers-color-scheme:dark){.staffwrap{background:#1a1b22}}
+.staffwrap svg{display:block}
+.playhead{position:absolute;top:0;bottom:0;left:0;width:2px;background:var(--red);pointer-events:none;box-shadow:0 0 0 3px rgba(229,72,77,.18);will-change:transform}
 .hidden{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
 @media(max-width:860px){.grid2,.head,.today,.mailgrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}}
@@ -270,7 +295,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <button class="iconbtn hidden" id="backBtn" aria-label="Back to Home"><svg width="22" height="22"><use href="#i-back"/></svg>Home</button>
     <img class="brandmark" id="brandMark" src="icon-180.png" alt="">
     <div class="ttl" id="appTitle">TuneTwin</div>
-    <button class="avatar" id="avatarBtn" aria-label="Profile">?</button>
+    <button class="avatar" id="avatarBtn" aria-label="Profile and settings">?</button>
   </div>
 </header>
 
@@ -291,6 +316,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <button class="tile t-pieces" data-go="pieces"><span class="ic"><svg><use href="#i-notes"/></svg></span><span><span class="tbig" id="tpBig">0</span><span class="nm" style="display:block">My pieces</span><span class="sub" id="tpSub" style="display:block">Assigned &amp; exam pieces</span></span></button>
     <button class="tile t-credits" data-go="credits"><span class="ic"><svg><use href="#i-star"/></svg></span><span><span class="tbig" id="tcBig">0</span><span class="nm" style="display:block">Credits</span><span class="sub" id="tcSub" style="display:block">0 h played</span></span></button>
   </div>
+  <button class="examcard" data-go="exam"><span class="ic">🎓</span><span><b>Mock exam</b><small>Play your pieces one after another, like the real thing</small></span><span class="chev">›</span></button>
 </section>
 
 <!-- ===================== LEARN (record & compare) ===================== -->
@@ -303,20 +329,26 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
         <span class="n">1</span><h3>Original piece</h3>
         <div class="fname" id="refName">No file yet</div>
         <div class="row" style="margin-top:10px">
-          <label class="btn">Upload<input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
           <button id="recRefBtn" class="rec" data-target="ref">● Record</button>
-          <button id="refPlay" disabled>▶ Play</button>
+          <button id="refPlay" class="listen" disabled>▶ Listen</button>
+          <button class="hidden" data-reset="ref">↺ Reset</button>
         </div>
-        <p class="small mute" style="margin:8px 0 0">Your teacher playing it, or a recording you like</p>
+        <div class="row" style="margin-top:8px">
+          <label class="btn">⤒ Upload file<input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+          <button id="refLinkBtn">🔗 Video link</button>
+        </div>
+        <div class="row hidden" id="linkBox" style="margin-top:8px"><input type="text" id="linkIn" placeholder="YouTube or Vimeo link" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" style="flex:1 1 12em"><button id="linkAdd" class="primary">Add</button></div>
+        <p class="small mute" style="margin:8px 0 0">Your teacher playing it, a recording, or a YouTube / Vimeo video</p>
       </div>
       <div class="step">
         <span class="n">2</span><h3>My playing</h3>
         <div class="fname" id="userName">No file yet</div>
         <div class="row" style="margin-top:10px">
-          <label class="btn">Upload<input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
           <button id="recBtn" class="rec" data-target="user">● Record</button>
-          <button id="userPlay" disabled>▶ Play</button>
+          <button id="userPlay" class="listen" disabled>▶ Listen</button>
+          <button class="hidden" data-reset="user">↺ Reset</button>
         </div>
+        <div class="row" style="margin-top:8px"><label class="btn">⤒ Upload file<input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label></div>
         <label class="chk"><input type="checkbox" id="playAlong"> Play the original while I record</label>
       </div>
       <div class="step">
@@ -328,7 +360,24 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
         </div>
       </div>
     </div>
+    <div class="hidden" id="videoBox" style="margin-top:16px">
+      <div class="video"><iframe id="videoFrame" title="Original video" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <div class="row" style="margin-top:10px"><button class="rec" id="recFromVideo">● Record the video’s sound</button><a class="btn" id="videoOpen" target="_blank" rel="noopener">Open in YouTube</a><button class="link" id="videoRemove">Remove link</button></div>
+      <p class="small mute" style="margin-top:8px">Press <b>Record the video’s sound</b> with the volume up. The video starts, TuneTwin records it through the microphone, and recording stops by itself when the video ends. It’s then saved on this device as your original: press <b>▶ Listen</b> to hear it. (YouTube and Vimeo don’t allow apps to download their audio.)</p>
+      <p class="small mute">If the video says it <b>can’t be played here</b>, its owner only allows it on certain websites. Play it on another device, such as a computer or TV, and press <b>● Record</b> above while it plays.</p>
+    </div>
     <div class="notice" id="status" role="status"></div>
+  </div>
+
+  <div class="panel hidden" id="notesPanel" style="margin-top:16px">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0" id="nvTitle">🎼 Music notes</h2>
+      <div class="seg" id="nvSeg" role="tablist" aria-label="Which recording"><button data-nv="user" role="tab">My playing</button><button data-nv="ref" role="tab">Original</button></div>
+    </div>
+    <p class="small mute" id="nvInfo" style="margin:8px 0 0"></p>
+    <div class="staffwrap" id="staffWrap" aria-label="Music notes. Tap to play from a point."><svg id="staffSvg" role="img" aria-label="Notes on a staff"></svg><div class="playhead hidden" id="playhead"></div></div>
+    <div class="row" id="nvCtrl" style="margin-top:10px"><button class="listen" id="nvPlay">▶ Listen</button><span class="small mute">Tap anywhere on the notes to play from there.</span></div>
+    <div class="legend hidden" id="nvLegend"><span><i style="background:var(--blue)"></i>Matched</span><span><i style="background:var(--amber)"></i>Close or timing slip</span><span><i style="background:var(--red)"></i>Different from the original</span></div>
   </div>
 
   <div class="panel hidden" id="results" style="margin-top:16px">
@@ -371,15 +420,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <button id="tDiscard" class="hidden">Discard</button>
     </div>
     <div class="notice" id="tNote"></div>
-    <details style="margin-top:6px">
-      <summary class="small" style="cursor:pointer;min-height:32px;font-weight:600">Add time I forgot to log</summary>
-      <div class="row" style="margin-top:8px;align-items:end">
-        <label class="f" style="width:7em">Minutes<input type="number" id="mMin" min="1" max="300" value="20"></label>
-        <label class="f" style="width:11em">Date<input type="date" id="mDate"></label>
-        <button id="mAdd">Add session</button>
-      </div>
-      <p class="small mute" style="margin-top:6px">Uses the piece chosen above. Manual sessions are marked in your log.</p>
-    </details>
+    <p class="small mute" id="appToday" style="margin:4px 0 0"></p>
   </div>
   <div class="grid2 sec">
     <div class="panel">
@@ -399,7 +440,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <section class="screen hidden" data-screen="pieces">
   <p class="lead">All the pieces you’re learning. Tap one to make it the piece you’re <b>preparing now</b>: the timer and Learn screen use it.</p>
   <div class="plist" id="pieces" role="list"></div>
-  <div class="row" style="margin-top:12px"><button id="newPiece" class="primary hidden">+ New piece</button><button id="editPiece">✎ Edit this piece</button></div>
+  <div class="row" style="margin-top:12px"><button id="newPiece" class="primary hidden">+ New piece</button><button id="editPiece">✎ Edit this piece</button><button data-go="exam">🎓 Mock exam</button></div>
 
   <div class="panel sec" id="report">
     <div class="head">
@@ -481,6 +522,46 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   </div>
 </section>
 
+<!-- ===================== MOCK EXAM ===================== -->
+<section class="screen hidden" data-screen="exam">
+  <div id="exSetup">
+    <p class="lead">Play your pieces one after another, like the real exam. Each piece is recorded once, then TuneTwin scores them all at the end.</p>
+    <div class="panel">
+      <h2>Choose your pieces</h2>
+      <p class="small mute">Tap them in the order you’ll play them. Pieces with a saved original get a score.</p>
+      <div id="exList" class="exlist"></div>
+      <label class="f" style="margin-top:14px;max-width:16em">Get-ready countdown<select id="exCount"><option value="0">None</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option></select></label>
+      <div class="row" style="margin-top:16px"><button class="go" id="exStart" disabled>🎓 Start mock exam</button></div>
+      <div class="notice" id="exNote"></div>
+    </div>
+    <div class="panel sec"><h2>Past mock exams</h2><div id="exPast"></div></div>
+  </div>
+  <div id="exRun" class="hidden">
+    <div class="panel exstage">
+      <div class="kicker" id="exProg">Piece 1 of 3</div>
+      <h2 id="exTitle"></h2>
+      <div class="exbig" id="exBig">Ready?</div>
+      <div class="small mute" id="exHint"></div>
+      <div class="staffwrap hidden" id="exWrap" style="margin-top:16px;text-align:left"><svg id="exSvg" role="img" aria-label="Live notes"></svg></div>
+      <div class="row" style="justify-content:center;margin-top:20px">
+        <button class="go" id="exGo">▶ Start this piece</button>
+        <button class="primary hidden" id="exDone">■ Finished this piece</button>
+        <button class="hidden" id="exRedo">↺ Reset</button>
+        <button class="link" id="exQuit">End exam</button>
+      </div>
+    </div>
+  </div>
+  <div id="exResult" class="hidden">
+    <div class="panel">
+      <div class="kicker">Mock exam result</div>
+      <div class="big" id="exScore" style="margin-top:8px">–</div>
+      <div id="exVerdict" style="font-weight:600;margin-top:4px"></div>
+      <div id="exTable" style="margin-top:16px"></div>
+      <div class="row" style="margin-top:16px"><button class="primary" id="exAgain">New mock exam</button><button data-go="pieces">See my pieces</button></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===================== PROFILE ===================== -->
 <section class="screen hidden" data-screen="profile">
   <div class="panel">
@@ -493,6 +574,18 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div class="row"><button class="primary" id="pSave">Save</button><button class="danger" id="pRemove">Remove my details</button></div>
       <div class="notice" id="pNote"></div>
     </div>
+  </div>
+  <div class="panel sec">
+    <h2>Practice timer</h2>
+    <label class="chk"><input type="checkbox" id="sPause"> <span>Pause the timer when I switch to another app, and carry on when I come back</span></label>
+    <p class="small mute">TuneTwin logs practice by itself while you <b>record</b> or <b>listen</b>, for the piece you’re working on. Keeping the app open doesn’t count. You can also use the timer on the Practice screen for practice without recording.</p>
+  </div>
+  <div class="panel sec">
+    <h2>Sample &amp; reset</h2>
+    <label class="chk"><input type="checkbox" id="sSample"> <span>Show the sample piece (Twinkle Twinkle) while I have no pieces of my own</span></label>
+    <div class="row" style="margin-top:6px"><button class="danger" id="sReset">Reset everything</button></div>
+    <p class="small mute" style="margin-top:8px">Deletes every piece, take, practice session, credit and saved recording on this device and starts fresh. Your name and email are kept. Download a backup first if you might want it back.</p>
+    <div class="notice" id="sNote"></div>
   </div>
   <div class="panel sec">
     <h2>Backup</h2>
@@ -521,6 +614,18 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <label class="f">Target date<input type="date" id="edDate"></label>
     </div>
     <label class="chk"><input type="checkbox" id="edAssigned" checked> <span><b style="color:var(--ink)">Assigned</b> by my teacher. Practising it earns 1 credit per 10 minutes.</span></label>
+    <div>
+      <h3>Original recording</h3>
+      <p class="small mute">The music you’re learning from: upload it, record it, or add a YouTube / Vimeo link. You can change it later on the Learn screen.</p>
+      <div class="row">
+        <label class="btn">⤒ Upload file<input type="file" id="edRefFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+        <button class="rec" id="edRec">● Record</button>
+        <button class="listen" id="edListen" disabled>▶ Listen</button>
+        <button id="edLink">🔗 Video link</button>
+      </div>
+      <div class="row hidden" id="edLinkBox" style="margin-top:8px"><input type="text" id="edLinkIn" placeholder="Paste a YouTube or Vimeo link" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" style="flex:1 1 12em"></div>
+      <div class="small mute" id="edRefName" style="margin-top:6px"></div>
+    </div>
     <div>
       <h3>Sections</h3>
       <p class="small mute">Times are positions in the original recording (m:ss). Leave empty to score the piece as a whole.</p>
@@ -852,7 +957,7 @@ const saveSettings = () => writeDoc('settings', S.settings);
 async function deletePiece(pid) { S.pieces = S.pieces.filter(p => p.id !== pid); delete S.takes[pid]; await removeDoc('p-' + pid); await removeDoc('t-' + pid); }
 function useLocal(why) { S.mode = 'local'; lsLoad(); note(why); afterLoad(); }
 let loadedOnce = false;
-function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); syncSignup(); } }
+function afterLoad() { pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); syncSignup(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
 async function initStore() {
   if (NATIVE && FS) {
     S.mode = 'local';
@@ -905,10 +1010,10 @@ const SAMPLE = (() => {
   return { p, takes, sessions };
 })();
 const realSessions = () => Object.values(S.logs).flat();
-const isSample = () => !S.pieces.length && !realSessions().length && !(S.settings.timer);
+const isSample = () => !S.settings.hideSample && !S.pieces.length && !realSessions().length && !(S.settings.timer);
 const allSessions = () => (isSample() ? SAMPLE.sessions : realSessions()).slice().sort((a, b) => a.at.localeCompare(b.at));
 const instSessions = () => allSessions().filter(s => S.inst === 'all' || s.instrument === S.inst);
-const instPieces = () => (S.pieces.length ? S.pieces : [SAMPLE.p]).filter(p => S.inst === 'all' || p.instrument === S.inst);
+const instPieces = () => (S.pieces.length || S.settings.hideSample ? S.pieces : [SAMPLE.p]).filter(p => S.inst === 'all' || p.instrument === S.inst);
 function pickCurrent() { const list = instPieces(); if (!list.some(p => p.id === S.cur)) S.cur = list.length ? list[list.length - 1].id : null; }
 const findPiece = id => id === 'sample' ? SAMPLE.p : S.pieces.find(p => p.id === id);
 const curPiece = () => S.cur ? findPiece(S.cur) : null;
@@ -980,12 +1085,24 @@ function tickTimer() {
   $('tEarn').innerHTML = t ? `${esc(rate)} · <b>${after - before} credit${after - before === 1 ? '' : 's'}</b> earned so far` : esc(rate);
 }
 $('tPiece').addEventListener('change', syncTimerUI);
-$('tStart').addEventListener('click', async () => {
+async function startTimer(auto) {
   const t = T(); stopArmed = false;
-  if (t) { t.running = true; t.startedAt = Date.now(); }
-  else { const tg = timerTarget(); S.settings.timer = Object.assign(tg, { running: true, startedAt: Date.now(), accMs: 0, began: new Date().toISOString() }); }
+  if (t) { t.running = true; t.startedAt = Date.now(); delete t.autoPaused; }
+  else { const tg = timerTarget(); S.settings.timer = Object.assign(tg, { running: true, startedAt: Date.now(), accMs: 0, began: new Date().toISOString(), auto: !!auto }); }
   $('tNote').textContent = ''; syncTimerUI(); renderSample(); await saveSettings();
-});
+}
+$('tStart').addEventListener('click', () => startTimer(false));
+// Logs the running timer as a session. Returns minutes logged (0 if under a minute).
+async function logTimer() {
+  const t = T(); if (!t) return 0;
+  const mins = Math.round(elapsedMs() / 6000) / 10;
+  S.settings.timer = null;
+  if (mins < 1) { await saveSettings(); syncTimerUI(); return 0; }
+  const s = { id: uid(), at: t.began || new Date(Date.now() - mins * 60000).toISOString(), mins, pieceId: t.pieceId, label: t.label, instrument: t.instrument, assigned: !!t.assigned };
+  if (t.auto) s.auto = true;
+  await addSession(s); await saveSettings(); syncTimerUI(); renderAll();
+  return mins;
+}
 $('tPause').addEventListener('click', async () => { const t = T(); if (!t) return; t.accMs = elapsedMs(); t.running = false; syncTimerUI(); await saveSettings(); });
 $('tDiscard').addEventListener('click', async () => {
   const b = $('tDiscard'); if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to discard'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Discard'; }, 3000); return; }
@@ -994,31 +1111,20 @@ $('tDiscard').addEventListener('click', async () => {
 $('tStop').addEventListener('click', async () => {
   const t = T(); if (!t) return;
   const mins = Math.round(elapsedMs() / 6000) / 10;
-  if (mins > 180 && !stopArmed) { stopArmed = true; $('tNote').textContent = `That’s ${fmtMin(mins)}. If you forgot to stop the timer, press Discard and add the real time below. Otherwise press Stop & save again.`; return; }
+  if (mins > 180 && !stopArmed) { stopArmed = true; $('tNote').textContent = `That’s ${fmtMin(mins)}. If you forgot to stop the timer, press Discard. Otherwise press Stop & save again.`; return; }
   stopArmed = false;
-  if (mins < 1) { S.settings.timer = null; syncTimerUI(); $('tNote').textContent = 'Less than a minute, so nothing was logged.'; await saveSettings(); return; }
   const before = creditCalc(realSessions().filter(x => x.instrument === t.instrument)).total;
-  const s = { id: uid(), at: t.began || new Date(Date.now() - mins * 60000).toISOString(), mins, pieceId: t.pieceId, label: t.label, instrument: t.instrument, assigned: !!t.assigned };
-  await addSession(s);
-  S.settings.timer = null; await saveSettings();
+  const logged = await logTimer();
+  if (!logged) { $('tNote').textContent = 'Less than a minute, so nothing was logged.'; return; }
   const got = creditCalc(realSessions().filter(x => x.instrument === t.instrument)).total - before;
-  syncTimerUI(); renderAll();
-  $('tNote').textContent = `Saved ${fmtMin(mins)} on ${s.label}. You earned ${got} credit${got === 1 ? '' : 's'}.`;
+  $('tNote').textContent = `Saved ${fmtMin(logged)} on ${t.label}. You earned ${got} credit${got === 1 ? '' : 's'}.`;
 });
 async function addSession(s) {
   const month = isoDay(s.at).slice(0, 7);
   S.logs[month] = (S.logs[month] || []).concat(s);
   await saveLog(month);
 }
-$('mDate').value = isoDay(Date.now());
-$('mAdd').addEventListener('click', async () => {
-  const m = clamp(parseFloat($('mMin').value) || 0, 0, 300), d = parseDay($('mDate').value);
-  if (m < 1 || !d) { $('tNote').textContent = 'Enter minutes and a date.'; return; }
-  if (d > today0()) { $('tNote').textContent = 'That date is in the future.'; return; }
-  const tg = timerTarget(); if (isoDay(d) === isoDay(Date.now())) d.setTime(Date.now() - m * 60000); else d.setHours(18, 0, 0, 0);
-  await addSession(Object.assign(tg, { id: uid(), at: d.toISOString(), mins: m, manual: true }));
-  $('tNote').textContent = `Added ${fmtMin(m)} on ${tg.label} for ${fmtShort(d)}.`; renderAll();
-});
+
 $('goalIn').addEventListener('change', async () => { S.settings.dailyGoal = clamp(parseInt($('goalIn').value) || 20, 5, 240); renderCredits(); renderDays(); await saveSettings(); });
 
 // ================= render: credits, days, played =================
@@ -1069,7 +1175,7 @@ function renderPlayed() {
 function renderSessions() {
   const ss = instSessions().slice().reverse(), sample = isSample();
   if (!ss.length) { $('sessions').innerHTML = '<p class="small mute">No practice sessions yet.</p>'; return; }
-  $('sessions').innerHTML = `<table class="stack"><thead><tr><th>When</th><th>What</th><th class="n">Time</th><th class="n">Type</th><th></th></tr></thead><tbody>${ss.slice(0, 30).map(s => `<tr><td>${esc(fmtShort(s.at))}</td><td>${esc(s.pieceId ? (findPiece(s.pieceId) || { title: s.label }).title : s.label)}${S.inst === 'all' ? ' · ' + esc(instLabel(s.instrument)) : ''}${s.manual ? ' <span class="chip">manual</span>' : ''}</td><td class="n">${esc(fmtMin(s.mins))}</td><td class="n">${s.assigned ? '★ Assigned' : 'Other'}</td><td class="n">${sample ? '' : `<button data-sdel="${esc(s.id)}">Delete</button>`}</td></tr>`).join('')}</tbody></table>`;
+  $('sessions').innerHTML = `<table class="stack"><thead><tr><th>When</th><th>What</th><th class="n">Time</th><th class="n">Type</th><th></th></tr></thead><tbody>${ss.slice(0, 30).map(s => `<tr><td>${esc(fmtShort(s.at))}</td><td>${esc(s.pieceId ? (findPiece(s.pieceId) || { title: s.label }).title : s.label)}${S.inst === 'all' ? ' · ' + esc(instLabel(s.instrument)) : ''}${s.manual ? ' <span class="chip">manual</span>' : ''}${s.live ? ' <span class="chip star">live</span>' : ''}${s.exam ? ' <span class="chip goal">mock exam</span>' : ''}</td><td class="n">${esc(fmtMin(s.mins))}</td><td class="n">${s.assigned ? '★ Assigned' : 'Other'}</td><td class="n">${sample ? '' : `<button data-sdel="${esc(s.id)}">Delete</button>`}</td></tr>`).join('')}</tbody></table>`;
 }
 $('sessions').addEventListener('click', async e => {
   const b = e.target.closest('[data-sdel]'); if (!b) return;
@@ -1219,7 +1325,7 @@ function renderScope() {
 function renderSample() { $('sampleNote').classList.toggle('hidden', !isSample() && S.cur !== 'sample'); }
 function renderAll() {
   renderInsts(); renderPieces(); renderReport(); renderScope(); renderTimerOptions(); renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMail(); renderSample();
-  renderLearnPicker(); renderMilestones(); renderHome(); renderProfile();
+  renderLearnPicker(); renderMilestones(); renderHome(); renderProfile(); renderSettings(); if (screen === 'learn') renderVideo(); if (screen === 'exam' && !EX.running) renderExamSetup();
   $('demo').classList.toggle('hidden', S.cur !== 'sample');
   $('compare').textContent = S.cur === 'sample' ? 'Compare (sample)' : 'Compare & save';
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
@@ -1239,7 +1345,10 @@ function reportData(days) {
     const secs = secList(p).map(s => { const h = tk.filter(t => t.sec && t.sec[s.id]).map(t => t.sec[s.id].score); return h.length ? `${s.name} ${Math.round(h[h.length - 1])}` : `${s.name} –`; });
     return { p, est: est.length ? Math.round(est[est.length - 1].score) : null, st, pm, secs, takesIn: tk.filter(t => new Date(t.at).getTime() >= from).length };
   });
-  return { days, from, now, mins, am, fm: mins - am, dcount: dset.size, goal, goalDays, earned: creditsBetween(ss, from, Infinity), total: creditCalc(ss).total, pieces };
+  const act = S.settings.activity || {}, dmAll = dayMinutes(inP), daily = [];
+  for (let i = 0; i < days; i++) { const t = from + i * DAY, k = isoDay(t), x = dmAll[k] || { a: 0, f: 0 }; daily.push({ t, practice: x.a + x.f, app: act[k] || 0 }); }
+  const appMins = daily.reduce((a, x) => a + x.app, 0);
+  return { days, from, now, mins, am, fm: mins - am, dcount: dset.size, goal, goalDays, earned: creditsBetween(ss, from, Infinity), total: creditCalc(ss).total, pieces, daily, appMins };
 }
 function reportText(d) {
   const inst = S.inst === 'all' ? 'Music' : instLabel(S.inst);
@@ -1248,12 +1357,14 @@ function reportText(d) {
     `Time practised: ${fmtMin(d.mins)} on ${d.dcount} of ${d.days} days`,
     `  Assigned pieces: ${fmtMin(d.am)} · Other playing: ${fmtMin(d.fm)}`,
     `Daily goal (${d.goal} min) met on ${d.goalDays} day${d.goalDays === 1 ? '' : 's'}`,
-    `Credits earned: ${d.earned} (total so far: ${d.total})`, '', 'Pieces:'];
+    `Credits earned: ${d.earned} (total so far: ${d.total})`, `Recording & listening: ${fmtMin(d.appMins)}`, '', 'Pieces:'];
   d.pieces.forEach(x => {
     lines.push(`• ${x.p.title}${x.p.assigned ? ' (assigned)' : ''}: score ${x.est == null ? '–' : x.est} / target ${x.p.targetScore || 85}${x.p.targetDate ? ' by ' + fmtDate(parseDay(x.p.targetDate)) : ''} · ${x.st.label}`);
     lines.push(`  ${fmtMin(x.pm)} practised · ${x.takesIn} take${x.takesIn === 1 ? '' : 's'} recorded · Sections: ${x.secs.join(', ')}`);
   });
   if (!d.pieces.length) lines.push('• No pieces set up yet.');
+  const active = d.daily.filter(x => x.practice || x.app);
+  if (active.length) { lines.push('', 'Day by day (practised · recording & listening):'); active.forEach(x => lines.push(`  ${new Date(x.t).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' })}: ${fmtMin(x.practice)} · ${fmtMin(x.app)}`)); }
   lines.push('', 'Sent from TuneTwin.');
   return { subject, body: lines.join('\n') };
 }
@@ -1265,10 +1376,12 @@ function reportHtml(d) {
 <tr><td style="${td}">Time practised</td><td style="${td};text-align:right"><b>${esc(fmtMin(d.mins))}</b> on ${d.dcount} of ${d.days} days</td></tr>
 <tr><td style="${td}">Assigned pieces / other</td><td style="${td};text-align:right">${esc(fmtMin(d.am))} / ${esc(fmtMin(d.fm))}</td></tr>
 <tr><td style="${td}">Daily goal (${d.goal} min) met</td><td style="${td};text-align:right">${d.goalDays} day${d.goalDays === 1 ? '' : 's'}</td></tr>
-<tr><td style="${td}">Credits earned</td><td style="${td};text-align:right"><b>${d.earned}</b> (total ${d.total})</td></tr></table>
+<tr><td style="${td}">Credits earned</td><td style="${td};text-align:right"><b>${d.earned}</b> (total ${d.total})</td></tr>
+<tr><td style="${td}">Recording &amp; listening</td><td style="${td};text-align:right">${esc(fmtMin(d.appMins))}</td></tr></table>
 <h3 style="margin:0 0 8px">Pieces</h3>
 <table style="border-collapse:collapse;width:100%"><tr style="background:#f4f6fb"><th style="${td};text-align:left">Piece</th><th style="${td};text-align:right">Score / target</th><th style="${td};text-align:left">Status</th><th style="${td};text-align:right">Time</th></tr>
 ${d.pieces.map(x => `<tr><td style="${td}">${x.p.assigned ? '★ ' : ''}${esc(x.p.title)}<div style="color:#5d6273;font-size:12px">${esc(x.secs.join(' · '))}</div></td><td style="${td};text-align:right">${x.est == null ? '–' : x.est} / ${x.p.targetScore || 85}${x.p.targetDate ? '<div style="color:#5d6273;font-size:12px">by ' + esc(fmtShort(parseDay(x.p.targetDate))) + '</div>' : ''}</td><td style="${td}">${esc(x.st.label)}</td><td style="${td};text-align:right">${esc(fmtMin(x.pm))}</td></tr>`).join('')}</table>
+${d.daily.some(x => x.practice || x.app) ? `<h3 style="margin:18px 0 8px">Day by day</h3><table style="border-collapse:collapse;width:100%"><tr style="background:#f4f6fb"><th style="${td};text-align:left">Day</th><th style="${td};text-align:right">Practised</th><th style="${td};text-align:right">Recording &amp; listening</th></tr>${d.daily.filter(x => x.practice || x.app).map(x => `<tr><td style="${td}">${esc(new Date(x.t).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' }))}</td><td style="${td};text-align:right">${esc(fmtMin(x.practice))}</td><td style="${td};text-align:right">${esc(fmtMin(x.app))}</td></tr>`).join('')}</table>` : ''}
 <p style="color:#5d6273;font-size:12px;margin-top:16px">Sent from TuneTwin.</p></div>`;
 }
 let mailTimer = null;
@@ -1355,9 +1468,10 @@ function openEditor(p) {
   $('secRows').innerHTML = (p ? p.sections || [] : []).map(secRowHtml).join('');
   $('splitLen').value = p && p.refDur ? fmt(p.refDur) : '';
   $('edDelete').classList.toggle('hidden', !p); $('edDelete').textContent = 'Delete piece'; $('edNote').textContent = '';
+  edResetOriginal(p);
   $('editorBand').classList.remove('hidden'); setTimeout(() => $('edName').focus(), 50);
 }
-function closeEditor() { $('editorBand').classList.add('hidden'); editing = null; }
+function closeEditor() { edStopRec(true); stopPlay(); $('editorBand').classList.add('hidden'); editing = null; }
 $('newPiece').addEventListener('click', () => openEditor(null));
 $('editPiece').addEventListener('click', () => { const p = curPiece(); if (p && !p.sample) openEditor(p); });
 $('edCancel').addEventListener('click', closeEditor);
@@ -1378,12 +1492,64 @@ $('edSave').addEventListener('click', async () => {
     secs.push({ id: r.dataset.id, name, start: s, end: e });
   }
   secs.sort((a, b) => a.start - b.start);
+  const linkTxt = $('edLinkIn').value.trim(), vid = linkTxt ? parseVideo(linkTxt) : null;
+  if (linkTxt && !vid) { $('edNote').textContent = 'That video link isn’t a YouTube or Vimeo link.'; return; }
+  if (edRecObj) { $('edNote').textContent = 'Stop the recording first.'; return; }
   const isNew = !editing, p = editing || { id: uid(), created: new Date().toISOString(), refName: '', refDur: null };
   Object.assign(p, { title, instrument: $('edInst').value, assigned: $('edAssigned').checked, goal: $('edGoal').value, targetScore: clamp(parseInt($('edTarget').value) || 85, 40, 100), targetDate: $('edDate').value || '', sections: secs });
   if (S.inst !== 'all') S.inst = p.instrument;
+  if (vid) p.refLink = vid.url; else if (!$('edLinkBox').classList.contains('hidden')) delete p.refLink;
+  const newRef = edRef;
+  if (newRef) { p.refName = newRef.name; p.refDur = null; await idb.put('ref-' + p.id, { name: newRef.name, blob: newRef.blob }); }
   S.cur = p.id; closeEditor(); await savePiece(p); renderAll();
-  if (isNew) { resetBench(); status2('Piece saved. Load its reference track to record your first take.'); }
+  if (isNew || newRef) { resetBench(); loadCachedRef(); }
+  status2(newRef ? 'Piece saved with its original. Record your playing to compare.' : vid ? 'Piece saved. Use “Record the video’s sound” on the Learn screen to save the original.' : isNew ? 'Piece saved. Add its original on the Learn screen to record your first take.' : '');
 });
+// ---- original recording inside the piece editor: upload, record, or video link ----
+let edRef = null, edRecObj = null, edStream = null, edClock = null, edCancel = false;
+function edResetOriginal(p) {
+  edStopRec(true); edRef = null; $('edRefFile').value = '';
+  $('edLinkIn').value = p && p.refLink ? p.refLink : ''; $('edLinkBox').classList.toggle('hidden', !(p && p.refLink));
+  $('edListen').disabled = true; setListen($('edListen'), false);
+  $('edRefName').textContent = p && p.refName ? 'Current original: ' + p.refName : (p && p.refLink ? 'Video link saved.' : 'No original yet.');
+}
+function edSetRef(blob, name) { edRef = { blob, name }; $('edRefName').textContent = 'New original: ' + name + ' (saved when you press Save piece)'; $('edListen').disabled = false; }
+$('edRefFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) edSetRef(f, f.name); e.target.value = ''; });
+function edStopRec(cancel) {
+  if (!edRecObj) return;
+  edCancel = !!cancel; try { edRecObj.stop(); } catch (e) {}
+}
+$('edRec').addEventListener('click', async () => {
+  if (edRecObj) { edStopRec(false); return; }
+  stopPlay(); setListen($('edListen'), false);
+  try {
+    edStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+    const chunks = []; edRecObj = new MediaRecorder(edStream);
+    edRecObj.ondataavailable = e => e.data.size && chunks.push(e.data);
+    edRecObj.onstop = () => {
+      clearInterval(edClock); edClock = null; edStream.getTracks().forEach(t => t.stop()); edStream = null; edRecObj = null;
+      $('edRec').textContent = '● Record'; $('edRec').classList.remove('on');
+      if (edCancel) { edCancel = false; return; }
+      const stamp = new Date().toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+      edSetRef(new Blob(chunks, { type: chunks[0] ? chunks[0].type : 'audio/mp4' }), 'Recorded original ' + stamp);
+    };
+    edRecObj.start(); $('edRec').classList.add('on');
+    const t0 = Date.now(), tk = () => { $('edRec').textContent = '■ Stop · ' + fmtClock((Date.now() - t0) / 1000); };
+    tk(); edClock = setInterval(tk, 500);
+  } catch (e) { $('edNote').textContent = 'The microphone is blocked. Allow it in Settings › TuneTwin › Microphone.'; }
+});
+let edBuf = null, edBufFor = null;
+$('edListen').addEventListener('click', async () => {
+  const b = $('edListen');
+  if (b.classList.contains('on')) { stopPlay(); setListen(b, false); return; }
+  if (!edRef) return;
+  try {
+    if (edBufFor !== edRef) { edBuf = await decode(await edRef.blob.arrayBuffer()); edBufFor = edRef; }
+    setListen(b, true); await playBuf(edBuf); setListen(b, false);
+  } catch (e) { setListen(b, false); $('edNote').textContent = 'Could not play that file. Try an .m4a, .mp3 or .wav file.'; }
+});
+$('edLink').addEventListener('click', () => { $('edLinkBox').classList.toggle('hidden'); if (!$('edLinkBox').classList.contains('hidden')) $('edLinkIn').focus(); });
+
 $('edDelete').addEventListener('click', async () => {
   if (!editing) return;
   if (!delArmed) { delArmed = true; $('edDelete').textContent = 'Tap again to delete this piece and its takes'; return; }
@@ -1394,7 +1560,7 @@ $('edDelete').addEventListener('click', async () => {
 let ctx = null;
 const getCtx = () => { if (!ctx) { const AC = window.AudioContext || window.webkitAudioContext; ctx = new AC(); } return ctx; };
 const tracks = { ref: null, user: null };
-let result = null, playing = null;
+let result = null, playing = null, playInfo = null;
 function status2(msg, err) { const s = $('status'); s.textContent = msg; s.className = 'notice' + (err ? ' err' : ''); }
 const tick = () => new Promise(r => setTimeout(r, 30));
 function toMono(buf) {
@@ -1416,11 +1582,11 @@ async function loadTrack(which, blob, name, fromCache) {
     status2('Reading ' + name + '…'); await tick();
     const buf = await decode(await blob.arrayBuffer());
     if (buf.duration > 360) { status2('That file is longer than 6 minutes. Trim it to the part you are practising.', true); return; }
-    tracks[which] = { name, buf, x: toMono(buf) };
+    tracks[which] = { name, buf, x: toMono(buf) }; NV.which = which; renderNotes();
     $(which + 'Name').textContent = name + ' · ' + fmt(buf.duration) + (fromCache ? ' · remembered on this device' : '');
-    $(which + 'Play').disabled = false;
+    $(which + 'Play').disabled = false; setListen($(which + 'Play'), false);
     if (which === 'ref') { const p = curPiece(); if (p && !p.sample) { if (!fromCache) idb.put('ref-' + p.id, { name, blob }); if (p.refName !== name || Math.abs((p.refDur || 0) - buf.duration) > 0.5) { p.refName = name; p.refDur = Math.round(buf.duration * 10) / 10; savePiece(p); } } }
-    status2(tracks.ref && tracks.user ? 'Both tracks ready. Choose what you played and press Compare.' : which === 'ref' ? 'Reference ready. Now add your take.' : 'Take ready. Now add the reference.');
+    status2(tracks.ref && tracks.user ? 'Both ready. Press ▶ Listen to hear them, then Compare.' : which === 'ref' ? 'Original ready. Press ▶ Listen to hear it, then record your playing.' : 'Your playing is ready. Press ▶ Listen to hear it. Now add the original.');
   } catch (e) { status2('Could not read that file. Try an .m4a, .mp3 or .wav file.', true); }
   $('compare').disabled = !(tracks.ref && tracks.user && S.cur);
 }
@@ -1431,48 +1597,82 @@ async function loadCachedRef() {
   else if (!hit && p.refName && !tracks.ref) $('refName').textContent = 'Choose “' + p.refName + '” again on this device';
 }
 function resetBench() {
-  stopPlay(); tracks.ref = tracks.user = null; result = null;
+  stopListen(); stopPlay(); tracks.ref = tracks.user = null; result = null;
   $('refName').textContent = $('userName').textContent = 'No file yet';
   $('refPlay').disabled = $('userPlay').disabled = $('compare').disabled = true;
-  $('results').classList.add('hidden'); status2('');
+  $('results').classList.add('hidden'); status2(''); renderNotes();
 }
 function stopPlay() { if (playing) { try { playing.stop(); } catch (e) {} playing = null; } }
 function playBuf(buf, t0 = 0, t1 = null) {
   stopPlay(); const c = getCtx(); c.resume && c.resume();
   const s = c.createBufferSource(); s.buffer = buf; s.connect(c.destination);
-  return new Promise(res => { s.onended = () => { if (playing === s) playing = null; res(); }; playing = s; t1 === null ? s.start(0, t0) : s.start(0, Math.max(0, t0), Math.max(0.2, t1 - t0)); });
+  playInfo = { buf, at: c.currentTime - Math.max(0, t0), src: s };
+  return new Promise(res => { s.onended = () => { if (playing === s) playing = null; if (playInfo && playInfo.src === s) playInfo = null; res(); }; playing = s; t1 === null ? s.start(0, t0) : s.start(0, Math.max(0, t0), Math.max(0.2, t1 - t0)); nvKick(); });
 }
-async function playBoth(c) { await playBuf(tracks.ref.buf, c.r0 - 0.25, c.r1 + 0.25); await new Promise(r => setTimeout(r, 250)); await playBuf(tracks.user.buf, c.u0 - 0.25, c.u1 + 0.25); }
+async function playBoth(c) { actBegin(S.cur); try { await playBuf(tracks.ref.buf, c.r0 - 0.25, c.r1 + 0.25); await new Promise(r => setTimeout(r, 250)); await playBuf(tracks.user.buf, c.u0 - 0.25, c.u1 + 0.25); } finally { actEnd(); } }
 $('refFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) loadTrack('ref', f, f.name); e.target.value = ''; });
 $('userFile').addEventListener('change', e => { const f = e.target.files[0]; if (f) loadTrack('user', f, f.name); e.target.value = ''; });
-$('refPlay').addEventListener('click', () => tracks.ref && playBuf(tracks.ref.buf));
-$('userPlay').addEventListener('click', () => tracks.user && playBuf(tracks.user.buf));
-let rec = null, recStream = null, recBtn = null;
+// ▶ Listen / ■ Stop toggle for the original and my playing
+let listenBtn = null;
+function setListen(b, on) { b.textContent = on ? '■ Stop' : '▶ Listen'; b.classList.toggle('on', on); }
+function stopListen() { if (listenBtn) { setListen(listenBtn, false); listenBtn = null; } }
+let listenTok = 0;
+async function listen(which, t0, btn) {
+  const b = btn || $(which + 'Play'), seek = t0 != null, wasMe = listenBtn === b;
+  stopListen(); stopPlay();
+  if ((wasMe && !seek) || !tracks[which]) return;
+  const tok = ++listenTok;
+  listenBtn = b; setListen(b, true); actBegin(S.cur);
+  await playBuf(tracks[which].buf, seek ? Math.max(0, t0) : 0);
+  actEnd();
+  if (tok === listenTok && listenBtn === b) stopListen();
+}
+$('refPlay').addEventListener('click', () => listen('ref'));
+$('userPlay').addEventListener('click', () => listen('user'));
+let rec = null, recStream = null, recBtn = null, recCancel = false, recClock = null, recLabel = '';
+const fmtClock = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function syncRecUI() {
+  const which = recBtn ? recBtn.dataset.target : null;
+  document.querySelectorAll('[data-reset]').forEach(x => x.classList.toggle('hidden', x.dataset.reset !== which));
+  $('recFromVideo').classList.toggle('on', which === 'ref');
+  if (which !== 'ref') $('recFromVideo').textContent = '● Record the video’s sound';
+}
 async function toggleRec(b) {
   if (rec) { if (recBtn === b) rec.stop(); else status2('Stop the other recording first.', true); return; }
   const which = b.dataset.target;
+  stopListen(); stopPlay();
   try {
     if (!navigator.mediaDevices || !window.MediaRecorder) throw 0;
     recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     const chunks = []; rec = new MediaRecorder(recStream); recBtn = b;
     rec.ondataavailable = e => e.data.size && chunks.push(e.data);
     rec.onstop = () => {
+      clearInterval(recClock); recClock = null; liveStop();
       recStream.getTracks().forEach(t => t.stop()); stopPlay(); b.classList.remove('on'); b.textContent = '● Record'; rec = null; recBtn = null;
+      const cancelled = recCancel; recCancel = false; syncRecUI(); actEnd(cancelled);
+      if (cancelled) { recLabel = ''; vidRec = false; videoCmd('pause'); renderNotes(); status2('Recording reset. Press ● Record to start again.'); return; }
       const stamp = new Date().toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-      loadTrack(which, new Blob(chunks, { type: chunks[0] ? chunks[0].type : 'audio/webm' }), (which === 'ref' ? 'Recorded reference ' : 'My recording ') + stamp);
+      const label = recLabel; recLabel = ''; vidRec = false;
+      loadTrack(which, new Blob(chunks, { type: chunks[0] ? chunks[0].type : 'audio/webm' }), (label || (which === 'ref' ? 'Recorded original ' : 'My recording ')) + stamp);
+      if (which === 'ref') videoCmd('pause');
     };
-    rec.start(); b.classList.add('on'); b.textContent = '■ Stop';
-    status2(which === 'ref' ? 'Recording the reference… press Stop when it finishes.' : 'Recording your take… press Stop when you finish.');
+    rec.start(); b.classList.add('on'); actBegin(S.cur);
+    NV.which = which; liveStart(recStream, 'staffSvg', 'staffWrap', true);
+    const t0 = Date.now(), tickRec = () => { const lab = '■ Stop · ' + fmtClock((Date.now() - t0) / 1000); b.textContent = lab; if (which === 'ref') $('recFromVideo').textContent = lab; };
+    tickRec(); recClock = setInterval(tickRec, 500); syncRecUI();
+    status2(which === 'ref' ? 'Recording the original… press Stop when it finishes, or Reset to start again.' : 'Recording your playing… press Stop when you finish, or Reset to start again.');
     if (which === 'user' && $('playAlong').checked && tracks.ref) playBuf(tracks.ref.buf);
-  } catch (e) { status2('The microphone is blocked in this view. Record with Voice Memos (or any recorder), then use Upload.', true); }
+    return true;
+  } catch (e) { status2('The microphone is blocked. Allow it in Settings › TuneTwin › Microphone, or record with Voice Memos and use Upload.', true); return false; }
 }
 $('recBtn').addEventListener('click', e => toggleRec(e.currentTarget));
+document.querySelectorAll('[data-reset]').forEach(x => x.addEventListener('click', () => { if (rec) { recCancel = true; rec.stop(); } }));
 $('recRefBtn').addEventListener('click', e => toggleRec(e.currentTarget));
 $('demo').addEventListener('click', () => {
   const { ref, user } = demoPair(), c = getCtx(), mk = x => { const b = c.createBuffer(1, x.length, SR); b.getChannelData(0).set(x); return b; };
   tracks.ref = { name: 'Demo reference', buf: mk(ref), x: ref }; tracks.user = { name: 'Demo take (one wrong note, rushed middle)', buf: mk(user), x: user };
   $('refName').textContent = tracks.ref.name; $('userName').textContent = tracks.user.name;
-  $('refPlay').disabled = $('userPlay').disabled = $('compare').disabled = false; $('scope').value = 'all';
+  $('refPlay').disabled = $('userPlay').disabled = $('compare').disabled = false; $('scope').value = 'all'; NV.which = 'user'; renderNotes();
   status2('Demo loaded. Press Compare.');
 });
 function scoreSections(p, r, scope) {
@@ -1519,7 +1719,7 @@ function renderResult(p) {
   const kinds = { notes: 'Different notes', rushed: 'Rushed', dragged: 'Dragged' };
   $('moments').innerHTML = r.moments.length ? r.moments.map((m, i) => `<li class="${m.kind === 'notes' ? '' : 't'}"><div><span class="when">${fmt(m.r0)}–${fmt(m.r1)}</span> · ${kinds[m.kind]}<div class="small mute">${m.kind === 'notes' ? 'About ' + Math.round(m.avg * 100) + '% matched' : 'About ' + Math.round(m.avg) + '% of your usual speed'}</div></div><button data-m="${i}">▶ Hear both</button></li>`).join('')
     : '<li class="t" style="border-left-color:var(--blue)"><div>No problem spots found. Try a faster tempo next time.</div></li>';
-  drawTempo();
+  drawTempo(); renderNotes();
   $('results').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
 }
 $('strip').addEventListener('click', e => { const d = e.target.closest('[data-i]'); if (!d || !result) return; document.querySelectorAll('.strip div').forEach(x => x.classList.toggle('sel', x === d)); playBoth(result.chunks[+d.dataset.i]); });
@@ -1540,7 +1740,7 @@ function drawTempo() {
   tempoSvg.innerHTML = g;
 }
 const roTempo = new ResizeObserver(drawTempo); roTempo.observe(tempoSvg);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { tickTimer(); renderCredits(); } });
+
 
 // ================= website mode: email app + backups =================
 if (!window.claude) {
@@ -1573,7 +1773,7 @@ $('bkLoad').addEventListener('change', async e => {
 });
 
 // ================= app shell: screens, home, credits medals =================
-const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Profile' };
+const TITLES = { home: 'TuneTwin', learn: 'Learn a piece', time: 'Practice time', pieces: 'My pieces', credits: 'Credits', profile: 'Settings', exam: 'Mock exam' };
 let screen = 'home';
 function show(name) {
   if (!TITLES[name]) name = 'home';
@@ -1583,6 +1783,8 @@ function show(name) {
   $('appTitle').textContent = TITLES[name];
   $('backBtn').classList.toggle('hidden', name === 'home'); $('brandMark').classList.toggle('hidden', name !== 'home');
   window.scrollTo(0, 0);
+  if (name === 'learn') renderVideo(); else unloadVideo();
+  if (name === 'exam' && !EX.running) renderExamSetup();
   requestAnimationFrame(() => { renderDays(); drawProgress(); drawTempo(); });
 }
 const route = () => location.hash.replace(/^#\/?/, '') || 'home';
@@ -1710,6 +1912,464 @@ $('pRemove').addEventListener('click', async () => {
   if (SIGNUP_URL) { try { await postSignup({ action: 'delete', id: pr.id }); } catch (e) { pNote('You’re offline. Try again when connected so we can delete your details too.', true); return; } }
   S.settings.profile = null; await saveSettings(); renderAll(); pNote('Your details were removed.');
 });
+
+// ================= settings: auto-log, pause on leave, sample, reset =================
+function renderSettings() {
+  $('sPause').checked = S.settings.pauseOnLeave !== false;
+  $('sSample').checked = !S.settings.hideSample;
+}
+$('sPause').addEventListener('change', async e => { S.settings.pauseOnLeave = e.target.checked; await saveSettings(); });
+$('sSample').addEventListener('change', async e => { S.settings.hideSample = !e.target.checked; pickCurrent(); resetBench(); renderAll(); await saveSettings(); });
+$('sReset').addEventListener('click', async () => {
+  const b = $('sReset');
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to delete everything'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Reset everything'; }, 4000); return; }
+  b.dataset.armed = ''; b.textContent = 'Reset everything';
+  const keep = { profile: S.settings.profile || null, welcomeDone: true, hideSample: !!S.settings.hideSample };
+  S.pieces = []; S.takes = {}; S.logs = {}; S.cur = null;
+  S.settings = Object.assign({ recipients: [], dailyGoal: 20, timer: null }, keep);
+  try { indexedDB.deleteDatabase('tunetwin'); } catch (e) {}
+  lsSave(); resetBench(); pickCurrent(); renderAll();
+  $('sNote').textContent = 'Everything was reset. TuneTwin is fresh again.';
+});
+
+// ================= practice logged while recording or listening =================
+// Time counts only while TuneTwin is recording or playing audio, never just for having the app open.
+function addActivity(ms) {
+  if (ms < 1000) return;
+  const a = S.settings.activity = S.settings.activity || {}, k = isoDay(Date.now());
+  a[k] = Math.round(((a[k] || 0) + ms / 60000) * 100) / 100;
+  const cut = isoDay(Date.now() - 120 * DAY); for (const d in a) if (d < cut) delete a[d];
+}
+let actDepth = 0, actStart = 0, actPid = null;
+function actBegin(pid) { if (actDepth++ === 0) { actStart = Date.now(); actPid = pid || S.cur; } }
+function actEnd(discard) {
+  if (!actDepth || --actDepth > 0) return;
+  const ms = Date.now() - actStart, pid = actPid; actStart = 0; actPid = null;
+  if (!discard) logActive(ms, pid);
+}
+async function logActive(ms, pid) {
+  if (ms < 3000) return;
+  addActivity(ms);
+  const p = pid ? findPiece(pid) : null;
+  if (T() || !p || p.sample) { await saveSettings(); renderAppToday(); return; }   // the timer already counts it, or nothing to attach it to
+  const now = new Date(), mins = ms / 60000;
+  const last = realSessions().filter(x => x.live && x.pieceId === p.id && x.endAt).sort((x, y) => x.endAt.localeCompare(y.endAt)).pop();
+  if (last && isoDay(last.endAt) === isoDay(now) && now - new Date(last.endAt) < 30 * 60000) {
+    last.mins = Math.round((last.mins + mins) * 100) / 100; last.endAt = now.toISOString();
+    await saveLog(isoDay(last.at).slice(0, 7));
+  } else {
+    await addSession({ id: uid(), at: new Date(now - ms).toISOString(), endAt: now.toISOString(), mins: Math.round(mins * 100) / 100, pieceId: p.id, label: p.title, instrument: p.instrument, assigned: !!p.assigned, live: true });
+  }
+  await saveSettings();
+  renderCredits(); renderDays(); renderPlayed(); renderSessions(); renderMilestones(); renderHome(); renderAppToday();
+}
+function renderAppToday() {
+  const a = S.settings.activity || {}, m = (a[isoDay(Date.now())] || 0) + (actStart ? (Date.now() - actStart) / 60000 : 0);
+  $('appToday').textContent = `Recording & listening today: ${fmtMin(m)} · logged automatically`;
+}
+async function onForeground() {
+  const t = T();
+  if (t && t.autoPaused) {
+    const away = Date.now() - t.autoPaused, newDay = isoDay(t.autoPaused) !== isoDay(Date.now());
+    if (away > 30 * 60000 || newDay) {           // long break or a new day: log what was done
+      const m = await logTimer();
+      if (m) $('tNote').textContent = `Saved ${fmtMin(m)} from before your break.`;
+    } else { delete t.autoPaused; t.running = true; t.startedAt = Date.now(); syncTimerUI(); await saveSettings(); }
+  }
+  tickTimer(); renderCredits(); renderHome(); renderAppToday();
+}
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden) {
+    const t = T();
+    if (t && t.running && S.settings.pauseOnLeave !== false) { t.accMs = elapsedMs(); t.running = false; t.autoPaused = Date.now(); syncTimerUI(); }
+    await saveSettings();
+  } else await onForeground();
+});
+
+// ================= original from a YouTube / Vimeo link =================
+let tempLink = '';
+function ytVideo(id) { return id && /^[\w-]{11}$/.test(id) ? { kind: 'YouTube', url: 'https://www.youtube.com/watch?v=' + id, embed: 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0&enablejsapi=1' } : null; }
+function parseVideo(text) {
+  let u; try { u = new URL(String(text).trim()); } catch (e) { return null; }
+  if (!/^https?:$/.test(u.protocol)) return null;
+  const h = u.hostname.replace(/^(www|m)\./, ''); let m;
+  if (h === 'youtu.be') return ytVideo(u.pathname.split('/')[1]);
+  if (h === 'youtube.com' || h === 'music.youtube.com' || h === 'youtube-nocookie.com') return ytVideo(u.searchParams.get('v') || ((m = u.pathname.match(/^\/(?:embed|shorts|live|v)\/([\w-]{11})/)) && m[1]));
+  if (h === 'vimeo.com' || h === 'player.vimeo.com') {
+    m = u.pathname.match(/\/(\d{5,})(?:\/([0-9a-f]{6,}))?/); if (!m) return null;
+    const hash = m[2] || u.searchParams.get('h') || '';
+    return { kind: 'Vimeo', url: 'https://vimeo.com/' + m[1] + (hash ? '/' + hash : ''), embed: 'https://player.vimeo.com/video/' + m[1] + '?playsinline=1&api=1' + (hash ? '&h=' + encodeURIComponent(hash) : '') };
+  }
+  return null;
+}
+function currentLink() { const p = curPiece(); return p ? (p.sample ? tempLink : (p.refLink || '')) : ''; }
+function renderVideo() {
+  const v = parseVideo(currentLink());
+  $('videoBox').classList.toggle('hidden', !v);
+  if (!v) { unloadVideo(); return; }
+  if ($('videoFrame').getAttribute('src') !== v.embed) $('videoFrame').setAttribute('src', v.embed);
+  $('videoOpen').href = v.url; $('videoOpen').textContent = 'Open in ' + v.kind;
+}
+function unloadVideo() { if ($('videoFrame').getAttribute('src')) $('videoFrame').removeAttribute('src'); }
+$('refLinkBtn').addEventListener('click', () => { const box = $('linkBox'); box.classList.toggle('hidden'); if (!box.classList.contains('hidden')) { $('linkIn').value = currentLink(); $('linkIn').focus(); } });
+$('linkAdd').addEventListener('click', async () => {
+  const p = curPiece(), v = parseVideo($('linkIn').value);
+  if (!p) { status2('Add a piece first.', true); return; }
+  if (!v) { status2('That doesn’t look like a YouTube or Vimeo link. Copy the link from the Share button and paste it here.', true); return; }
+  $('linkBox').classList.add('hidden');
+  if (p.sample) tempLink = v.url; else { p.refLink = v.url; await savePiece(p); }
+  renderVideo(); status2(v.kind + ' video added. Turn the volume up and press “Record the video’s sound”.');
+});
+$('linkIn').addEventListener('keydown', e => { if (e.key === 'Enter') $('linkAdd').click(); });
+$('videoRemove').addEventListener('click', async () => { const p = curPiece(); if (!p) return; if (p.sample) tempLink = ''; else { delete p.refLink; await savePiece(p); } renderVideo(); status2('Link removed.'); });
+// One tap: start the microphone, start the video, stop recording when the video ends.
+let vidRec = false;
+function curVideoInfo() { return parseVideo(currentLink()); }
+function videoPost(msg) {
+  const v = curVideoInfo(), w = $('videoFrame').contentWindow; if (!v || !w) return;
+  try { if (v.kind === 'YouTube') w.postMessage(JSON.stringify(msg), 'https://www.youtube-nocookie.com'); else w.postMessage(msg, 'https://player.vimeo.com'); } catch (e) {}
+}
+function videoCmd(cmd) {
+  const v = curVideoInfo(); if (!v || !$('videoFrame').getAttribute('src')) return;
+  if (v.kind === 'YouTube') videoPost({ event: 'command', func: cmd === 'play' ? 'playVideo' : 'pauseVideo', args: [] });
+  else videoPost({ method: cmd });
+}
+function videoSubscribe() {
+  const v = curVideoInfo(); if (!v) return;
+  if (v.kind === 'YouTube') videoPost({ event: 'listening', id: 'tunetwin', channel: 'widget' });
+  else videoPost({ method: 'addEventListener', value: 'ended' });
+}
+$('videoFrame').addEventListener('load', () => { videoSubscribe(); setTimeout(videoSubscribe, 1500); });
+window.addEventListener('message', e => {
+  if (!/^https:\/\/(www\.youtube-nocookie\.com|www\.youtube\.com|player\.vimeo\.com)$/.test(e.origin)) return;
+  let d = e.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (x) { return; } }
+  if (!d || typeof d !== 'object') return;
+  if (d.event === 'ready' && e.origin === 'https://player.vimeo.com') videoSubscribe();
+  const ended = (d.event === 'onStateChange' && d.info === 0) || (d.event === 'infoDelivery' && d.info && d.info.playerState === 0) || d.event === 'ended';
+  if (ended && vidRec && rec && recBtn === $('recRefBtn')) { vidRec = false; status2('Video finished. Saving…'); setTimeout(() => { if (rec && recBtn === $('recRefBtn')) rec.stop(); }, 700); }
+});
+$('recFromVideo').addEventListener('click', async () => {
+  if (rec) { if (recBtn === $('recRefBtn')) rec.stop(); else status2('Stop the other recording first.', true); return; }
+  const v = curVideoInfo(); if (!v) return;
+  recLabel = 'From ' + v.kind + ' video ';
+  const ok = await toggleRec($('recRefBtn'));
+  if (!ok) { recLabel = ''; return; }
+  vidRec = true; videoCmd('play');
+  status2('Recording the video’s sound… keep the volume up. It stops by itself when the video ends. If the video doesn’t start, tap play on it.');
+});
+
+// ================= mock exam =================
+const EX = { order: [], running: false, i: 0, recs: [], rec: null, stream: null, chunks: [], t0: 0, tick: null, count: null, cancel: false, res: [] };
+function renderExamSetup() {
+  $('exSetup').classList.remove('hidden'); $('exRun').classList.add('hidden'); $('exResult').classList.add('hidden');
+  const list = instPieces();
+  EX.order = EX.order.filter(id => list.some(p => p.id === id));
+  $('exList').innerHTML = list.length ? list.map(p => { const n = EX.order.indexOf(p.id); return `<button class="exitem${n >= 0 ? ' on' : ''}" data-ex="${esc(p.id)}" aria-pressed="${n >= 0}"><span class="exn">${n >= 0 ? n + 1 : ''}</span><span><b>${p.assigned ? '★ ' : ''}${esc(p.title)}</b><small>${esc(instLabel(p.instrument))}${p.goal && GOALS[p.goal] ? ' · ' + esc(GOALS[p.goal]) : ''}${p.sample ? ' · sample' : ''}</small></span></button>`; }).join('')
+    : '<p class="small mute">Add your pieces in My pieces first.</p>';
+  $('exStart').disabled = !EX.order.length;
+  $('exStart').textContent = EX.order.length ? `🎓 Start mock exam (${EX.order.length} piece${EX.order.length === 1 ? '' : 's'})` : '🎓 Start mock exam';
+  const past = (S.settings.exams || []).slice().reverse();
+  $('exPast').innerHTML = past.length ? `<table class="stack"><thead><tr><th>When</th><th>Pieces</th><th class="n">Score</th></tr></thead><tbody>${past.slice(0, 15).map(x => `<tr><td>${esc(fmtShort(x.at))}</td><td>${esc(x.items.map(i => i.title + (i.score != null ? ' ' + i.score : '')).join(' · '))}</td><td class="n"><b>${x.avg == null ? '–' : x.avg}</b></td></tr>`).join('')}</tbody></table>` : '<p class="small mute">No mock exams yet.</p>';
+}
+$('exList').addEventListener('click', e => {
+  const b = e.target.closest('[data-ex]'); if (!b) return;
+  const id = b.dataset.ex, i = EX.order.indexOf(id);
+  if (i >= 0) EX.order.splice(i, 1); else EX.order.push(id);
+  renderExamSetup();
+});
+function exButtons(state) { // ready | count | rec
+  $('exGo').classList.toggle('hidden', state !== 'ready');
+  $('exDone').classList.toggle('hidden', state !== 'rec');
+  $('exRedo').classList.toggle('hidden', state === 'ready');
+  $('exBig').classList.toggle('rec', state === 'rec');
+}
+function exPrep() {
+  const p = findPiece(EX.order[EX.i]);
+  $('exProg').textContent = `Piece ${EX.i + 1} of ${EX.order.length}`;
+  $('exTitle').textContent = p ? p.title : '';
+  $('exBig').textContent = EX.i ? 'Next' : 'Ready?';
+  $('exHint').textContent = 'Press Start when you’re ready to play.';
+  exButtons('ready');
+}
+function exStopAll() {
+  liveStop(); $('exWrap').classList.add('hidden');
+  clearInterval(EX.tick); clearInterval(EX.count); EX.tick = EX.count = null;
+  if (EX.rec && EX.rec.state !== 'inactive') { EX.cancel = true; try { EX.rec.stop(); } catch (e) {} }
+  if (EX.stream) { EX.stream.getTracks().forEach(t => t.stop()); EX.stream = null; }
+  EX.rec = null;
+}
+async function exBegin() {
+  try {
+    if (!navigator.mediaDevices || !window.MediaRecorder) throw 0;
+    if (!EX.stream) EX.stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
+  } catch (e) { $('exHint').textContent = 'The microphone is blocked. Allow it in Settings › TuneTwin › Microphone.'; return; }
+  let n = parseInt($('exCount').value) || 0;
+  const go = () => {
+    clearInterval(EX.count); EX.count = null;
+    EX.chunks = []; EX.cancel = false; EX.rec = new MediaRecorder(EX.stream);
+    EX.rec.ondataavailable = e => e.data.size && EX.chunks.push(e.data);
+    EX.rec.onstop = () => {
+      clearInterval(EX.tick); EX.tick = null; liveStop(); $('exWrap').classList.add('hidden');
+      if (EX.cancel) { EX.cancel = false; return; }
+      const secs = (Date.now() - EX.t0) / 1000;
+      EX.recs[EX.i] = { pid: EX.order[EX.i], blob: new Blob(EX.chunks, { type: EX.chunks[0] ? EX.chunks[0].type : 'audio/mp4' }), secs };
+      EX.i++;
+      if (EX.i < EX.order.length) exPrep(); else exFinish();
+    };
+    EX.rec.start(); EX.t0 = Date.now(); $('exWrap').classList.remove('hidden'); liveStart(EX.stream, 'exSvg', 'exWrap', false);
+    $('exHint').textContent = 'Recording. Play the whole piece, then press Finished.';
+    exButtons('rec');
+    const tick = () => { $('exBig').textContent = fmtClock((Date.now() - EX.t0) / 1000); };
+    tick(); EX.tick = setInterval(tick, 500);
+  };
+  if (!n) { go(); return; }
+  exButtons('count'); $('exHint').textContent = 'Get ready…'; $('exBig').textContent = n;
+  EX.count = setInterval(() => { n--; if (n <= 0) go(); else $('exBig').textContent = n; }, 1000);
+}
+$('exStart').addEventListener('click', () => {
+  if (!EX.order.length) return;
+  if (rec) { $('exNote').textContent = 'Stop the recording on the Learn screen first.'; return; }
+  stopListen(); stopPlay();
+  EX.running = true; EX.i = 0; EX.recs = []; EX.res = [];
+  $('exSetup').classList.add('hidden'); $('exRun').classList.remove('hidden'); $('exResult').classList.add('hidden');
+  exPrep(); window.scrollTo(0, 0);
+});
+$('exGo').addEventListener('click', exBegin);
+$('exDone').addEventListener('click', () => { if (EX.rec && EX.rec.state === 'recording') EX.rec.stop(); });
+$('exRedo').addEventListener('click', () => { clearInterval(EX.count); EX.count = null; if (EX.rec && EX.rec.state === 'recording') { EX.cancel = true; EX.rec.stop(); } clearInterval(EX.tick); EX.tick = null; exPrep(); $('exHint').textContent = 'Reset. Press Start when you’re ready to play this piece again.'; });
+$('exQuit').addEventListener('click', () => {
+  const b = $('exQuit');
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again to end'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'End exam'; }, 3000); return; }
+  b.dataset.armed = ''; b.textContent = 'End exam';
+  exStopAll();
+  if (EX.recs.filter(Boolean).length) exFinish(); else { EX.running = false; renderExamSetup(); }
+});
+async function refFor(p) {
+  if (tracks.ref && S.cur === p.id) return tracks.ref.x;
+  if (p.sample) return null;
+  const hit = await idb.get('ref-' + p.id); if (!hit || !hit.blob) return null;
+  try { return toMono(await decode(await hit.blob.arrayBuffer())); } catch (e) { return null; }
+}
+async function exFinish() {
+  exStopAll(); EX.running = false;
+  $('exRun').classList.add('hidden'); $('exResult').classList.remove('hidden');
+  $('exScore').innerHTML = '…'; $('exVerdict').textContent = 'Scoring your pieces…'; $('exTable').innerHTML = '';
+  await tick();
+  const items = [], at = new Date().toISOString();
+  for (const r of EX.recs.filter(Boolean)) {
+    const p = findPiece(r.pid); if (!p) continue;
+    const item = { pid: p.id, title: p.title, secs: r.secs, score: null, why: '' };
+    try {
+      const buf = await decode(await r.blob.arrayBuffer()); item.buf = buf;
+      const xu = toMono(buf), xr = await refFor(p);
+      if (!xr) item.why = 'No original saved';
+      else if (xu.length < SR) item.why = 'Too short';
+      else {
+        const inst = INSTR[p.instrument] || INSTR.other, an = analyse(xr, xu, { chromaOnly: inst.chromaOnly }), sc = an.scores;
+        item.score = sc.overall; item.notes = Math.round(sc.notes); item.timing = Math.round(sc.timing);
+        if (!p.sample) {
+          const take = { id: uid(), at, scope: 'all', exam: true, overall: sc.overall, notes: Math.round(sc.notes), timing: Math.round(sc.timing), tuning: sc.tuning == null ? null : Math.round(sc.tuning), speed: Math.round(sc.speed), sec: scoreSections(p, an, 'all') };
+          S.takes[p.id] = (S.takes[p.id] || []).concat(take); await saveTakes(p.id);
+        }
+      }
+    } catch (e) { item.why = 'Could not read the recording'; }
+    addActivity(r.secs * 1000);
+    const mins = Math.round(r.secs / 6) / 10;
+    if (!p.sample && mins >= 1) await addSession({ id: uid(), at: new Date(Date.now() - r.secs * 1000).toISOString(), mins, pieceId: p.id, label: p.title, instrument: p.instrument, assigned: !!p.assigned, exam: true });
+    items.push(item); await tick();
+  }
+  EX.res = items;
+  const scored = items.filter(x => x.score != null), avg = scored.length ? Math.round(scored.reduce((a, x) => a + x.score, 0) / scored.length) : null;
+  $('exScore').innerHTML = avg == null ? '–' : avg + '<small>/100</small>';
+  $('exVerdict').textContent = avg == null ? 'No scores: add an original for each piece (Learn a piece › Original piece) to get marks.' : avg >= 85 ? 'Exam ready! Keep it this way.' : avg >= 70 ? 'Nearly there. Polish the weaker piece.' : avg >= 55 ? 'Getting there. Practise the marked spots on each piece.' : 'Keep going: work piece by piece on the Learn screen.';
+  $('exTable').innerHTML = `<table class="stack"><thead><tr><th>Piece</th><th class="n">Length</th><th class="n">Score</th><th class="n">Notes</th><th class="n">Timing</th><th></th></tr></thead><tbody>${items.map((x, i) => `<tr><td><b>${esc(x.title)}</b></td><td class="n">${fmtClock(x.secs)}</td><td class="n"><b>${x.score == null ? '–' : x.score}</b>${x.why ? `<div class="small mute">${esc(x.why)}</div>` : ''}</td><td class="n">${x.notes == null ? '' : x.notes + '%'}</td><td class="n">${x.timing == null ? '' : x.timing + '%'}</td><td class="n">${x.buf ? `<button class="listen" data-exl="${i}">▶ Listen</button>` : ''}</td></tr>`).join('')}</tbody></table>`;
+  S.settings.exams = (S.settings.exams || []).concat({ at, avg, items: items.map(x => ({ title: x.title, score: x.score })) }).slice(-30);
+  await saveSettings(); renderAll();
+}
+let exListen = null;
+$('exTable').addEventListener('click', async e => {
+  const b = e.target.closest('[data-exl]'); if (!b) return;
+  const was = exListen === b; if (exListen) { setListen(exListen, false); exListen = null; } stopPlay(); if (was) return;
+  const it = EX.res[+b.dataset.exl]; if (!it || !it.buf) return;
+  exListen = b; setListen(b, true); actBegin(it.pid); await playBuf(it.buf); actEnd(); if (exListen === b) { setListen(b, false); exListen = null; }
+});
+$('exAgain').addEventListener('click', () => { EX.order = []; renderExamSetup(); window.scrollTo(0, 0); });
+
+// ================= music notes: transcription, staff drawing, moving bar line =================
+// Melody transcription: per-frame pitch by autocorrelation, then frames grouped into notes.
+const NP = 4096, npRe = new Float64Array(NP), npIm = new Float64Array(NP), npWins = {};
+const hannN = n => npWins[n] || (npWins[n] = Float64Array.from({ length: n }, (_, i) => 0.5 - 0.5 * Math.cos(2 * Math.PI * i / (n - 1))));
+function framePitch(x, off, len, sr) {
+  const w = hannN(len); let s = 0;
+  for (let i = 0; i < NP; i++) { if (i < len) { const v = x[off + i] || 0; s += v * v; npRe[i] = v * w[i]; } else npRe[i] = 0; npIm[i] = 0; }
+  const rms = Math.sqrt(s / len); if (rms < 1e-4) return { midi: NaN, rms };
+  fft(npRe, npIm);
+  for (let k = 0; k < NP; k++) { npRe[k] = npRe[k] * npRe[k] + npIm[k] * npIm[k]; npIm[k] = 0; }
+  fft(npRe, npIm);
+  const a0 = npRe[0]; if (a0 <= 0) return { midi: NaN, rms };
+  const minL = Math.floor(sr / 1100), maxL = Math.min(len - 2, Math.ceil(sr / 60));
+  let mx = -Infinity; for (let l = minL; l <= maxL; l++) if (npRe[l] > mx) mx = npRe[l];
+  if (mx / a0 < 0.35) return { midi: NaN, rms };
+  const thr = 0.86 * mx;
+  for (let l = minL + 1; l < maxL; l++) if (npRe[l] >= thr && npRe[l] >= npRe[l - 1] && npRe[l] >= npRe[l + 1]) {
+    const y0 = npRe[l - 1], y1 = npRe[l], y2 = npRe[l + 1], den = y0 - 2 * y1 + y2, d = den ? 0.5 * (y0 - y2) / den : 0;
+    return { midi: 69 + 12 * Math.log2(sr / (l + d) / 440), rms };
+  }
+  return { midi: NaN, rms };
+}
+function segmentNotes(fr, dt) {
+  const r = fr.map(f => f.rms).filter(v => v > 0).sort((a, b) => a - b), p95 = r[Math.floor(0.95 * (r.length - 1))] || 0, thr = Math.max(p95 * 0.08, 2e-4);
+  const notes = []; let cur = null, gap = 0;
+  function close() { if (cur && cur.t1 - cur.t0 >= Math.max(0.07, dt * 1.5)) notes.push(cur); cur = null; gap = 0; }
+  for (let i = 0; i < fr.length; i++) {
+    const f = fr[i], loud = f.rms >= thr, m = loud && isFinite(f.midi) ? Math.round(f.midi) : null;
+    const onset = i > 1 && loud && f.rms > 1.8 * Math.max(fr[i - 1].rms, 0.9 * fr[i - 2].rms);
+    if (m === null) { if (cur && ++gap > 2) close(); continue; }
+    if (cur && !onset && (m === cur.midi || Math.abs(m - cur.midi) === 12)) { cur.t1 = f.t + dt / 2; gap = 0; continue; }
+    close(); cur = { midi: m, t0: f.t - dt / 2, t1: f.t + dt / 2 };
+  }
+  close();
+  return notes;
+}
+async function transcribe(x) {
+  const len = 2048, hop = 1024, nF = Math.max(0, Math.floor((x.length - len) / hop) + 1), fr = new Array(nF);
+  for (let f = 0; f < nF; f++) { const p = framePitch(x, f * hop, len, SR); fr[f] = { t: (f * hop + len / 2) / SR, midi: p.midi, rms: p.rms }; if (f % 300 === 299) await tick(); }
+  return segmentNotes(fr, hop / SR);
+}
+function estimateBeat(notes) {
+  const iois = []; for (let i = 1; i < notes.length; i++) { const d = notes[i].t0 - notes[i - 1].t0; if (d > 0.15 && d < 1.8) iois.push(d); }
+  if (iois.length < 4) return null;
+  iois.sort((a, b) => a - b); let beat = iois[iois.length >> 1];
+  while (beat < 0.33) beat *= 2; while (beat > 1.2) beat /= 2;
+  return beat;
+}
+// Staff drawing. Notes sit where they were played in time; the faint tail shows how long each lasted.
+const PPS = 80, SP = 10, HS = SP / 2, LEFT = 58;
+const DIA = [[0, 0], [0, 1], [1, 0], [1, 1], [2, 0], [3, 0], [3, 1], [4, 0], [4, 1], [5, 0], [5, 1], [6, 0]];
+function dia(m) { const pc = ((m % 12) + 12) % 12, [st, sh] = DIA[pc]; return { d: (Math.floor(m / 12) - 1) * 7 + st, sharp: !!sh }; }
+function drawStaff(svg, notes, dur, opt) {
+  opt = opt || {};
+  const grand = notes.some(n => n.midi < 57), tTop = 58, tBase = tTop + 4 * SP, bTop = tBase + 66, bBase = bTop + 4 * SP;
+  const H = (grand ? bBase : tBase) + 44, minW = svg.parentNode ? svg.parentNode.clientWidth : 600;
+  const W = Math.max(minW, LEFT + dur * PPS + 60);
+  const yT = d => tBase - (d - 30) * HS, yB = d => bBase - (d - 18) * HS;
+  let g = '';
+  const lines = (base, top) => { for (let i = 0; i < 5; i++) g += `<line x1="6" x2="${W - 6}" y1="${top + i * SP}" y2="${top + i * SP}" stroke="var(--mute)" stroke-opacity=".55" stroke-width="1"/>`; };
+  lines(tBase, tTop); if (grand) lines(bBase, bTop);
+  g += `<line x1="6" x2="6" y1="${tTop}" y2="${grand ? bBase : tBase}" stroke="var(--mute)" stroke-opacity=".7" stroke-width="2"/>`;
+  g += `<text x="12" y="${tBase + 7}" font-size="54" fill="var(--ink)" font-family="'Bravura','Apple Symbols','Noto Music','Segoe UI Symbol',serif">𝄞</text>`;
+  if (grand) g += `<text x="14" y="${bTop + 25}" font-size="34" fill="var(--ink)" font-family="'Bravura','Apple Symbols','Noto Music','Segoe UI Symbol',serif">𝄢</text>`;
+  // estimated bar lines
+  const beat = opt.bars === false ? null : estimateBeat(notes);
+  if (beat && notes.length) {
+    const bar = beat * 4; let k = 1;
+    for (let t = notes[0].t0; t <= dur + 0.01; t += bar, k++) {
+      const x = LEFT + t * PPS;
+      g += `<line x1="${x}" x2="${x}" y1="${tTop}" y2="${grand ? bBase : tBase}" stroke="var(--mute)" stroke-opacity=".5" stroke-width="1.2"/>`;
+      g += `<text x="${x + 3}" y="${tTop - 8}" font-size="10" fill="var(--mute)">${k}</text>`;
+    }
+  }
+  // notes
+  for (const n of notes) {
+    const { d, sharp } = dia(n.midi), treble = !grand || n.midi >= 60, x = LEFT + n.t0 * PPS, x2 = Math.max(x + 6, LEFT + n.t1 * PPS);
+    const y = treble ? yT(d) : yB(d), col = opt.colour ? opt.colour(n) : 'var(--ink)';
+    if (treble) { for (let k = 28; k >= d; k -= 2) g += `<line x1="${x - 9}" x2="${x + 9}" y1="${yT(k)}" y2="${yT(k)}" stroke="var(--mute)" stroke-width="1"/>`; for (let k = 40; k <= d; k += 2) g += `<line x1="${x - 9}" x2="${x + 9}" y1="${yT(k)}" y2="${yT(k)}" stroke="var(--mute)" stroke-width="1"/>`; }
+    else { for (let k = 16; k >= d; k -= 2) g += `<line x1="${x - 9}" x2="${x + 9}" y1="${yB(k)}" y2="${yB(k)}" stroke="var(--mute)" stroke-width="1"/>`; for (let k = 28; k <= d; k += 2) g += `<line x1="${x - 9}" x2="${x + 9}" y1="${yB(k)}" y2="${yB(k)}" stroke="var(--mute)" stroke-width="1"/>`; }
+    g += `<rect x="${x}" y="${y - 1.5}" width="${x2 - x}" height="3" rx="1.5" fill="${col}" opacity=".28"/>`;
+    g += `<ellipse cx="${x}" cy="${y}" rx="6.2" ry="4.4" transform="rotate(-20 ${x} ${y})" fill="${col}"><title>${midiName(n.midi)} at ${fmt(n.t0)}</title></ellipse>`;
+    if (sharp) g += `<text x="${x - 17}" y="${y + 4}" font-size="13" fill="${col}">♯</text>`;
+  }
+  svg.setAttribute('width', W); svg.setAttribute('height', H); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  svg.innerHTML = g;
+  return { W, H, beat };
+}
+// After recording: draw a whole recording, with comparison colours once compared.
+const NV = { which: 'user', drawn: false };
+function noteColour(which) {
+  if (!result) return null;
+  return n => {
+    const t = (n.t0 + n.t1) / 2, c = result.chunks.find(c => which === 'user' ? (t >= c.u0 && t < c.u1) : (t >= c.r0 && t < c.r1));
+    return c ? colourFor(c) : 'var(--ink)';
+  };
+}
+async function renderNotes() {
+  if (LIVE.on && LIVE.svg === $('staffSvg')) return;
+  const has = !!(tracks.ref || tracks.user);
+  $('notesPanel').classList.toggle('hidden', !has); NV.drawn = false; $('playhead').classList.add('hidden');
+  if (!has) return;
+  if (!tracks[NV.which]) NV.which = tracks.user ? 'user' : 'ref';
+  $('nvTitle').textContent = '🎼 Music notes'; $('nvSeg').classList.remove('hidden'); $('nvCtrl').classList.remove('hidden');
+  document.querySelectorAll('#nvSeg [data-nv]').forEach(b => { const on = b.dataset.nv === NV.which; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); b.disabled = !tracks[b.dataset.nv]; });
+  const tr = tracks[NV.which], which = NV.which;
+  if (!tr.notes) {
+    $('nvInfo').textContent = 'Writing out the notes…';
+    if (!tr.notesP) tr.notesP = transcribe(tr.x);
+    tr.notes = await tr.notesP;
+    if (tracks[which] !== tr || NV.which !== which || (LIVE.on && LIVE.svg === $('staffSvg'))) return;
+  }
+  const notes = tr.notes, col = noteColour(which), lay = drawStaff($('staffSvg'), notes, tr.buf.duration, { colour: col || undefined });
+  NV.drawn = true; $('nvLegend').classList.toggle('hidden', !col);
+  if (!notes.length) { $('nvInfo').textContent = 'No clear notes found yet. Single notes work best; on piano TuneTwin shows the strongest note of each chord.'; return; }
+  const lo = Math.min(...notes.map(n => n.midi)), hi = Math.max(...notes.map(n => n.midi));
+  $('nvInfo').textContent = `${notes.length} notes · ${midiName(lo)} to ${midiName(hi)}${lay.beat ? ` · bar lines estimated from the tempo (about ${Math.round(60 / lay.beat)} beats a minute)` : ''}. Melody only: for chords, the strongest note is shown.`;
+  nvKick();
+}
+$('nvSeg').addEventListener('click', e => { const b = e.target.closest('[data-nv]'); if (!b || b.disabled) return; NV.which = b.dataset.nv; renderNotes(); });
+$('nvPlay').addEventListener('click', () => listen(NV.which, null, $('nvPlay')));
+$('staffWrap').addEventListener('click', e => {
+  if (!NV.drawn || (LIVE.on && LIVE.svg === $('staffSvg'))) return;
+  const r = $('staffWrap').getBoundingClientRect(), x = e.clientX - r.left + $('staffWrap').scrollLeft;
+  listen(NV.which, Math.max(0, (x - LEFT) / PPS - 0.3), $('nvPlay'));
+});
+let nvRaf = 0;
+function nvKick() { if (!nvRaf) nvRaf = requestAnimationFrame(nvFrame); }
+function nvFrame() {
+  nvRaf = 0;
+  const ph = $('playhead'), tr = tracks[NV.which];
+  if (!playInfo || !tr || playInfo.buf !== tr.buf || !NV.drawn) { ph.classList.add('hidden'); return; }
+  const t = getCtx().currentTime - playInfo.at, x = LEFT + t * PPS, w = $('staffWrap');
+  ph.classList.remove('hidden'); ph.style.transform = `translateX(${x}px)`;
+  if (x < w.scrollLeft + 30 || x > w.scrollLeft + w.clientWidth - 80) w.scrollLeft = Math.max(0, x - 80);
+  nvRaf = requestAnimationFrame(nvFrame);
+}
+// Live notes while recording (microphone → analyser → pitch every ~45 ms).
+const LIVE = { on: false, src: null, an: null, sink: null, buf: null, fr: [], t0: 0, timer: null, svg: null, wrap: null, sr: 48000 };
+function liveStart(stream, svgId, wrapId, inLearn) {
+  liveStop();
+  try {
+    const c = getCtx(); c.resume && c.resume();
+    LIVE.src = c.createMediaStreamSource(stream); LIVE.an = c.createAnalyser(); LIVE.an.fftSize = 2048;
+    LIVE.sink = c.createGain(); LIVE.sink.gain.value = 0;   // keeps the analyser running in WebKit without making a sound
+    LIVE.src.connect(LIVE.an); LIVE.an.connect(LIVE.sink); LIVE.sink.connect(c.destination);
+    LIVE.buf = new Float32Array(2048); LIVE.fr = []; LIVE.t0 = c.currentTime; LIVE.sr = c.sampleRate;
+    LIVE.svg = $(svgId); LIVE.wrap = $(wrapId); LIVE.on = true;
+    if (inLearn) {
+      $('notesPanel').classList.remove('hidden'); $('nvTitle').textContent = '🎼 Live notes'; $('nvSeg').classList.add('hidden'); $('nvCtrl').classList.add('hidden'); $('nvLegend').classList.add('hidden');
+      $('playhead').classList.add('hidden'); NV.drawn = false; $('nvInfo').textContent = 'Play and watch your notes appear.';
+    }
+    let k = 0;
+    LIVE.timer = setInterval(() => {
+      if (!LIVE.on) return;
+      LIVE.an.getFloatTimeDomainData(LIVE.buf);
+      const p = framePitch(LIVE.buf, 0, 2048, LIVE.sr);
+      LIVE.fr.push({ t: c.currentTime - LIVE.t0, midi: p.midi, rms: p.rms });
+      if (++k % 3 === 0) liveDraw();
+    }, 45);
+    liveDraw();
+  } catch (e) { LIVE.on = false; }
+}
+function liveDraw() {
+  if (!LIVE.on || !LIVE.svg) return;
+  const notes = segmentNotes(LIVE.fr, 0.045), dur = LIVE.fr.length ? LIVE.fr[LIVE.fr.length - 1].t : 0;
+  drawStaff(LIVE.svg, notes, dur + 1.5, { bars: false });
+  LIVE.wrap.scrollLeft = LIVE.wrap.scrollWidth;
+}
+function liveStop() {
+  if (LIVE.timer) clearInterval(LIVE.timer); LIVE.timer = null;
+  try { LIVE.src && LIVE.src.disconnect(); LIVE.an && LIVE.an.disconnect(); LIVE.sink && LIVE.sink.disconnect(); } catch (e) {}
+  LIVE.src = LIVE.an = LIVE.sink = null; LIVE.on = false;
+}
+new ResizeObserver(() => { if (NV.drawn && !LIVE.on) { const tr = tracks[NV.which]; if (tr && tr.notes) drawStaff($('staffSvg'), tr.notes, tr.buf.duration, { colour: noteColour(NV.which) || undefined }); } }).observe($('staffWrap'));
 
 pickCurrent(); renderAll(); show(route());
 initStore().then(showBackup);
