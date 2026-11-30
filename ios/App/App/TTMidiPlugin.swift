@@ -2,21 +2,31 @@ import Foundation
 import Capacitor
 import CoreMIDI
 import CoreAudioKit
+import CoreBluetooth
 import UIKit
 
 /// Reads notes from a USB (or Bluetooth) MIDI keyboard with CoreMIDI and sends them to the web app.
 /// JS: Capacitor.registerPlugin('TTMidi'); start() -> { sources: [String] };
 /// bluetooth() opens Apple's Bluetooth MIDI panel and resolves with { sources } when it is closed;
+/// btCheck() reports Bluetooth permission/state and which Bluetooth MIDI pianos are advertising or already connected;
 /// events: 'midi' { m: [[status, data1, data2], ...] }, 'devices' { sources: [String] }.
 @objc(TTMidiPlugin)
-public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin {
+public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate {
     public let identifier = "TTMidiPlugin"
     public let jsName = "TTMidi"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "start", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "sources", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "bluetooth", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "bluetooth", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "btCheck", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "diag", returnType: CAPPluginReturnPromise)
     ]
+    // Bluetooth LE MIDI service UUID (from the BLE-MIDI specification)
+    private let bleMidiService = CBUUID(string: "03B80E5A-EDE8-4B33-A751-6CE34EC4C700")
+    private var central: CBCentralManager?
+    private var btCall: CAPPluginCall?
+    private var btFound: [String] = []
+    private var btScanning = false
 
     private var client = MIDIClientRef()
     private var inPort = MIDIPortRef()
@@ -70,6 +80,79 @@ public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin {
             })
             presenter.present(nav, animated: true)
         }
+    }
+
+    /// Diagnoses Bluetooth MIDI: permission, power, pianos advertising the MIDI service (6-second scan),
+    /// and MIDI pianos already connected to the iPad (e.g. paired in Settings or held by another app).
+    @objc func btCheck(_ call: CAPPluginCall) {
+        DispatchQueue.main.async {
+            if self.btCall != nil || self.btScanning { call.reject("A Bluetooth check is already running"); return }
+            self.btCall = call
+            self.btFound = []
+            if let c = self.central { self.centralManagerDidUpdateState(c) }
+            else { self.central = CBCentralManager(delegate: self, queue: nil) }   // first use shows the permission prompt
+        }
+    }
+
+    private func authString() -> String {
+        switch CBManager.authorization {
+        case .allowedAlways: return "allowed"
+        case .denied: return "denied"
+        case .restricted: return "restricted"
+        default: return "notDetermined"
+        }
+    }
+
+    public func centralManagerDidUpdateState(_ c: CBCentralManager) {
+        guard let call = btCall, !btScanning else { return }
+        switch c.state {
+        case .unknown, .resetting:
+            return                                   // wait for the next update
+        case .poweredOn:
+            btScanning = true
+            c.scanForPeripherals(withServices: [bleMidiService], options: nil)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 6) { [weak self] in
+                guard let self = self else { return }
+                c.stopScan()
+                self.btScanning = false
+                let connected = c.retrieveConnectedPeripherals(withServices: [self.bleMidiService]).map { $0.name ?? "MIDI device" }
+                self.btCall = nil
+                call.resolve(["auth": self.authString(), "state": "on", "found": self.btFound, "connected": connected])
+            }
+        default:
+            btCall = nil
+            let st: String
+            switch c.state {
+            case .poweredOff: st = "off"
+            case .unauthorized: st = "unauthorized"
+            case .unsupported: st = "unsupported"
+            default: st = "unknown"
+            }
+            call.resolve(["auth": authString(), "state": st, "found": [String](), "connected": [String]()])
+        }
+    }
+
+    public func centralManager(_ central: CBCentralManager, didDiscover peripheral: CBPeripheral, advertisementData: [String: Any], rssi RSSI: NSNumber) {
+        let name = (advertisementData[CBAdvertisementDataLocalNameKey] as? String) ?? peripheral.name ?? "MIDI device"
+        if !btFound.contains(name) { btFound.append(name) }
+    }
+
+    /// Lists every MIDI device CoreMIDI knows (including offline ones) with its driver and number of inputs.
+    @objc func diag(_ call: CAPPluginCall) {
+        func str(_ o: MIDIObjectRef, _ k: CFString) -> String { var v: Unmanaged<CFString>?; MIDIObjectGetStringProperty(o, k, &v); return (v?.takeRetainedValue() as String?) ?? "" }
+        func int(_ o: MIDIObjectRef, _ k: CFString) -> Int { var v: Int32 = 0; MIDIObjectGetIntegerProperty(o, k, &v); return Int(v) }
+        var devices: [[String: Any]] = []
+        for i in 0..<MIDIGetNumberOfDevices() {
+            let d = MIDIGetDevice(i)
+            var inputs = 0
+            for e in 0..<MIDIDeviceGetNumberOfEntities(d) { inputs += MIDIEntityGetNumberOfSources(MIDIDeviceGetEntity(d, e)) }
+            devices.append(["name": str(d, kMIDIPropertyName), "driver": str(d, kMIDIPropertyDriverOwner), "offline": int(d, kMIDIPropertyOffline), "entities": MIDIDeviceGetNumberOfEntities(d), "inputs": inputs])
+        }
+        var external: [String] = []
+        for i in 0..<MIDIGetNumberOfExternalDevices() { external.append(str(MIDIGetExternalDevice(i), kMIDIPropertyName)) }
+        let result: [String: Any] = ["started": started, "sources": sourceNames(), "devices": devices, "external": external]
+        NSLog("TuneTwin MIDI diag: %@", String(describing: result))
+        call.resolve(result)
     }
 
     private func connectAll() {

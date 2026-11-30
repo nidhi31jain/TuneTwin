@@ -392,6 +392,22 @@ textarea{font:16px var(--font);border:1px solid var(--line);border-radius:12px;b
 .themebtn{width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--ink);background:transparent;flex:none;display:grid;place-items:center}
 .themebtn span{width:20px;height:20px;border-radius:50%;border:2px solid var(--ink);background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);transition:transform .35s ease}
 .themebtn.isdark span{transform:rotate(180deg)}
+.pianocard{display:grid;gap:10px;margin-top:4px}
+.pianocard.off{display:flex;align-items:center;gap:12px;opacity:.75}
+.pianorow{display:flex;align-items:center;gap:12px;background:var(--sunk);border-radius:16px;padding:12px 14px}
+.picon{position:relative;width:48px;height:48px;border-radius:15px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#7357ff,#3a8dff);box-shadow:0 6px 16px rgba(75,91,214,.3);flex:none}
+.pianocard.off .picon{background:var(--sunk);color:var(--mute);box-shadow:none}
+.picon svg{width:28px;height:28px}
+.pdot{position:absolute;right:-3px;bottom:-3px;width:15px;height:15px;border-radius:50%;background:var(--green);border:3px solid var(--paper);animation:pulse 1.8s infinite}
+.pmeta{display:grid;gap:3px;min-width:0}.pmeta b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pmeta small{font-size:13px;color:var(--green);font-weight:700;display:flex;align-items:center;gap:8px}
+.pianocard.off .pmeta small{color:var(--mute);font-weight:500}
+.pbadge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px 2px 6px;border-radius:99px;font-size:12px;font-weight:700}
+.pbadge.bt{background:rgba(0,122,255,.13);color:#0a6cff}.pbadge.usb{background:var(--sunk);color:var(--ink);border:1px solid var(--line)}
+@media(prefers-color-scheme:dark){.pbadge.bt{background:rgba(64,156,255,.18);color:#6cb2ff}}
+.bticon{width:14px;height:14px;flex:none}
+.pchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--sunk);font-size:13px;font-weight:700}
+.pchip .pdot{position:static;width:9px;height:9px;border:0}
+.pchip .bticon{color:#0a6cff}
 .hidden{display:none!important}
 body.no-gems .gems-ui{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
@@ -889,9 +905,26 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   </div>
   <div class="panel sec" data-tab="practice" id="pianoPanel">
     <h2>🎹 Digital piano</h2>
-    <p class="small" id="pianoStatus" style="font-weight:600">No piano connected.</p>
+    <div id="pianoStatus" class="pianocard off"></div>
     <p class="small mute" id="pianoHelp">Connect a digital piano with a USB cable, or by Bluetooth MIDI, and TuneTwin records exactly which keys you press.</p>
-    <div class="row" style="margin-top:10px"><button id="btMidiBtn">🔵 Connect a Bluetooth piano</button></div>
+    <div class="row" style="margin-top:10px"><button id="btMidiBtn">🔵 Connect a Bluetooth piano</button><button class="link hidden" id="btMidiAny">Open the Bluetooth panel anyway</button></div>
+    <p class="small hidden" id="btDiag" style="margin-top:10px;background:var(--sunk);border-radius:12px;padding:10px 12px"></p>
+    <details id="btHelp" style="margin-top:10px">
+      <summary class="small" style="cursor:pointer;font-weight:700">Bluetooth troubleshooting</summary>
+      <div class="small" style="margin-top:8px">
+        <p><b>Most pianos have two kinds of Bluetooth.</b> <b>Audio</b> plays music from the iPad through the piano’s speakers and is connected in the iPad’s Settings › Bluetooth. <b>MIDI</b> sends which keys you press, which is what TuneTwin needs, and is connected <b>from inside TuneTwin</b>. Seeing the piano in the iPad’s Bluetooth settings usually means only Audio is connected.</p>
+        <ol style="padding-left:1.2em;margin:8px 0">
+          <li><b>Turn on the piano’s Bluetooth MIDI.</b> On the piano, choose <b>MIDI</b> in its Bluetooth settings (on a Roland FP-90X the Bluetooth screen shows <b>AUDIO</b> and <b>MIDI</b>: pick MIDI). Page-turn mode turns MIDI off.</li>
+          <li><b>Connect it from TuneTwin, not from iPad Settings.</b> If the MIDI entry (e.g. “FP-90X MIDI”) appears in the iPad’s Settings › Bluetooth, tap ⓘ › <b>Forget This Device</b>. Keep the Audio entry if you use it.</li>
+          <li><b>Free it from other apps and devices.</b> A Bluetooth MIDI piano connects to one app or device at a time. Close Roland Piano App, GarageBand and similar apps, and turn off Bluetooth on other phones or tablets nearby.</li>
+          <li><b>Allow Bluetooth for TuneTwin:</b> iPad Settings › TuneTwin › Bluetooth must be on.</li>
+          <li><b>Switch the piano off and on</b>, then tap <b>🔵 Connect a Bluetooth piano</b>. The check below the button should say <b>“✅ Found: …”</b>.</li>
+          <li>In Apple’s panel, tap the piano <b>once</b>, then tap <b>Done</b>. iPadOS takes a few seconds to bring the piano online. TuneTwin waits for it; tapping the piano again only re-pairs it.</li>
+        </ol>
+        <p><b>What the check means:</b> “No Bluetooth MIDI piano found” means the piano isn’t offering MIDI (steps 1–3). “Already connected to this iPad, but not to TuneTwin” means iPad Settings or another app is holding it (steps 2–3). “Bluetooth is turned off for TuneTwin” means step 4.</p>
+        <p>Once connected, iPadOS remembers the piano and it usually reconnects when you switch it on. A <b>USB cable</b> (on iPads with a Lightning port, through Apple’s Lightning to USB Camera Adapter) also works with no setup.</p>
+      </div>
+    </details>
   </div>
   <div class="panel sec" data-tab="data">
     <h2>Sample &amp; reset</h2>
@@ -3990,7 +4023,7 @@ function midiDevices(names) {
 function renderMidiUI() {
   const on = MIDI.on;
   $('inputRow').classList.toggle('hidden', !on);
-  if (on) { segSet('inputSeg', MIDI.input); $('midiName').textContent = '🎹 ' + MIDI.sources[0]; }
+  if (on) { segSet('inputSeg', MIDI.input); const p = pianoInfo(MIDI.sources[0]); $('midiName').innerHTML = `<span class="pchip"><span class="pdot"></span>${esc(p.name)} ${p.bt ? BT_ICON : USB_ICON}</span>`; }
   $('nqMidi').classList.toggle('hidden', !on);
   if (on) $('nqMidi').textContent = `🎹 ${MIDI.sources[0]} is connected: press a key on your piano to answer, in any mode.`;
   renderPianoPanel();
@@ -3998,23 +4031,64 @@ function renderMidiUI() {
 
 // Bluetooth MIDI: the native plugin opens Apple's "Bluetooth MIDI devices" panel. Once the piano is
 // connected there it appears as a normal MIDI source, so recording and Note Quest use it like USB.
+// connected-piano card: piano icon, name, Bluetooth / USB badge, green dot
+const BT_ICON = '<svg class="bticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10-5 5V2l5 5L7 17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const USB_ICON = '<svg class="bticon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v15M9 5l3-3 3 3M12 17a2 2 0 1 0 0 4 2 2 0 0 0 0-4M12 13l-5-3V7M12 11l5-3V6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="6" r="1.4" fill="currentColor"/><rect x="15.6" y="4" width="2.8" height="2.8" fill="currentColor"/></svg>';
+const PIANO_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 5v14M12.5 5v14M17 5v14" stroke="currentColor" stroke-width="1.5"/><rect x="6.6" y="5" width="2.8" height="8" rx=".6" fill="currentColor"/><rect x="11.1" y="5" width="2.8" height="8" rx=".6" fill="currentColor"/><rect x="15.6" y="5" width="2.8" height="8" rx=".6" fill="currentColor"/></svg>';
+function pianoInfo(src) { const bt = /bluetooth/i.test(src || ''); return { bt, name: String(src || '').replace(/\s*bluetooth\s*/ig, ' ').trim() || 'Digital piano' }; }
+function pianoCardHtml(src) {
+  if (!src) return `<span class="picon">${PIANO_ICON}</span><span class="pmeta"><b>No piano connected</b><small>Plug in USB or connect by Bluetooth below</small></span>`;
+  const p = pianoInfo(src);
+  return `<div class="pianorow"><span class="picon">${PIANO_ICON}<span class="pdot"></span></span><span class="pmeta"><b>${esc(p.name)}</b><small><span class="pbadge ${p.bt ? 'bt' : 'usb'}">${p.bt ? BT_ICON + ' Bluetooth' : USB_ICON + ' USB'}</span> Connected</small></span></div>`;
+}
 function renderPianoPanel() {
   const ios = platformName() === 'ios';
-  $('pianoStatus').textContent = MIDI.on ? `🎹 Connected: ${MIDI.sources.join(', ')}` : 'No piano connected.';
+  $('pianoStatus').className = 'pianocard' + (MIDI.on ? '' : ' off');
+  $('pianoStatus').innerHTML = MIDI.on ? MIDI.sources.map(pianoCardHtml).join('') : pianoCardHtml(null);
   $('btMidiBtn').classList.toggle('hidden', !ios);
+  $('btHelp').classList.toggle('hidden', !ios);
   $('pianoHelp').innerHTML = ios
     ? 'Plug in a USB cable, or tap <b>Connect a Bluetooth piano</b> and choose your piano (for a Roland FP-90X: <b>FP-90X MIDI</b>). Connect it here, not in the iPhone or iPad Bluetooth settings.'
     : NATIVE ? 'Piano connection is coming to the Android app. For now TuneTwin listens with the microphone.'
     : 'Piano connection works in the TuneTwin app for iPhone and iPad. In the browser, TuneTwin listens with the microphone.';
 }
-$('btMidiBtn').addEventListener('click', async () => {
-  if (!MIDI.plugin) { toast('Piano connection isn’t available on this device'); return; }
+async function openBtPanel() {
   try {
     const r = await MIDI.plugin.bluetooth();
-    midiDevices(r.sources || []);
-    if (!(r.sources || []).length) toast('No piano connected. Switch the piano on and try again.');
+    let src = r.sources || [];
+    // the MIDI driver can take a few seconds to bring a Bluetooth piano online after the panel closes
+    for (let i = 0; i < 6 && !src.length; i++) { await sleep(1000); try { src = (await MIDI.plugin.sources()).sources || []; } catch (e) {} }
+    midiDevices(src);
+    if (!src.length) {
+      toast('No piano connected. Switch the piano on and try again.');
+      try { const d = await MIDI.plugin.diag(); console.log('TuneTwin MIDI diag ' + JSON.stringify(d)); } catch (e) {}
+    }
   } catch (e) { toast('Couldn’t open Bluetooth: ' + (e.message || e)); }
+}
+// Check permission, power and what's advertising before opening Apple's panel, so "searching…" is explained.
+$('btMidiBtn').addEventListener('click', async () => {
+  if (!MIDI.plugin) { toast('Piano connection isn’t available on this device'); return; }
+  const diag = $('btDiag'), say = h => { diag.innerHTML = h; diag.classList.remove('hidden'); };
+  $('btMidiAny').classList.add('hidden');
+  if (!MIDI.plugin.btCheck) { openBtPanel(); return; }
+  say('🔍 Checking Bluetooth and looking for your piano… (about 6 seconds)');
+  let c;
+  try { c = await MIDI.plugin.btCheck(); } catch (e) { say(''); openBtPanel(); return; }
+  if (c.auth === 'denied' || c.auth === 'restricted' || c.state === 'unauthorized') {
+    say('🔒 <b>Bluetooth is turned off for TuneTwin.</b> Open the iPad’s <b>Settings › TuneTwin</b>, turn on <b>Bluetooth</b>, then come back and try again.'); return;
+  }
+  if (c.state === 'off') { say('📴 <b>Bluetooth is off on this iPad.</b> Turn it on in Control Centre or Settings › Bluetooth, then try again.'); return; }
+  if (c.state !== 'on') { say('This device can’t use Bluetooth MIDI (' + esc(c.state) + ').'); return; }
+  const found = c.found || [], connected = c.connected || [];
+  if (found.length) { say('✅ Found: <b>' + found.map(esc).join(', ') + '</b>. Opening Apple’s Bluetooth panel: tap it until it says <b>Connected</b>, then tap <b>Done</b>.'); openBtPanel(); return; }
+  if (connected.length) {
+    say('🔗 <b>' + connected.map(esc).join(', ') + '</b> is already connected to this iPad, but not to TuneTwin, so it isn’t advertising. Either: <br>• in the iPad’s <b>Settings › Bluetooth</b>, tap ⓘ next to it › <b>Forget This Device</b>, or<br>• close the other music app that’s using it (e.g. Roland Piano App),<br>then switch the piano off and on and try again. You can also open Apple’s panel to disconnect and reconnect it there.');
+    $('btMidiAny').classList.remove('hidden'); return;
+  }
+  say('🔎 <b>No Bluetooth MIDI piano found nearby.</b> What the iPad’s Bluetooth settings show is usually the piano’s <b>audio</b> connection (e.g. “FP-90X AUDIO”), which is separate from MIDI. Check:<br>• the piano is on and its <b>Bluetooth</b> light is on,<br>• it isn’t connected by MIDI to another phone, tablet or app (close Roland Piano App, GarageBand),<br>• then switch the piano off and on and try again.');
+  $('btMidiAny').classList.remove('hidden');
 });
+$('btMidiAny').addEventListener('click', () => { $('btMidiAny').classList.add('hidden'); openBtPanel(); });
 $('inputSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || rec) return; MIDI.input = b.dataset.v; S.settings.midiInput = MIDI.input; saveSettings(); renderMidiUI(); });
 const useMidi = () => MIDI.on && MIDI.input === 'midi';
 function midiEvent(st, d1, d2) {
