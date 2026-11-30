@@ -887,6 +887,12 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <label class="chk"><input type="checkbox" id="sGems"> <span><b style="color:var(--ink)">💎 Gems</b>: earn gems in Note Quest, ear training, the tuner and the metronome. Turning this off hides gems everywhere; gems you’ve earned are kept.</span></label>
     <p class="small mute">TuneTwin logs practice by itself while you <b>record</b> or <b>listen</b>, for the piece you’re working on. Keeping the app open doesn’t count. You can also use the timer on the Practice screen for practice without recording.</p>
   </div>
+  <div class="panel sec" data-tab="practice" id="pianoPanel">
+    <h2>🎹 Digital piano</h2>
+    <p class="small" id="pianoStatus" style="font-weight:600">No piano connected.</p>
+    <p class="small mute" id="pianoHelp">Connect a digital piano with a USB cable, or by Bluetooth MIDI, and TuneTwin records exactly which keys you press.</p>
+    <div class="row" style="margin-top:10px"><button id="btMidiBtn">🔵 Connect a Bluetooth piano</button></div>
+  </div>
   <div class="panel sec" data-tab="data">
     <h2>Sample &amp; reset</h2>
     <label class="chk"><input type="checkbox" id="sSample"> <span>Show the sample piece (Twinkle Twinkle) while I have no pieces of my own</span></label>
@@ -2440,6 +2446,7 @@ $('pRemove').addEventListener('click', async () => {
 function renderSettings() {
   $('sPause').checked = S.settings.pauseOnLeave !== false;
   $('sGems').checked = FEATURES.gems;
+  renderPianoPanel();
   $('sSample').checked = !S.settings.hideSample;
 }
 $('sPause').addEventListener('change', async e => { S.settings.pauseOnLeave = e.target.checked; await saveSettings(); });
@@ -3986,7 +3993,28 @@ function renderMidiUI() {
   if (on) { segSet('inputSeg', MIDI.input); $('midiName').textContent = '🎹 ' + MIDI.sources[0]; }
   $('nqMidi').classList.toggle('hidden', !on);
   if (on) $('nqMidi').textContent = `🎹 ${MIDI.sources[0]} is connected: press a key on your piano to answer, in any mode.`;
+  renderPianoPanel();
 }
+
+// Bluetooth MIDI: the native plugin opens Apple's "Bluetooth MIDI devices" panel. Once the piano is
+// connected there it appears as a normal MIDI source, so recording and Note Quest use it like USB.
+function renderPianoPanel() {
+  const ios = platformName() === 'ios';
+  $('pianoStatus').textContent = MIDI.on ? `🎹 Connected: ${MIDI.sources.join(', ')}` : 'No piano connected.';
+  $('btMidiBtn').classList.toggle('hidden', !ios);
+  $('pianoHelp').innerHTML = ios
+    ? 'Plug in a USB cable, or tap <b>Connect a Bluetooth piano</b> and choose your piano (for a Roland FP-90X: <b>FP-90X MIDI</b>). Connect it here, not in the iPhone or iPad Bluetooth settings.'
+    : NATIVE ? 'Piano connection is coming to the Android app. For now TuneTwin listens with the microphone.'
+    : 'Piano connection works in the TuneTwin app for iPhone and iPad. In the browser, TuneTwin listens with the microphone.';
+}
+$('btMidiBtn').addEventListener('click', async () => {
+  if (!MIDI.plugin) { toast('Piano connection isn’t available on this device'); return; }
+  try {
+    const r = await MIDI.plugin.bluetooth();
+    midiDevices(r.sources || []);
+    if (!(r.sources || []).length) toast('No piano connected. Switch the piano on and try again.');
+  } catch (e) { toast('Couldn’t open Bluetooth: ' + (e.message || e)); }
+});
 $('inputSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || rec) return; MIDI.input = b.dataset.v; S.settings.midiInput = MIDI.input; saveSettings(); renderMidiUI(); });
 const useMidi = () => MIDI.on && MIDI.input === 'midi';
 function midiEvent(st, d1, d2) {

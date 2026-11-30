@@ -1,9 +1,12 @@
 import Foundation
 import Capacitor
 import CoreMIDI
+import CoreAudioKit
+import UIKit
 
 /// Reads notes from a USB (or Bluetooth) MIDI keyboard with CoreMIDI and sends them to the web app.
 /// JS: Capacitor.registerPlugin('TTMidi'); start() -> { sources: [String] };
+/// bluetooth() opens Apple's Bluetooth MIDI panel and resolves with { sources } when it is closed;
 /// events: 'midi' { m: [[status, data1, data2], ...] }, 'devices' { sources: [String] }.
 @objc(TTMidiPlugin)
 public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin {
@@ -11,7 +14,8 @@ public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin {
     public let jsName = "TTMidi"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "start", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "sources", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "sources", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "bluetooth", returnType: CAPPluginReturnPromise)
     ]
 
     private var client = MIDIClientRef()
@@ -43,6 +47,29 @@ public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin {
 
     @objc func sources(_ call: CAPPluginCall) {
         call.resolve(["sources": sourceNames()])
+    }
+
+    /// Shows Apple's Bluetooth MIDI panel. A piano connected there becomes a normal CoreMIDI source,
+    /// so the setup-changed notification connects it like a USB keyboard.
+    @objc func bluetooth(_ call: CAPPluginCall) {
+        DispatchQueue.main.async { [weak self] in
+            guard let self = self, let presenter = self.bridge?.viewController else {
+                call.reject("Bluetooth panel unavailable"); return
+            }
+            let panel = CABTMIDICentralViewController()
+            panel.title = "Bluetooth piano"
+            let nav = UINavigationController(rootViewController: panel)
+            nav.modalPresentationStyle = .formSheet
+            nav.isModalInPresentation = true // close with Done so the result is always sent back
+            panel.navigationItem.rightBarButtonItem = UIBarButtonItem(systemItem: .done, primaryAction: UIAction { [weak self, weak nav] _ in
+                nav?.dismiss(animated: true) {
+                    guard let self = self else { return }
+                    self.connectAll()
+                    call.resolve(["sources": self.sourceNames()])
+                }
+            })
+            presenter.present(nav, animated: true)
+        }
     }
 
     private func connectAll() {
