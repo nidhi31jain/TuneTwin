@@ -30,9 +30,9 @@ The app stays named **TuneTwin**; "Practice coach" is a feature inside it. Desig
 - [x] Coach rules (`coachIssues`): weak area → why → recommended exercise for that passage (the Technique Lab table), with Loop-this-spot and metronome buttons.
 - [x] "Performance analysis" and "Practice coach" on the Learn results; coach tip under the Learn bar.
 - [x] Today's plan on Home (`planToday`): warm-up from the top weak area, focus piece (target, exam date, score gap, days since played), run-through, Note Quest or ear training; tick off items.
-- [ ] Trends over several takes (e.g. "your tempo consistency improved from 55% to 78% this week").
-- [ ] Speed trainer: raise the loop tempo after each clean repeat.
-- [ ] Coach summary in the progress report.
+- [x] Trends over several takes (e.g. "your tempo consistency improved from 55% to 78% this week").
+- [x] Speed trainer: the loop gets faster after each repeat (start %, step, every N repeats, up to %); "Not clean" holds the speed; the reached speed becomes the piece's tempo. Not yet automatic "clean" detection.
+- [x] Coach summary in the progress report (metrics, focus, exercise, trend per piece).
 
 ### Phase 2: real scores
 

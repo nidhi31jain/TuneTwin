@@ -318,6 +318,12 @@ label.chk input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 .coachfb .cq b{font-size:16px}
 .cex{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--paper);font-size:14px}
 .cmore{margin-top:10px;display:grid;gap:4px;font-size:13px}
+.sttrain{margin-top:10px;padding:12px 14px;border-radius:14px;background:var(--blue-bg)}
+.sttrain select{width:auto;flex:none;min-height:32px;padding:2px 24px 2px 8px;font-size:14px}
+.stnow{font:800 16px var(--round)}
+#stHold.on{background:var(--amber);color:#fff;border-color:var(--amber)}
+.trend{margin-top:10px;display:grid;gap:4px;font-size:13.5px}
+.trend .up{color:var(--green);font-weight:700}.trend .down{color:var(--red);font-weight:700}
 .pcard{display:block;width:100%;text-align:left;border:2px solid transparent;border-radius:20px;padding:16px;background:var(--paper);box-shadow:var(--shadow);min-height:0;font-weight:400}
 .pcard.cur{border-color:var(--blue)}
 .pcard .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -742,7 +748,17 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <button class="listen" id="nvPlay" data-pausable="1">▶ Listen</button>
       <button class="listen" id="loopBtn" data-pausable="1" data-idle="🔁 Loop selection" data-busy="■ Stop loop" disabled>🔁 Loop selection</button>
       <button class="link hidden" id="selClear">Clear selection</button>
+      <label class="chk" style="min-height:40px" title="Speed trainer: the loop gets a little faster after each repeat"><input type="checkbox" id="stOn"> 🚀 Speed trainer</label>
       <label class="chk" style="margin-left:auto;min-height:40px"><input type="checkbox" id="nvNames"> Note names</label>
+    </div>
+    <div class="sttrain hidden" id="stBox">
+      <div class="row" style="gap:8px;align-items:center">
+        <span class="small"><b>🚀 Speed trainer</b> Start at</span><select id="stFrom"><option>50</option><option>60</option><option selected>70</option><option>80</option><option>90</option></select><span class="small">% · add</span>
+        <select id="stStep"><option value="2">2%</option><option value="5" selected>5%</option><option value="10">10%</option></select><span class="small">every</span>
+        <select id="stEvery"><option value="1" selected>repeat</option><option value="2">2 repeats</option><option value="3">3 repeats</option></select><span class="small">up to</span>
+        <select id="stTo"><option>90</option><option selected>100</option><option>110</option><option>120</option></select><span class="small">%</span>
+      </div>
+      <div class="row" style="gap:10px;align-items:center;margin-top:8px"><span class="stnow" id="stNow">Select a section, then press 🔁 Loop selection.</span><button id="stHold" class="hidden" data-nolab>✋ Not clean: stay at this speed</button></div>
     </div>
     <p class="small mute" id="selInfo" style="margin:6px 0 0">Drag across the bar above to select a section to repeat. Tap the notes or the bar to play from there.</p>
     <div class="legend hidden" id="nvLegend"><span><i style="background:var(--blue)"></i>Matched</span><span><i style="background:var(--amber)"></i>Close or timing slip</span><span><i style="background:var(--red)"></i>Different from the original</span></div>
@@ -3408,7 +3424,7 @@ function trackUrl(tr) { if (!tr.url) tr.url = URL.createObjectURL(tr.blob || wav
 function playerFinish() {
   const el = player.el; if (!el) return;
   if (!el.paused) el.pause();
-  cancelAnimationFrame(player.raf); player.raf = 0; player.loop = null; player.end = null; player.monitor = null;
+  cancelAnimationFrame(player.raf); player.raf = 0; player.loop = null; player.end = null; player.monitor = null; player.onWrap = null;
   if (playInfo && playInfo.el === el) playInfo = null;
   const d = player.done; player.done = null; if (d) d();
 }
@@ -3434,7 +3450,7 @@ function playTrack(which, o) {
     const monitor = () => {
       if (el.paused) return;
       const t = el.currentTime;
-      if (player.loop && t >= player.loop.b - 0.02) el.currentTime = player.loop.a;
+      if (player.loop && t >= player.loop.b - 0.02) { el.currentTime = player.loop.a; if (player.onWrap) player.onWrap(el); }
       else if (!player.loop && player.end != null && t >= player.end) { playerFinish(); return; }
       player.raf = requestAnimationFrame(monitor);
     };
@@ -3571,8 +3587,20 @@ $('loopBtn').addEventListener('click', async () => {
   stopListen(); stopPlay();
   const tok = ++listenTok;
   listenBtn = b; setListen(b, true); actBegin(S.cur);
-  await playTrack(w, { t0: s.a, loop: s, rate: w === 'ref' ? tempoRate() : 1 });
+  const st = $('stOn').checked && w === 'ref';
+  if (st) { ST.rate = +$('stFrom').value / 100; ST.start = ST.rate; ST.reps = 0; ST.hold = false; ST.max = ST.rate; stRender(); }
+  const pr = playTrack(w, { t0: s.a, loop: s, rate: st ? ST.rate : w === 'ref' ? tempoRate() : 1 });
+  if (st) player.onWrap = el => {
+    ST.reps++;
+    const every = +$('stEvery').value, to = +$('stTo').value / 100, step = +$('stStep').value / 100;
+    if (!ST.hold && ST.reps % every === 0) ST.rate = Math.min(to, Math.round((ST.rate + step) * 100) / 100);
+    ST.hold = false; ST.max = Math.max(ST.max, ST.rate);
+    el.playbackRate = ST.rate; if (METRO.on) metroStart();
+    stRender();
+  };
+  await pr;
   actEnd();
+  if (st) await stFinish();
   if (tok === listenTok && listenBtn === b) stopListen();
 });
 
@@ -3674,6 +3702,53 @@ function coachBox(p, t, where) {
     ${more.length ? `<div class="cmore">${more.map(x => `<div><span>${x.icon}</span> ${esc(x.what)} <span class="mute">${esc(x.ex)}</span></div>`).join('')}</div>` : ''}
   </div>`;
 }
+
+// ================= speed trainer: the loop gets faster after each repeat =================
+const ST = { rate: 0.7, start: 0.7, reps: 0, hold: false, max: 0, active: false };
+function stRender() {
+  const on = $('stOn').checked, playing = on && listenBtn === $('loopBtn') && NV.which === 'ref';
+  $('stBox').classList.toggle('hidden', !on);
+  $('stHold').classList.toggle('hidden', !playing);
+  $('stHold').classList.toggle('on', ST.hold);
+  const to = +$('stTo').value;
+  $('stNow').textContent = !playing ? (NV.which !== 'ref' ? 'The speed trainer works on the original: switch the notes view to Original.' : 'Select a section, then press 🔁 Loop selection.')
+    : `Repeat ${ST.reps + 1} · ${Math.round(ST.rate * 100)}%${Math.round(ST.rate * 100) >= to ? ' · target reached 🎉' : ''}${ST.hold ? ' · staying at this speed' : ''}`;
+}
+async function stFinish() {
+  const p = curPiece(), reached = Math.round(ST.max * 100);
+  if (p && ST.max > ST.start) { await setTempo(ST.max); status2(`Speed trainer: you reached ${reached}% in ${ST.reps} repeats. The tempo for this piece is now ${reached}%.`); }
+  stRender();
+}
+$('stOn').addEventListener('change', () => { if ($('stOn').checked && NV.which !== 'ref' && tracks.ref) { const b = document.querySelector('#nvSeg [data-nv="ref"]'); if (b) b.click(); } stRender(); });
+['stFrom', 'stStep', 'stEvery', 'stTo'].forEach(id => $(id).addEventListener('change', stRender));
+$('stHold').addEventListener('click', () => { ST.hold = !ST.hold; stRender(); });
+
+// ================= coach trends: how each skill has changed across takes =================
+const TREND_KEYS = [['overall', 'Score', t => t.overall], ['notes', 'Note accuracy', t => t.notes], ['rhythm', 'Rhythm accuracy', t => (t.metrics && t.metrics.rhythm != null ? t.metrics.rhythm : t.timing)],
+  ['tempoCons', 'Tempo consistency', t => t.metrics && t.metrics.tempoCons], ['dyn', 'Dynamics', t => t.metrics && t.metrics.dyn], ['artic', 'Articulation', t => t.metrics && t.metrics.artic], ['hands', 'Hand balance', t => t.metrics && t.metrics.hands]];
+function takesOf(pid) { return (pid === 'sample' ? SAMPLE.takes : S.takes[pid] || []).slice().sort((x, y) => x.at.localeCompare(y.at)); }
+function coachTrend(pid) {
+  const all = takesOf(pid), now = Date.now();
+  for (const [days, label] of [[7, 'this week'], [30, 'this month']]) {
+    const tk = all.filter(t => now - new Date(t.at).getTime() <= days * DAY);
+    if (tk.length < 2) continue;
+    const out = [];
+    TREND_KEYS.forEach(([k, name, f]) => {
+      const vals = tk.map(f).filter(v => v != null); if (vals.length < 2) return;
+      const n = Math.min(2, Math.floor(vals.length / 2)) || 1, a = Math.round(avgOf(vals.slice(0, n))), b = Math.round(avgOf(vals.slice(-n)));
+      if (Math.abs(b - a) >= 4) out.push({ k, name, from: a, to: b, d: b - a, label });
+    });
+    out.sort((x, y) => Math.abs(y.d) - Math.abs(x.d));
+    if (out.length) return out;
+  }
+  return [];
+}
+const trendText = t => `${t.name} ${t.d > 0 ? 'up' : 'down'} from ${t.from}% to ${t.to}% ${t.label}`.replace(/Score (up|down) from (\d+)% to (\d+)%/, 'Score $1 from $2 to $3');
+function trendHtml(pid, max) {
+  const tr = coachTrend(pid).slice(0, max || 3); if (!tr.length) return '';
+  return `<div class="trend">${tr.map(t => `<div><span class="${t.d > 0 ? 'up' : 'down'}">${t.d > 0 ? '📈' : '📉'} ${esc(trendText(t))}</span></div>`).join('')}</div>`;
+}
+
 // ---- today's plan: from targets, exam dates, weak spots and how long since each piece was played ----
 function planToday() {
   const all = instPieces(), pl = all.filter(p => !p.sample).length ? all.filter(p => !p.sample) : all;
@@ -3704,6 +3779,7 @@ function renderCoachHome() {
   const done = planDone(), n = plan.items.filter(i => done[i.id]).length;
   el.innerHTML = `<div class="cohead"><span class="ic">🧭</span><div><span class="kk">Practice coach · today’s plan</span><b>${plan.goal} min · ${n} of ${plan.items.length} done</b></div></div>
     ${plan.top ? `<div class="conext"><span>${plan.top.icon}</span><div><b>Your next step:</b> ${esc(plan.top.what)}</div></div>` : ''}
+    ${trendHtml(plan.focus.id, 1)}
     <div class="coplan">${plan.items.map(i => {
       const a = i.act, attrs = a.go ? `data-go="${a.go}"` : `data-coach="${a.coach}"${a.bpm ? ` data-bpm="${a.bpm}"` : ''}${a.pid ? ` data-pid="${esc(a.pid)}"` : ''}`;
       return `<div class="coitem${done[i.id] ? ' done' : ''}"><button class="cochk" data-plan="${i.id}" aria-label="${done[i.id] ? 'Mark as not done' : 'Mark as done'}" data-nolab>${done[i.id] ? '✓' : ''}</button><button class="cogo" ${attrs} data-nolab><span class="cm">${i.min} min</span><span class="cx"><b>${i.icon} ${esc(i.t)}</b><small>${esc(i.s)}</small></span><span class="chev">›</span></button></div>`;
@@ -3721,7 +3797,7 @@ document.addEventListener('click', async e => {
 function renderCoachLearn(p, take) {
   const el = $('coachRes'); if (!el) return;
   if (!take) { el.innerHTML = ''; return; }
-  el.innerHTML = `<h3 style="margin-top:22px">Performance analysis</h3>${metricBars(take)}${coachBox(p, take, 'learn')}`;
+  el.innerHTML = `<h3 style="margin-top:22px">Performance analysis</h3>${metricBars(take)}${coachBox(p, take, 'learn')}${p.sample ? '' : trendHtml(p.id, 3)}`;
 }
 
 // ================= Learn: choose a new piece or one I'm working on =================
@@ -3794,7 +3870,8 @@ function certData() {
   const nqT = nq.reduce((a, e) => a + e.tries, 0), nqS = nq.reduce((a, e) => a + e.score, 0), nqRt = nq.filter(e => e.avgMs);
   Object.assign(d, { gems: gemTotal(d.from), gemsAll: gemTotal(), nqSecs: nq.reduce((a, e) => a + e.secs, 0), nqRounds: nq.length, nqAcc: nqT ? Math.round(100 * nqS / nqT) : null,
     nqSpeed: nqRt.length ? nqRt.reduce((a, e) => a + e.avgMs, 0) / nqRt.length / 1000 : null, earRounds: er.length, earAvg: er.length ? Math.round(10 * er.reduce((a, e) => a + e.score, 0) / er.length) / 10 : null, toolSecs: tl.reduce((a, e) => a + (e.secs || 0), 0) });
-  return Object.assign(d, { goal, streak: goalStreak(ss, goal), hrs, medals, next, takesN: takes.length, avg, best, exams, examBest, onTrack, reached,
+  const coach = d.pieces.map(x => { const t = lastTakeOf(x.p.id); if (!t) return null; const is = coachIssues(x.p, t)[0]; return { p: x.p, t, rows: metricRows(t), issue: is, trend: coachTrend(x.p.id)[0] }; }).filter(Boolean).slice(0, 6);
+  return Object.assign(d, { coach, goal, streak: goalStreak(ss, goal), hrs, medals, next, takesN: takes.length, avg, best, exams, examBest, onTrack, reached,
     name: pr && pr.name ? pr.name : 'TuneTwin student', inst: S.inst === 'all' ? 'All instruments' : instLabel(S.inst), sample: isSample() });
 }
 const xe = v => esc(String(v));
@@ -3875,6 +3952,26 @@ function certSvg(d, icon) {
     y += 74;
   });
   if (d.pieces.length > list.length) { g += `<text x="${M}" y="${y + 6}" font-family="${F}" font-size="13" fill="${MUTE}">and ${d.pieces.length - list.length} more</text>`; y += 20; }
+  // practice coach summary
+  if (d.coach && d.coach.length) {
+    y += 30;
+    g += `<text x="${M}" y="${y}" font-family="${F}" font-size="19" font-weight="800" fill="${INK}">Practice coach summary</text>`;
+    g += `<text x="${W - M}" y="${y}" text-anchor="end" font-family="${F}" font-size="12.5" fill="${MUTE}">from the latest take of each piece, worked out on this device</text>`;
+    y += 14;
+    const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
+    d.coach.forEach(c => {
+      const hasTr = !!c.trend, h = hasTr ? 104 : 86;
+      g += `<rect x="${M}" y="${y}" width="${cw}" height="${h}" rx="12" fill="#f8f9fd"/>`;
+      g += `<text x="${M + 16}" y="${y + 25}" font-family="${F}" font-size="16" font-weight="700" fill="${INK}">${xe(cut(c.p.title, 40))}</text>`;
+      g += `<text x="${W - M - 16}" y="${y + 25}" text-anchor="end" font-family="${F}" font-size="12.5" fill="${MUTE}">${xe(c.rows.map(([n, v]) => n.replace(' accuracy', '').replace(' consistency', '') + ' ' + Math.round(v) + '%').join(' · '))}</text>`;
+      if (c.issue) {
+        g += `<text x="${M + 16}" y="${y + 49}" font-family="${F}" font-size="14" font-weight="700" fill="${IND}">${xe(cut('Focus: ' + c.issue.what, 100))}</text>`;
+        g += `<text x="${M + 16}" y="${y + 70}" font-family="${F}" font-size="13" fill="${INK}">${xe(cut('Exercise: ' + c.issue.ex, 125))}</text>`;
+      }
+      if (hasTr) g += `<text x="${M + 16}" y="${y + 91}" font-family="${F}" font-size="13" font-weight="700" fill="${c.trend.d > 0 ? '#21a87a' : '#e5484d'}">${xe((c.trend.d > 0 ? '▲ ' : '▼ ') + trendText(c.trend))}</text>`;
+      y += h + 10;
+    });
+  }
   // footer + seal
   y += 26;
   g += `<line x1="${M}" x2="${W - M}" y1="${y}" y2="${y}" stroke="${GOLD}" stroke-width="1.5"/>`;
