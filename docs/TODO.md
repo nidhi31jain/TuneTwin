@@ -19,6 +19,29 @@ Decisions on the "TuneTwin Update" page (29 Nov 2026) and what's still open.
 - [ ] **Customisation store** (profile picture, wallpaper, theme, unlocked with achievement points). On hold because of GDPR: a profile photo, especially of a child, is personal data.
   - Lower-risk option if wanted later: a set of built-in avatars, wallpapers and themes to choose from or unlock with achievement points. No photo upload, nothing leaves the device.
 
+## Practice coach roadmap (from 1 Dec 2026)
+
+The app stays named **TuneTwin**; "Practice coach" is a feature inside it. Design rule: an **analysis engine** turns each take into numbers on the device; the **coaching engine** only reads those numbers (rules now, maybe a language model later), so audio never leaves the device.
+
+### Phase 1: on the device (started 1 Dec 2026)
+
+- [x] Analysis engine (`perfMetrics` in `www/index.html`): note accuracy, rhythm, tempo consistency, dynamics (loudness shape and range against the original), articulation (how long notes are held; exact with MIDI, estimated from audio), hand balance (digital piano via MIDI velocity), hardest passages with estimated bar numbers (assumes 4/4, needs a known tempo).
+- [x] Metrics saved on each take (`take.metrics`).
+- [x] Coach rules (`coachIssues`): weak area → why → recommended exercise for that passage (the Technique Lab table), with Loop-this-spot and metronome buttons.
+- [x] "Performance analysis" and "Practice coach" on the Learn results; coach tip under the Learn bar.
+- [x] Today's plan on Home (`planToday`): warm-up from the top weak area, focus piece (target, exam date, score gap, days since played), run-through, Note Quest or ear training; tick off items.
+- [ ] Trends over several takes (e.g. "your tempo consistency improved from 55% to 78% this week").
+- [ ] Speed trainer: raise the loop tempo after each clean repeat.
+- [ ] Coach summary in the progress report.
+
+### Phase 2: real scores
+
+- [ ] MusicXML import, score with real bar numbers (replaces estimated bars), wait mode and hands separately with MIDI, loop by bars.
+
+### Phase 3: needs a server or accounts
+
+- [ ] Chat coach with a language model (reads only the numbers), Teacher Connect. Decide hosting, cost per user and parental consent (GDPR) first.
+
 ## Later: "Tempo" AI practice coach
 
 Not required for now. Rules from the design page, to keep for when it's built:

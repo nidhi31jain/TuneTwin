@@ -290,6 +290,34 @@ label.chk input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 .exdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.exdots i.done{background:#e23a50}.exdots i.cur{background:#e23a50;box-shadow:0 0 0 4px rgba(226,58,80,.2)}
 .expast{grid-template-columns:118px minmax(0,1fr) 56px}
 @media(max-width:560px){.expast{grid-template-columns:72px minmax(0,1fr) 44px}}
+.coach{margin-top:10px;background:var(--paper);border-radius:22px;padding:14px 16px;box-shadow:var(--shadow)}
+.cohead{display:flex;align-items:center;gap:12px}
+.cohead .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(140deg,#7357ff,#3a8dff);flex:none}
+.cohead .kk,.coachfb .ck,.cex .kk{display:block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mute)}
+.cohead b{font-size:16px}
+.conext{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding:10px 12px;border-radius:14px;background:var(--blue-bg);font-size:14px}
+.conext>span{font-size:18px}
+.coplan{display:flex;flex-direction:column;margin-top:8px}
+.coitem{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line)}
+.coitem:first-child{border-top:0}
+.cochk{width:28px;height:28px;min-height:28px;min-width:28px;padding:0;border-radius:50%;border:2px solid var(--line);background:transparent;font-weight:800;color:#fff;flex:none}
+.coitem.done .cochk{background:var(--green);border-color:var(--green)}
+.coitem.done .cx b{text-decoration:line-through;opacity:.6}
+.cogo{flex:1;display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;border:0;background:transparent;box-shadow:none;padding:8px 2px;min-height:52px;font-weight:400;min-width:0}
+.cogo .cm{font:800 13px var(--round);color:var(--blue);min-width:48px;flex:none}
+.cogo .cx{flex:1;min-width:0}.cogo .cx b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cogo .cx small{display:block;color:var(--mute);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cogo .chev{color:var(--mute);font-size:20px}
+[data-density="compact"] .cogo .cx small{display:none}[data-density="compact"] .cogo{min-height:40px;padding:4px 2px}
+.mbars{display:grid;gap:8px;margin-top:8px}
+.mbar{display:grid;grid-template-columns:150px 1fr 48px;gap:10px;align-items:center;font-size:14px}
+.mbar .tr{height:10px;border-radius:99px;background:var(--sunk);overflow:hidden}.mbar .tr i{display:block;height:100%;border-radius:99px}
+.mbar b{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:520px){.mbar{grid-template-columns:110px 1fr 40px;font-size:13px}}
+.coachfb{margin-top:16px;border-radius:18px;padding:14px 16px;background:var(--blue-bg)}
+.coachfb .cq{display:flex;gap:10px;align-items:flex-start;margin-top:6px}.coachfb .ci{font-size:22px}
+.coachfb .cq b{font-size:16px}
+.cex{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--paper);font-size:14px}
+.cmore{margin-top:10px;display:grid;gap:4px;font-size:13px}
 .pcard{display:block;width:100%;text-align:left;border:2px solid transparent;border-radius:20px;padding:16px;background:var(--paper);box-shadow:var(--shadow);min-height:0;font-weight:400}
 .pcard.cur{border-color:var(--blue)}
 .pcard .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -614,6 +642,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <button class="banner hidden" id="timerBanner" data-go="time"><span class="dot"></span><span id="bannerTxt">Timer running</span><span class="clk" id="bannerClk">0:00</span></button>
   <button class="banner hidden" id="bkRemind" data-go="profile" data-settab="data" style="background:var(--blue-bg);color:var(--blue)"><span>☁️</span><span id="bkRemindTxt">Back up your progress to iCloud Drive or Google Drive</span><span class="clk" style="font-size:16px">›</span></button>
   <div class="hero" id="hero"></div>
+  <div class="coach hidden" id="coachCard"></div>
   <div class="tiles">
     <button class="tile t-learn" data-go="learn"><span class="ic"><svg><use href="#i-wave"/></svg></span><span><span class="tbig" id="tlBig">–</span><span class="nm" style="display:block">Learn a piece</span><span class="sub" id="tlSub" style="display:block">Record &amp; compare</span></span></button>
     <button class="tile t-time" data-go="time"><span class="ic"><svg><use href="#i-clock"/></svg></span><span><span class="tbig" id="ttBig">0 min</span><span class="nm" style="display:block">Practice time</span><span class="sub" id="ttSub" style="display:block">Today</span></span></button>
@@ -725,6 +754,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <div><div class="big" id="overall">–</div><div id="verdict" style="font-weight:600"></div></div>
       <div class="cats" id="tStats" style="margin-top:0"></div>
     </div>
+    <div id="coachRes"></div>
     <h3 style="margin-top:22px">Your marked take</h3>
     <p class="small mute">Each block is about one second. Tap one to hear the original and then your version.</p>
     <div class="strip" id="strip"></div>
@@ -1362,8 +1392,10 @@ function analyse(xr, xu, opts) {
     tempo[i] = Math.min(200, Math.max(40, slope > 0 ? 100 * ratio / slope : 200));
   }
   const refMidi = new Float64Array(n), userMidi = new Float64Array(n), v = new Float64Array(n).fill(NaN), cents = [];
+  const lr = new Float64Array(n), lu = new Float64Array(n), sl = new Uint8Array(n);
   for (let i = 0; i < n; i++) {
     const a = R.start + i, b = U.start + Math.round(wj[i]);
+    lr[i] = 20 * Math.log10(R.rms[a] + 1e-7); lu[i] = 20 * Math.log10(U.rms[b] + 1e-7); sl[i] = R.silent[a] || U.silent[b] ? 1 : 0;
     const rm = R.pitch[a], um = U.pitch[b];
     refMidi[i] = rm; userMidi[i] = NaN;
     if (R.silent[a]) continue;
@@ -1388,10 +1420,10 @@ function analyse(xr, xu, opts) {
 
   const C = Math.max(1, Math.round(fs)), chunks = [];
   for (let s = 0; s < n; s += C) {
-    const e = Math.min(n, s + C); let sv = 0, k = 0, st = 0;
-    for (let i = s; i < e; i++) if (isFinite(v[i])) { sv += v[i]; st += tempo[i]; k++; }
+    const e = Math.min(n, s + C); let sv = 0, k = 0, st = 0, dr = 0, du = 0, kd = 0;
+    for (let i = s; i < e; i++) { if (isFinite(v[i])) { sv += v[i]; st += tempo[i]; k++; } if (!sl[i]) { dr += lr[i]; du += lu[i]; kd++; } }
     chunks.push({
-      score: k ? sv / k : null, tempo: k ? st / k : null,
+      score: k ? sv / k : null, tempo: k ? st / k : null, dr: kd ? dr / kd : null, du: kd ? du / kd : null,
       r0: (R.start + s) / fs, r1: (R.start + e) / fs,
       u0: (U.start + wj[s]) / fs, u1: (U.start + wj[e - 1] + 1) / fs,
       x0: s / n, x1: e / n
@@ -2492,13 +2524,17 @@ $('compare').addEventListener('click', async () => {
     const r = analyse(xr, tracks.user.x, { chromaOnly: inst.chromaOnly });
     if (off) { for (let i = 0; i < r.n; i++) r.refT[i] += off; r.chunks.forEach(c => { c.r0 += off; c.r1 += off; }); r.moments.forEach(m => { m.r0 += off; m.r1 += off; }); }
     result = r; renderResult(p);
+    const ut0 = tracks.user, rt0 = tracks.ref;
+    if (ut0.midiNotes && !Array.isArray(rt0.notes) && rt0.notesP) { status2('Analysing your touch and articulation…'); try { rt0.notes = await Promise.race([rt0.notesP, new Promise(res => setTimeout(() => res(undefined), 8000))]) || rt0.notes; } catch (x) {} }
+    const metrics = perfMetrics(r, { refNotes: Array.isArray(rt0.notes) ? rt0.notes : null, userNotes: Array.isArray(ut0.notes) ? ut0.notes : null, userMidi: !!ut0.midiNotes, piano: p.instrument === 'piano', bpm: origBpm(), whole: scope === 'all' });
+    { const s = r.scores; renderCoachLearn(p, { overall: s.overall, notes: Math.round(s.notes), timing: Math.round(s.timing), tuning: s.tuning == null ? null : Math.round(s.tuning), speed: Math.round(s.speed), metrics }); }
     if (!p.sample) {
-      const s = r.scores, take = { id: uid(), at: new Date().toISOString(), scope, overall: s.overall, notes: Math.round(s.notes), timing: Math.round(s.timing), tuning: s.tuning == null ? null : Math.round(s.tuning), speed: Math.round(s.speed), sec: scoreSections(p, r, scope) };
+      const s = r.scores, take = { id: uid(), at: new Date().toISOString(), scope, overall: s.overall, notes: Math.round(s.notes), timing: Math.round(s.timing), tuning: s.tuning == null ? null : Math.round(s.tuning), speed: Math.round(s.speed), sec: scoreSections(p, r, scope), metrics };
       const arr = S.takes[p.id] = (S.takes[p.id] || []).concat(take); if (arr.length > 400) arr.splice(0, arr.length - 400);
       const ut = tracks.user;
       if (ut) idb.put('take-' + take.id, ut.midiNotes && !ut.blob ? { name: ut.name, notes: ut.notes } : { name: ut.name, blob: ut.blob || wavBlob(ut.buf) });
-      renderReport(); renderMail(); await saveTakes(p.id);
-      status2('Saved to your progress. Tap any block in the strip to hear that spot.');
+      renderReport(); renderMail(); renderCoachHome(); renderTempo(); await saveTakes(p.id);
+      status2('Saved to your progress. See the coach’s advice below the scores.');
     } else status2('Sample comparison (not saved). Tap any block in the strip to hear that spot.');
   } catch (e) { status2('Something went wrong comparing these files.', true); }
   $('compare').disabled = false;
@@ -2669,6 +2705,7 @@ function renderHome() {
       </div>`;
   }
   const hn = $('heroNew'); if (hn) hn.addEventListener('click', () => openEditor(null));
+  renderCoachHome();
   // tiles
   const tk = curTakes(), last = tk[tk.length - 1];
   $('tlBig').textContent = last ? Math.round(last.overall) : '–';
@@ -3457,7 +3494,8 @@ function renderTempo() {
   const toolsHtml = `<div class="grp" title="Playback speed of the original${ob ? ` (original ≈ ${ob} bpm)` : ''}"><span class="lb">Tempo</span><button data-tempo="-" aria-label="Slower">−</button><button class="val" data-tempo="1" aria-label="Tempo ${Math.round(r * 100)}%, tap for normal speed">${Math.round(r * 100)}%</button><button data-tempo="+" aria-label="Faster">+</button></div>
     <div class="grp"><button class="metro${METRO.on ? ' on' : ''}" data-tempo="metro" aria-label="${METRO.on ? 'Stop metronome' : 'Start metronome'}">${METRO.on ? '■' : '🔔'}</button><button data-tempo="b-" aria-label="Fewer beats per minute">−</button><span class="val">♩${metroBpm()}</span><button data-tempo="b+" aria-label="More beats per minute">+</button></div>`;
   document.querySelectorAll('.lwtools').forEach(el => { el.innerHTML = toolsHtml; });
-  $('lwNote').textContent = lastTxt || 'Record yourself, and TuneTwin shows where your notes and timing differ from the original.';
+  { const lt = lastTakeOf(p.id), ci = lt ? coachIssues(p, lt)[0] : null;
+    $('lwNote').textContent = ci ? '🧭 Coach: ' + ci.what + (lastTxt ? ' · ' + lastTxt : '') : lastTxt || 'Record yourself, and TuneTwin shows where your notes and timing differ from the original.'; }
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-tempo]'); if (!b) return;
@@ -3537,6 +3575,154 @@ $('loopBtn').addEventListener('click', async () => {
   actEnd();
   if (tok === listenTok && listenBtn === b) stopListen();
 });
+
+
+// ================= Practice coach, part 1: the analysis engine (on this device) =================
+// Turns a compared take into numbers. The coach (below) only ever reads these numbers, never the audio.
+const avgOf = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
+function legatoRatio(notes) {
+  if (!notes || notes.length < 10) return null;
+  const g = chordStarts(notes.slice().sort((x, y) => x.t0 - y.t0)), rs = [];
+  for (let i = 0; i < g.length - 1; i++) {
+    const ioi = g[i + 1].t0 - g[i].t0; if (ioi < 0.08 || ioi > 1.5) continue;
+    rs.push(clamp(Math.max(...g[i].notes.map(n => n.t1 - n.t0)) / ioi, 0, 1.5));
+  }
+  if (rs.length < 8) return null;
+  rs.sort((a, b) => a - b); return rs[rs.length >> 1];
+}
+function perfMetrics(r, o) {
+  o = o || {};
+  const m = { notes: Math.round(r.scores.notes), rhythm: Math.round(r.scores.timing), speed: Math.round(r.scores.speed) };
+  // tempo consistency: how much the speed wanders through the take
+  const ts = r.chunks.filter(c => c.tempo != null && c.score != null).map(c => c.tempo);
+  if (ts.length >= 4) { const mu = avgOf(ts), sd = Math.sqrt(avgOf(ts.map(t => (t - mu) ** 2))); m.tempoCons = Math.round(clamp(100 - sd / mu * 300, 0, 100)); }
+  // dynamics: does the loud/soft shape follow the original, and is the range as wide?
+  const ch = r.chunks.filter(c => c.dr != null && c.du != null);
+  if (ch.length >= 5) {
+    const a = ch.map(c => c.dr), b = ch.map(c => c.du), ma = avgOf(a), mb = avgOf(b);
+    let sab = 0, saa = 0, sbb = 0; for (let i = 0; i < a.length; i++) { sab += (a[i] - ma) * (b[i] - mb); saa += (a[i] - ma) ** 2; sbb += (b[i] - mb) ** 2; }
+    const sa = Math.sqrt(saa / a.length), sb = Math.sqrt(sbb / a.length);
+    if (sa >= 1.5) {
+      const corr = sb > 0.3 ? sab / Math.sqrt(saa * sbb) : 0, ratio = sb / sa;
+      m.dyn = Math.round(100 * (0.6 * Math.max(0, corr) + 0.4 * clamp(1 - Math.abs(Math.log2(Math.max(ratio, 0.05))), 0, 1)));
+      m.dynRange = Math.round(ratio * 100) / 100; m.dynCorr = Math.round(corr * 100) / 100;
+    }
+  }
+  // articulation: how long notes are held compared with the gap to the next note
+  const lr = legatoRatio(o.refNotes), lu = legatoRatio(o.userNotes);
+  if (lr != null && lu != null) { m.artic = Math.round(100 * clamp(1 - Math.abs(lu - lr) / 0.5, 0, 1)); m.legRef = Math.round(lr * 100) / 100; m.legUser = Math.round(lu * 100) / 100; m.articSrc = o.userMidi ? 'midi' : 'audio'; }
+  // hand balance (digital piano only: MIDI says exactly how hard each key was pressed)
+  if (o.userMidi && o.piano && o.userNotes) {
+    const L = o.userNotes.filter(n => n.midi < 60 && n.amp != null), Rh = o.userNotes.filter(n => n.midi >= 60 && n.amp != null);
+    if (L.length >= 6 && Rh.length >= 6) { const d = avgOf(Rh.map(n => n.amp)) - avgOf(L.map(n => n.amp)); m.hands = Math.round(100 * clamp((d + 0.15) / 0.18, 0, 1)); m.handDiff = Math.round(d * 127); }
+  }
+  // the hardest passages, with estimated bar numbers when the tempo is known (4 beats a bar)
+  const start = r.refT[0];
+  m.spots = r.moments.slice().sort((x, y) => y.sev - x.sev).slice(0, 4).map(mo => {
+    const sp = { kind: mo.kind, r0: Math.round(mo.r0 * 100) / 100, r1: Math.round(mo.r1 * 100) / 100, avg: Math.round(mo.kind === 'notes' ? mo.avg * 100 : mo.avg) };
+    if (o.bpm && o.whole) { const bar = t => Math.floor((t - start) * o.bpm / 60 / 4) + 1; sp.b0 = bar(mo.r0); sp.b1 = Math.max(sp.b0, bar(mo.r1 - 0.01)); }
+    return sp;
+  });
+  return m;
+}
+
+// ================= Practice coach, part 2: what to practise next, and why =================
+// Plain rules (the "Technique Lab" table): each weak area maps to an exercise for the exact passage.
+function slowBpm(p) { const ob = p && p.origBpm, base = (p && p.bpm) || (ob ? Math.round(ob * ((p && p.tempo) || 1)) : 80); return Math.max(40, Math.round(base * 0.75 / 2) * 2); }
+const spotWhere = sp => !sp ? '' : sp.b0 ? (sp.b0 === sp.b1 ? `around bar ${sp.b0}` : `around bars ${sp.b0}–${sp.b1}`) : `at ${fmt(sp.r0)}–${fmt(sp.r1)}`;
+function coachIssues(p, t) {
+  if (!p || !t) return [];
+  const m = t.metrics || {}, out = [], slow = slowBpm(p), inst = INSTR[p.instrument] || INSTR.other;
+  const spot = kinds => (m.spots || []).find(x => kinds.includes(x.kind));
+  const add = (sev, area, icon, what, why, ex, act) => out.push({ sev, area, icon, what, why, ex, act: act || {} });
+  const notes = t.notes, rhythm = m.rhythm != null ? m.rhythm : t.timing;
+  if (notes != null && notes < 82) { const sp = spot(['notes']); add((82 - notes) * 1.2 + 10, 'notes', '🎯', `Some notes differ from the original${sp ? ' ' + spotWhere(sp) : ''}.`, `${notes}% of the notes matched.`, `Slow practice: play ${sp ? 'that passage' : 'the hardest passage'} hands separately at ♩ = ${slow}, saying the note names, then hands together.`, { spot: sp, bpm: slow }); }
+  else if (notes != null) { const sp = spot(['notes']); if (sp) add(7, 'notes', '🎯', `A few notes differ ${spotWhere(sp)}.`, `About ${sp.avg}% matched there.`, `Loop that spot slowly at ♩ = ${slow} until it is clean three times in a row.`, { spot: sp, bpm: slow }); }
+  if (rhythm != null && rhythm < 75) add((75 - rhythm) + 8, 'rhythm', '🥁', 'Your rhythm is uneven.', `${rhythm}% of the take was in steady time.`, 'Rhythm variations: play the passage long–short (dotted), then short–long, then evenly again. Your fingers learn to land evenly.', { spot: spot(['rushed', 'dragged']), bpm: slow });
+  if (m.tempoCons != null && m.tempoCons < 72) { const sp = spot(['rushed', 'dragged']); add((72 - m.tempoCons) + 9, 'tempo', '⏱', sp ? `Your tempo ${sp.kind === 'rushed' ? 'speeds up' : 'slows down'} ${spotWhere(sp)}.` : 'Your tempo changes a lot through the piece.', `Tempo consistency ${m.tempoCons}%.`, `Metronome practice: set ♩ = ${slow} and count “1-and-2-and” (eighth notes). After two clean repeats, add 4 bpm.`, { spot: sp, bpm: slow }); }
+  else { const sp = spot(['rushed', 'dragged']); if (sp && !out.some(x => x.area === 'rhythm')) add(8, 'tempo', '⏱', `You ${sp.kind === 'rushed' ? 'rush' : 'slow down'} ${spotWhere(sp)}.`, `About ${sp.avg}% of your usual speed there.`, `Loop that spot with the metronome at ♩ = ${slow}, then speed up a little each time.`, { spot: sp, bpm: slow }); }
+  if (t.speed != null && t.speed > 112) add(t.speed - 105, 'speed', '🐇', 'You played faster than the original.', `${t.speed}% of the original’s speed.`, 'Play with the metronome at the original tempo. Fast and messy hides mistakes; steady and clean builds the piece.', { bpm: p.origBpm || slow });
+  if (m.dyn != null && m.dyn < 60) add((60 - m.dyn) * 0.6 + 6, 'dynamics', '🔊', m.dynRange != null && m.dynRange < 0.65 ? 'Your louds and softs are flatter than the original.' : 'Your louder and softer places don’t follow the original.', `Dynamics ${m.dyn}%.`, 'Dynamics drill: play the passage very soft (pp), then very loud (ff), then as written, exaggerating every crescendo and diminuendo.', {});
+  if (m.artic != null && m.artic < 65) { const det = m.legUser < m.legRef; add((65 - m.artic) * 0.6 + 6, 'articulation', '🎼', det ? 'Your notes are shorter and more detached than the original.' : 'Your notes are held longer (more legato) than the original.', `Articulation ${m.artic}%${m.articSrc === 'audio' ? ' (estimated from audio)' : ''}.`, det ? 'Articulation drill: a five-note scale legato, holding each note until the next begins; then the passage the same way.' : 'Articulation drill: a five-note scale staccato, short and bouncy; then the passage, lifting each finger cleanly.', {}); }
+  if (m.hands != null && m.hands < 60) add((60 - m.hands) * 0.7 + 8, 'hands', '🖐', 'Your left hand is louder than the melody.', `The left hand was on average ${Math.abs(m.handDiff)} velocity steps ${m.handDiff < 0 ? 'louder' : 'softer'} than the right (from the piano’s MIDI).`, 'Hand balance: play the left hand alone very softly while singing the melody. Then both hands: right hand mf, left hand p.', {});
+  if (!inst.chromaOnly && t.tuning != null && Math.abs(t.tuning) > 15) add(Math.abs(t.tuning) / 2, 'tuning', '🎸', `You’re a little ${t.tuning > 0 ? 'sharp' : 'flat'} (${t.tuning > 0 ? '+' : ''}${t.tuning}¢).`, 'Pitch was off on average.', 'Tune your instrument with the Tuner before you practise, and listen for the beats between strings.', { go: 'tuner' });
+  if (t.speed != null && t.speed < 85 && (notes || 0) >= 85 && !out.length) add(5, 'speed', '🚀', 'Your notes are secure: time to push the tempo.', `Notes ${notes}%, at ${t.speed}% of the original’s speed.`, 'Raise the tempo by 5% (Tempo + in the bar above) and record again.', {});
+  out.sort((a, b) => b.sev - a.sev);
+  if (!out.length) {
+    const target = p.targetScore || 85;
+    out.push(t.overall >= target ? { sev: 0, area: 'ready', icon: '🏅', what: 'Great take: at your target.', why: `Score ${t.overall}, target ${target}.`, ex: 'Try it in a mock exam, or raise your target.', act: { go: 'exam' } }
+      : { sev: 0, area: 'steady', icon: '👍', what: 'A clean take with no clear weak spot.', why: `Score ${t.overall}.`, ex: 'Record the whole piece again to confirm, then raise the tempo a little.', act: {} });
+  }
+  return out;
+}
+function lastTakeOf(pid) { const a = (pid === 'sample' ? SAMPLE.takes : S.takes[pid] || []).slice().sort((x, y) => x.at.localeCompare(y.at)); return a[a.length - 1] || null; }
+function metricRows(t) {
+  const m = t.metrics || {}, rows = [['Note accuracy', t.notes], ['Rhythm accuracy', m.rhythm != null ? m.rhythm : t.timing], ['Tempo consistency', m.tempoCons], ['Dynamics', m.dyn], ['Articulation', m.artic], ['Hand balance', m.hands]];
+  return rows.filter(r => r[1] != null);
+}
+function metricBars(t) {
+  return `<div class="mbars">${metricRows(t).map(([n, v]) => `<div class="mbar"><span class="nm">${esc(n)}</span><span class="tr"><i style="width:${clamp(v, 0, 100)}%;background:${v >= 85 ? 'var(--green)' : v >= 65 ? 'var(--amber)' : 'var(--red)'}"></i></span><b>${Math.round(v)}%</b></div>`).join('')}</div>`;
+}
+function coachBox(p, t, where) {
+  const is = coachIssues(p, t); if (!is.length) return '';
+  const top = is[0], more = is.slice(1, 3), a = top.act || {}, canLoop = where === 'learn' && a.spot && tracks.ref;
+  const btns = [canLoop ? `<button data-nolab data-coach="loop" data-a="${a.spot.r0}" data-b="${a.spot.r1}">🔁 Loop this spot</button>` : '', a.bpm ? `<button data-nolab data-coach="metro" data-bpm="${a.bpm}">🔔 Metronome ♩ = ${a.bpm}</button>` : '', a.go ? `<button data-nolab data-go="${a.go}">${a.go === 'tuner' ? '🎸 Open tuner' : '🎓 Mock exam'}</button>` : '', where === 'home' && p ? `<button data-nolab data-coach="open" data-pid="${esc(p.id)}">● Practise in Learn</button>` : ''].join('');
+  return `<div class="coachfb"><div class="ck">Practice coach</div>
+    <div class="cq"><span class="ci">${top.icon}</span><div><b>${esc(top.what)}</b><div class="small mute">${esc(top.why)}</div></div></div>
+    <div class="cex"><span class="kk">Recommended exercise</span>${esc(top.ex)}</div>
+    ${btns ? `<div class="row" style="margin-top:10px;gap:8px">${btns}</div>` : ''}
+    ${more.length ? `<div class="cmore">${more.map(x => `<div><span>${x.icon}</span> ${esc(x.what)} <span class="mute">${esc(x.ex)}</span></div>`).join('')}</div>` : ''}
+  </div>`;
+}
+// ---- today's plan: from targets, exam dates, weak spots and how long since each piece was played ----
+function planToday() {
+  const all = instPieces(), pl = all.filter(p => !p.sample).length ? all.filter(p => !p.sample) : all;
+  if (!pl.length) return null;
+  const goal = S.settings.dailyGoal || 20, ss = instSessions(), now = Date.now();
+  const rank = pl.map(p => {
+    const x = pieceSummary(p), target = p.targetScore || 85, td = parseDay(p.targetDate), left = td ? Math.ceil((td - today0()) / DAY) : null;
+    const lastS = ss.filter(q => q.pieceId === p.id).map(q => new Date(q.at).getTime()).sort((a, b) => b - a)[0], since = lastS ? (now - lastS) / DAY : 14;
+    const need = (x.est == null ? 30 : Math.max(0, target - x.est)) + (left != null && left >= 0 ? 40 / (1 + left / 7) : 0) + Math.min(20, since * 3) + (p.assigned ? 10 : 0);
+    return { p, need, since };
+  }).sort((a, b) => b.need - a.need);
+  const focus = rank[0].p, second = rank[1] ? rank[1].p : focus, ft = lastTakeOf(focus.id), top = ft ? coachIssues(focus, ft)[0] : null;
+  const mins = f => Math.max(2, Math.round(goal * f));
+  const tech = top && top.area !== 'ready' && top.area !== 'steady' ? top : null;
+  const items = [
+    { id: 'warm', min: mins(0.2), icon: tech ? tech.icon : '🎹', t: tech ? 'Warm-up: ' + tech.ex.split(':')[0] : 'Warm-up: scales in the key of ' + focus.title, s: tech ? tech.ex.split(':').slice(1).join(':').trim() : 'Hands separately, then together, slowly and evenly.', act: tech && tech.act.bpm ? { coach: 'metro', bpm: tech.act.bpm } : { go: 'metro' } },
+    { id: 'focus', min: mins(0.5), icon: '🎯', t: 'Focus: ' + focus.title + (top && top.act.spot ? ' · ' + spotWhere(top.act.spot) : ''), s: top ? top.what : 'Record your first take so the coach can find your weak spots.', act: { coach: 'open', pid: focus.id } },
+    { id: 'run', min: mins(0.2), icon: '⏺', t: 'Run-through: ' + second.title, s: 'Play it all the way through without stopping and record a take.', act: { coach: 'open', pid: second.id } },
+    { id: 'extra', min: mins(0.1), icon: top && top.area === 'notes' ? '🎼' : '👂', t: top && top.area === 'notes' ? 'Note Quest' : 'Ear training', s: top && top.area === 'notes' ? 'Read notes faster so new passages come easier.' : 'Train your ear for intervals.', act: { go: top && top.area === 'notes' ? 'notegame' : 'ear' } }
+  ];
+  return { focus, top, items, goal };
+}
+function planDone() { const d = isoDay(Date.now()), pd = S.settings.plan; return pd && pd.day === d ? pd.done : {}; }
+function renderCoachHome() {
+  const el = $('coachCard'); if (!el) return;
+  const plan = planToday(); if (!plan) { el.innerHTML = ''; el.classList.add('hidden'); return; }
+  el.classList.remove('hidden');
+  const done = planDone(), n = plan.items.filter(i => done[i.id]).length;
+  el.innerHTML = `<div class="cohead"><span class="ic">🧭</span><div><span class="kk">Practice coach · today’s plan</span><b>${plan.goal} min · ${n} of ${plan.items.length} done</b></div></div>
+    ${plan.top ? `<div class="conext"><span>${plan.top.icon}</span><div><b>Your next step:</b> ${esc(plan.top.what)}</div></div>` : ''}
+    <div class="coplan">${plan.items.map(i => {
+      const a = i.act, attrs = a.go ? `data-go="${a.go}"` : `data-coach="${a.coach}"${a.bpm ? ` data-bpm="${a.bpm}"` : ''}${a.pid ? ` data-pid="${esc(a.pid)}"` : ''}`;
+      return `<div class="coitem${done[i.id] ? ' done' : ''}"><button class="cochk" data-plan="${i.id}" aria-label="${done[i.id] ? 'Mark as not done' : 'Mark as done'}" data-nolab>${done[i.id] ? '✓' : ''}</button><button class="cogo" ${attrs} data-nolab><span class="cm">${i.min} min</span><span class="cx"><b>${i.icon} ${esc(i.t)}</b><small>${esc(i.s)}</small></span><span class="chev">›</span></button></div>`;
+    }).join('')}</div>`;
+}
+document.addEventListener('click', async e => {
+  const pb = e.target.closest('[data-plan]');
+  if (pb) { const d = isoDay(Date.now()); if (!S.settings.plan || S.settings.plan.day !== d) S.settings.plan = { day: d, done: {} }; const k = pb.dataset.plan; S.settings.plan.done[k] = !S.settings.plan.done[k]; renderCoachHome(); await saveSettings(); return; }
+  const b = e.target.closest('[data-coach]'); if (!b) return;
+  const k = b.dataset.coach;
+  if (k === 'open') { const pid = b.dataset.pid; if (pid && S.cur !== pid) { S.cur = pid; resetBench(); renderAll(); loadCachedRef(); } learnMode = 'work'; go('learn'); return; }
+  if (k === 'metro') { const p = curPiece(), v = +b.dataset.bpm; if (p) { p.bpm = v; if (!p.sample) await savePiece(p); } if (!METRO.on) metroStart(); renderTempo(); status2 && status2(`Metronome on at ♩ = ${v}. Tap 🔔 in the bar to stop.`); return; }
+  if (k === 'loop') { NV.which = 'ref'; NV.sel.ref = { a: +b.dataset.a, b: +b.dataset.b }; renderNotes(); renderSel(); redrawStaffSel(); $('loopBtn').click(); return; }
+});
+function renderCoachLearn(p, take) {
+  const el = $('coachRes'); if (!el) return;
+  if (!take) { el.innerHTML = ''; return; }
+  el.innerHTML = `<h3 style="margin-top:22px">Performance analysis</h3>${metricBars(take)}${coachBox(p, take, 'learn')}`;
+}
 
 // ================= Learn: choose a new piece or one I'm working on =================
 let learnMode = 'pick', changingOriginal = false;
