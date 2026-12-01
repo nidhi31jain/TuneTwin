@@ -163,6 +163,133 @@ label.chk input{width:22px;height:22px;flex:none;accent-color:var(--blue)}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px}
 /* ---------- pieces ---------- */
 .plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.lprows{display:flex;flex-direction:column;gap:10px}
+.lprow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;justify-content:flex-start;border:2px solid transparent;border-radius:18px;padding:12px 14px;background:var(--paper);box-shadow:var(--shadow);min-height:72px;font-weight:400}
+.lprow.cur{border-color:var(--blue)}
+.lprow .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;flex:none;background:linear-gradient(140deg,#efeaff,#e3efff)}
+.lprow .bd{flex:1;min-width:0}
+.lprow .tt{font-size:16px;font-weight:750;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.lprow .mt{font-size:12.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lprow .tg{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:5px}
+.lprow .tg .status,.lprow .tg .chip{margin:0;font-size:11px}
+.lprow .now{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--blue);padding:2px 7px;border-radius:99px}
+.lprow .sc{font:800 22px var(--round);text-align:center;min-width:44px;flex:none}
+.lprow .sc small{display:block;font-size:10px;font-weight:600;font-family:inherit;line-height:1.4;color:var(--mute);letter-spacing:.04em;text-transform:uppercase}
+.lprow .chev{font-size:24px;color:var(--mute);flex:none}
+@media (prefers-color-scheme:dark){.lprow .ic{background:linear-gradient(140deg,#2c2a4a,#1e2c48)}}
+.lhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:24px 0 10px}
+.lhead h2{margin:0}
+.seg.dens button{min-height:30px;font-size:12px;padding:0 9px}
+@media(max-width:520px){.seg.dens .dl{display:none}.seg.dens button{font-size:15px;padding:0 11px}}
+.lprow .acts{display:flex;gap:6px;flex:none;align-items:center}
+.lprow .acts button{min-width:40px;min-height:40px;padding:0;border-radius:12px;font-size:15px}
+.lprow .acts button.del{color:var(--red)}
+.lprow .acts button.del.armed{background:var(--red);color:#fff;font-size:12px;padding:0 8px}
+.lprow .acts button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.lprow.srow{cursor:default}
+.lprow .mins{font:800 18px var(--round);flex:none;text-align:right;min-width:52px}
+/* view density: compact / normal / cozy */
+[data-density="compact"] .lprows{gap:6px}
+[data-density="compact"] .lprow{min-height:50px;padding:7px 12px;gap:10px;border-radius:14px}
+[data-density="compact"] .lprow .ic{width:34px;height:34px;font-size:18px;border-radius:10px}
+[data-density="compact"] .lprow .tt{font-size:15px}
+[data-density="compact"] .lprow .tg,[data-density="compact"] .lprow .ptrack{display:none}
+[data-density="compact"] .lprow .sc{font-size:18px}[data-density="compact"] .lprow .sc small{display:none}
+[data-density="compact"] .lprow .acts button{min-width:34px;min-height:34px}
+[data-density="compact"] .plist{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+[data-density="compact"] .pcard{padding:10px 12px;border-radius:14px}
+[data-density="compact"] .pcard .mt{margin:2px 0 4px}[data-density="compact"] .pcard .ft{margin-top:4px}[data-density="compact"] .pcard .sc{font-size:20px}
+[data-density="compact"] [data-screen="home"] .tile{min-height:88px;padding:10px 12px}
+[data-density="compact"] [data-screen="home"] .tile .sub{display:none}
+[data-density="compact"] [data-screen="home"] .tool{min-height:76px;padding:10px 12px}
+[data-density="compact"] [data-screen="home"] .tool small{display:none}
+[data-density="cozy"] .lprows{gap:14px}
+[data-density="cozy"] .lprow{min-height:92px;padding:16px 18px;gap:16px;border-radius:22px}
+[data-density="cozy"] .lprow .ic{width:58px;height:58px;font-size:30px;border-radius:18px}
+[data-density="cozy"] .lprow .tt{font-size:18px}[data-density="cozy"] .lprow .mt{font-size:13.5px}
+[data-density="cozy"] .lprow .sc{font-size:26px}
+[data-density="cozy"] .lprow .acts button{min-width:48px;min-height:48px;font-size:17px}
+[data-density="cozy"] .plist{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+[data-density="cozy"] .pcard{padding:22px;border-radius:24px}[data-density="cozy"] .pcard .tt{font-size:19px}
+[data-density="cozy"] [data-screen="home"] .tile{min-height:150px;padding:18px}
+[data-density="cozy"] [data-screen="home"] .tool{min-height:120px;padding:16px}
+.tbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;border-radius:22px;padding:14px 16px;color:#fff;background:linear-gradient(140deg,#7357ff,#3a8dff);box-shadow:0 10px 26px rgba(75,91,214,.3)}
+.tbar .ic{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:24px;flex:none}
+.tbar .tbmid{flex:1;min-width:150px}
+.tbar .tbmid b{display:block;font-size:17px}
+.tbar .tbsel{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.tbar select{min-height:32px;padding:2px 28px 2px 10px;font-size:13.5px;border:0;border-radius:10px;background-color:rgba(255,255,255,.2);color:#fff;max-width:100%}
+.tbar select option{color:#111}
+.tbar select:disabled{opacity:.85}
+.tbar .clock,.tbar .clock.run{font:800 30px/1 var(--round);margin:0;color:#fff;background:none;-webkit-text-fill-color:#fff;flex:none;font-variant-numeric:tabular-nums}
+.tbar .clock.run::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#5dffa8;margin-right:8px;vertical-align:5px;animation:tbpulse 1.2s infinite}
+@keyframes tbpulse{50%{opacity:.25}}
+.tbar .tbtns{display:flex;gap:6px;flex:none}
+.tbar .tbtns button{min-height:40px;border:0;border-radius:12px;padding:0 14px;font-size:15px;background:rgba(255,255,255,.2);color:#fff;box-shadow:none}
+.tbar .tbtns button.go{background:#fff;color:#3b3fd1;font-weight:750}
+.tbinfo{padding:8px 4px 0}.tbinfo .notice:empty{display:none}.tbinfo .earn{min-height:0}
+.chtabs{display:flex;width:100%}.chtabs button{flex:1}
+.logfilter{margin-bottom:10px}
+.logfilter input[type=date]{min-height:34px;padding:2px 8px;font-size:14px}
+.lghead,.lgrow{display:grid;grid-template-columns:118px minmax(0,1fr) 64px auto;gap:10px;align-items:center}
+.lghead{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);padding:4px 12px 6px;border-bottom:1px solid var(--line)}
+.lghead .n,.lgrow .n{text-align:right}
+.lgrows{display:flex;flex-direction:column}
+.lgrow{padding:10px 12px;border-bottom:1px solid var(--line)}
+.lgrow .dt b{display:block;font-size:14.5px}.lgrow .dt small{font-size:12px;color:var(--mute)}
+.lgrow .pc{min-width:0}.lgrow .pc .tt{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.lgrow .pc .mt{font-size:12px;color:var(--mute);display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.lgrow .pc .mt .chip{margin:0;font-size:10.5px}
+.lgrow .tm{font:800 16px var(--round)}
+.lgrow .acts{display:flex;gap:6px;justify-content:flex-end}
+.lgrow .acts button{min-width:38px;min-height:38px;padding:0;border-radius:11px;font-size:14px}
+.lgrow .acts button.del{color:var(--red)}
+.lgrow .acts button.del.armed{background:var(--red);color:#fff;font-size:12px;padding:0 8px}
+.lgrow .acts button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+@media(max-width:560px){.lghead,.lgrow{grid-template-columns:72px minmax(0,1fr) auto}.lghead span:nth-child(3),.lgrow .tm{display:none}.lgrow .acts button{min-width:34px;min-height:34px}}
+[data-density="compact"] .lgrow{padding:5px 10px}[data-density="compact"] .lgrow .pc .mt{display:none}[data-density="compact"] .lgrow .acts button{min-width:32px;min-height:32px}
+[data-density="cozy"] .lgrow{padding:16px 14px}[data-density="cozy"] .lgrow .pc .tt{font-size:17px}[data-density="cozy"] .lgrow .acts button{min-width:46px;min-height:46px}
+.lgrow .mins-sm{display:none}@media(max-width:560px){.lgrow .mins-sm{display:inline;font-weight:700;color:var(--ink)}}
+.lwbar .kk{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.lwbar #lwTitle{display:block;font-size:19px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lwtools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lwtools .grp{display:flex;align-items:center;gap:2px;background:rgba(255,255,255,.18);border-radius:12px;padding:3px}
+.lwtools .grp .lb{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;opacity:.85;padding:0 6px 0 8px}
+.lwtools button{min-height:34px;min-width:34px;padding:0 8px;border:0;border-radius:9px;background:transparent;color:#fff;font-size:16px;box-shadow:none}
+.lwtools button:active{background:rgba(255,255,255,.25)}
+.lwtools .val{font:800 16px var(--round);min-width:3.2em;text-align:center;font-variant-numeric:tabular-nums;background:transparent}
+.lwtools button.metro.on{background:#fff;color:#3b3fd1}
+.lwbar .lwchg{min-height:40px;border:0;border-radius:12px;padding:0 14px;background:#fff;color:#3b3fd1;font-weight:750;box-shadow:none;flex:none}
+.lwbar .tbmid{min-width:0}.lwbar .lwchg{order:2}.lwtools{order:3;flex-basis:100%;padding-left:60px}
+@media(min-width:1040px){.lwtools{order:2;flex-basis:auto;padding-left:0}.lwbar .lwchg{order:3}}
+@media(max-width:520px){.lwtools{padding-left:0}}
+.lwbar .lwbtns{order:2;gap:6px;flex:none}
+.lwbar .lwchg.ghost{background:rgba(255,255,255,.2);color:#fff}
+.addbtn{min-height:34px;padding:0 14px;font-size:14px}
+.lprow .ptrack{height:6px;margin-top:7px;max-width:260px}
+.lprow .ptrack em{top:-3px;bottom:-3px}
+.lprow.addrow{border:2px dashed var(--line);background:transparent;box-shadow:none;color:var(--mute);justify-content:center;font-weight:650;min-height:56px}
+.lprow.addrow b{color:var(--blue);font-size:22px;margin-right:6px}
+@media(max-width:520px){.lwbar .lwbtns{order:3;flex-basis:100%}.lwbar .lwtools{order:4}}
+[data-btnlabels="icons"] .bl{display:none}
+[data-btnlabels="icons"] .iconly{min-width:44px;padding-left:10px;padding-right:10px;font-size:17px}
+.exbar{background:linear-gradient(140deg,#ff5a6e,#d7263d);box-shadow:0 10px 26px rgba(215,38,61,.3)}
+.exbar .lwchg{color:#c81e36}.exbar .lwchg.ghost{color:#fff}
+.exbar .lwchg:disabled{opacity:.6}
+.exct{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.2);border-radius:12px;padding:0 0 0 10px;min-height:40px}
+.exct select{background-color:transparent!important}
+.exscore{text-align:center;flex:none;order:2}.exscore span{display:block;font:800 40px/1 var(--round)}.exscore small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.lprow.exsel{border-color:#e23a50}
+.lprow .exn{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800;flex:none;font-size:14px}
+.lprow.exsel .exn{background:#e23a50;border-color:#e23a50;color:#fff}
+.exbar .tbmid b{font-size:19px;line-height:1.25}
+#exNote:empty{display:none}
+.exgo{background:linear-gradient(135deg,#ff5a6e,#d7263d)!important;color:#fff!important;border:0!important;box-shadow:0 6px 18px rgba(215,38,61,.3);font-size:17px;padding:0 24px}
+.exstage{text-align:center;padding:28px 20px}
+.exdots{display:flex;justify-content:center;gap:8px}
+.exdots i{width:10px;height:10px;border-radius:50%;background:var(--line)}.exdots i.done{background:#e23a50}.exdots i.cur{background:#e23a50;box-shadow:0 0 0 4px rgba(226,58,80,.2)}
+.expast{grid-template-columns:118px minmax(0,1fr) 56px}
+@media(max-width:560px){.expast{grid-template-columns:72px minmax(0,1fr) 44px}}
 .pcard{display:block;width:100%;text-align:left;border:2px solid transparent;border-radius:20px;padding:16px;background:var(--paper);box-shadow:var(--shadow);min-height:0;font-weight:400}
 .pcard.cur{border-color:var(--blue)}
 .pcard .t{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
@@ -408,6 +535,15 @@ textarea{font:16px var(--font);border:1px solid var(--line);border-radius:12px;b
 .pchip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;background:var(--sunk);font-size:13px;font-weight:700}
 .pchip .pdot{position:static;width:9px;height:9px;border:0}
 .pchip .bticon{color:#0a6cff}
+.livekeys{margin-top:12px;background:var(--sunk);border-radius:16px;padding:10px 12px}
+.kbinfo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;min-height:34px;margin-bottom:6px}
+.kbinfo b{font:800 24px var(--round);letter-spacing:-.01em}.kbinfo small{font-size:14px;font-weight:700;color:var(--blue)}
+.kbinfo.idle b{font:600 15px var(--font);color:var(--mute)}
+.livekeys svg{display:block;width:100%;height:auto;border-radius:8px;background:#1b1d26}
+.btbtn{position:relative;width:34px;height:34px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--mute);flex:none;display:grid;place-items:center}
+.btbtn .bticon{width:18px;height:18px}
+.btbtn.on{border-color:#0a6cff;background:#0a6cff;color:#fff;box-shadow:0 4px 12px rgba(10,108,255,.35)}
+.btbtn .pdot{right:-4px;bottom:-4px;width:12px;height:12px;border-width:2px}
 .hidden{display:none!important}
 body.no-gems .gems-ui{display:none!important}
 .no-flexgap .row>*,.no-flexgap .chips>*,.no-flexgap .legend>*{margin:0 8px 8px 0}
@@ -461,6 +597,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
     <div class="ttl" id="appTitle">TuneTwin</div>
     <span class="topdate" id="topDate"></span>
     <button class="gempill gems-ui" data-go="credits" aria-label="Gems">💎 <b id="gemCount">0</b></button>
+    <button class="btbtn hidden" id="btTop" aria-label="Digital piano: not connected"></button>
     <button class="themebtn" id="themeBtn" aria-label="Switch between light and dark"><span></span></button>
     <button class="avatar" id="avatarBtn" aria-label="Profile and settings">?</button>
   </div>
@@ -502,19 +639,22 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div id="learnPick">
     <p class="lead">What would you like to do?</p>
     <button class="pickcard" id="lpNew"><span class="ic">＋</span><span><b>Learn a new piece</b><small>Add it with its original: upload a file, record it, or paste a video link</small></span><span class="chev">›</span></button>
-    <h2 style="margin-top:24px">Piece I’m working on</h2>
-    <div class="plist" id="lpList"></div>
+    <div class="lhead"><h2>Piece I’m working on</h2><div class="seg dens densSeg" role="group" aria-label="View"><button data-dens="compact" title="Compact">☰<span class="dl"> Compact</span></button><button data-dens="normal" title="Normal">▤<span class="dl"> Normal</span></button><button data-dens="cozy" title="Cozy">▢<span class="dl"> Cozy</span></button></div></div>
+    <div class="lprows" id="lpList" role="list"></div>
   </div>
   <div id="learnWork" class="hidden">
-  <p class="lead">Record yourself, and TuneTwin shows where your notes and timing differ from the original.</p>
+  <div class="tbar lwbar">
+    <span class="ic" aria-hidden="true">🎼</span>
+    <div class="tbmid"><span class="kk">Working on</span><b id="lwTitle"></b></div>
+    <div class="lwtools" role="toolbar" aria-label="Tempo and metronome"></div>
+    <button id="lwChange" class="lwchg">⇄ Change piece</button>
+  </div>
+  <p class="small mute" id="lwNote" style="margin:8px 4px 12px">Record yourself, and TuneTwin shows where your notes and timing differ from the original.</p>
   <div class="panel">
-    <div class="row" style="justify-content:space-between;align-items:flex-start">
-      <div><div class="kicker">Working on</div><h2 id="lwTitle" style="margin:2px 0 0"></h2></div>
-      <button id="lwChange">Change piece</button>
-    </div>
     <select id="learnPiece" class="hidden" aria-hidden="true" tabindex="-1"></select>
     <div class="row hidden" id="inputRow" style="margin-top:12px"><span class="small mute">Record with</span><div class="seg" id="inputSeg"><button data-v="mic">🎤 Microphone</button><button data-v="midi">🎹 Piano (MIDI)</button></div><span class="small" id="midiName" style="font-weight:600"></span></div>
-    <div class="tempoBox"></div>
+    <label class="chk hidden" id="autoRecRow" style="min-height:36px;margin-top:4px"><input type="checkbox" id="autoRec"> <span><b style="color:var(--ink)">⚡ Play to record</b>: start playing and TuneTwin records automatically; it stops after 4 seconds of quiet</span></label>
+    <div class="livekeys hidden" id="lkLearn" aria-live="polite"></div>
     <div class="steps" style="margin-top:16px">
       <div class="step">
         <span class="n">1</span><h3>Original piece</h3>
@@ -526,7 +666,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
           <button class="link hidden" id="refChange">✎ Change original</button>
         </div>
         <div class="row" id="refAddRow" style="margin-top:8px">
-          <label class="btn">⤒ Upload file<input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+          <label class="btn iconly" title="Upload file"><span class="bi">⤒</span><span class="bl"> Upload file</span><input type="file" id="refFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
           <button id="refLinkBtn">🔗 Video link</button>
         </div>
         <div class="row hidden" id="linkBox" style="margin-top:8px"><input type="text" id="linkIn" placeholder="YouTube or Vimeo link" inputmode="url" autocapitalize="off" autocomplete="off" spellcheck="false" style="flex:1 1 12em"><button id="linkAdd" class="primary">Add</button></div>
@@ -540,7 +680,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
           <button id="userPlay" class="listen" data-pausable="1" disabled>▶ Listen</button>
           <button class="hidden" data-reset="user">↺ Reset</button>
         </div>
-        <div class="row" style="margin-top:8px"><label class="btn">⤒ Upload file<input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label></div>
+        <div class="row" style="margin-top:8px"><label class="btn iconly" title="Upload file"><span class="bi">⤒</span><span class="bl"> Upload file</span><input type="file" id="userFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label></div>
         <label class="chk"><input type="checkbox" id="playAlong"> Play the original while I record</label>
       </div>
       <div class="step">
@@ -607,43 +747,51 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 
 <!-- ===================== PRACTICE TIME ===================== -->
 <section class="screen hidden" data-screen="time">
-  <div class="panel">
-    <h2>Practice timer</h2>
-    <label class="f">What are you playing?<select id="tPiece"></select></label>
-    <label class="f hidden" id="tInstWrap" style="margin-top:10px">Instrument<select id="tInst"></select></label>
-    <div class="timerrow">
-      <div class="clock" id="tClock" aria-live="off">0:00:00</div>
-      <div class="row tbtns">
-        <button id="tStart" class="go">▶ Start</button>
-        <button id="tPause" class="hidden">❚❚ Pause</button>
-        <button id="tStop" class="primary hidden">■ Stop &amp; save</button>
-        <button id="tDiscard" class="hidden">Discard</button>
-      </div>
+  <div class="tbar" id="tBar">
+    <span class="ic" aria-hidden="true">⏱</span>
+    <div class="tbmid">
+      <b>Practice timer</b>
+      <div class="tbsel"><select id="tPiece" aria-label="What are you playing?"></select><label class="hidden" id="tInstWrap"><select id="tInst" aria-label="Instrument"></select></label></div>
     </div>
-    <div class="earn" id="tEarn"></div>
-    <div class="notice" id="tNote"></div>
-    <p class="small mute" id="appToday" style="margin:4px 0 0"></p>
+    <div class="clock" id="tClock" aria-live="off">0:00:00</div>
+    <div class="tbtns">
+      <button id="tStart" class="go">▶ Start</button>
+      <button id="tPause" class="hidden">❚❚ Pause</button>
+      <button id="tStop" class="hidden">■ Save</button>
+      <button id="tDiscard" class="hidden" aria-label="Discard">✕</button>
+    </div>
   </div>
-  <div class="grid2 sec">
-    <div class="panel">
-      <h2>Last 14 days</h2>
+  <div class="tbinfo">
+    <div class="earn small" id="tEarn"></div>
+    <div class="notice" id="tNote"></div>
+    <p class="small mute" id="appToday" style="margin:2px 0 0"></p>
+  </div>
+  <div class="panel sec">
+    <div class="seg chtabs" id="chartTabs" role="tablist"><button data-v="days" role="tab">📊 Last 14 days</button><button data-v="played" role="tab">🎵 What you played · 30 days</button></div>
+    <div id="chDays" style="margin-top:12px">
       <div class="fig short"><svg id="daySvg" role="img" aria-label="Minutes practised per day"></svg></div>
       <div class="legend"><span><i style="background:var(--blue)"></i>Assigned pieces</span><span><i style="background:var(--soft)"></i>Other playing</span><span><i style="background:var(--red);height:2px;vertical-align:4px"></i>Daily goal</span></div>
     </div>
-    <div class="panel">
-      <h2>What you played, last 30 days</h2>
-      <div class="bars" id="played"></div>
-    </div>
+    <div id="chPlayed" class="hidden" style="margin-top:12px"><div class="bars" id="played"></div></div>
   </div>
-  <div class="panel sec"><h2>Practice log</h2><div id="sessions"></div></div>
+  <div class="panel sec"><div class="lhead" style="margin:0 0 10px"><h2 style="margin:0">Practice log</h2><div class="seg dens densSeg" role="group" aria-label="View"><button data-dens="compact" title="Compact">☰<span class="dl"> Compact</span></button><button data-dens="normal" title="Normal">▤<span class="dl"> Normal</span></button><button data-dens="cozy" title="Cozy">▢<span class="dl"> Cozy</span></button></div></div><div class="logfilter"><div class="seg" id="logRange" role="group" aria-label="Period"><button data-v="7">Week</button><button data-v="30">Month</button><button data-v="90">3 months</button><button data-v="all">All</button><button data-v="custom">📅 Dates</button></div>
+    <div class="row hidden" id="logCustom" style="gap:8px;margin-top:8px"><label class="small">From <input type="date" id="logFrom"></label><label class="small">To <input type="date" id="logTo"></label></div>
+    <p class="small mute" id="logSum" style="margin:8px 0 0"></p></div>
+    <div class="lghead" aria-hidden="true"><span>Date</span><span>Piece</span><span class="n">Time</span><span class="n">Listen</span></div>
+    <div id="sessions" class="lgrows" role="list"></div></div>
 </section>
 
 <!-- ===================== PIECES ===================== -->
 <section class="screen hidden" data-screen="pieces">
-  <p class="lead">All the pieces you’re learning. Tap one to make it the piece you’re <b>preparing now</b>: the timer and Learn screen use it.</p>
-  <div class="plist" id="pieces" role="list"></div>
-  <div class="row" style="margin-top:12px"><button id="newPiece" class="primary hidden">+ New piece</button><button id="editPiece">✎ Edit this piece</button><button data-go="exam">🎓 Mock exam</button></div>
-  <div class="tempoBox"></div>
+  <div class="tbar lwbar" id="pcBar">
+    <span class="ic" aria-hidden="true">🎵</span>
+    <div class="tbmid"><span class="kk">Preparing now</span><b id="pcTitle">No piece yet</b></div>
+    <div class="row lwbtns"><button id="newPiece" class="lwchg">＋ New piece</button><button id="editPiece" class="lwchg ghost">✎ Edit</button><button class="lwchg ghost" data-go="exam">🎓 Mock exam</button></div>
+    <div class="lwtools" role="toolbar" aria-label="Tempo and metronome"></div>
+  </div>
+  <p class="small mute" style="margin:8px 4px 0">Tap a piece to make it the one you’re <b>preparing now</b>: the timer and Learn screen use it.</p>
+  <div class="lhead"><h2>All pieces</h2><div class="seg dens densSeg" role="group" aria-label="View"><button data-dens="compact" title="Compact">☰<span class="dl"> Compact</span></button><button data-dens="normal" title="Normal">▤<span class="dl"> Normal</span></button><button data-dens="cozy" title="Cozy">▢<span class="dl"> Cozy</span></button></div></div>
+  <div class="lprows" id="pieces" role="list"></div>
 
   <div class="panel sec" id="report">
     <div class="head">
@@ -841,39 +989,45 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
 <!-- ===================== MOCK EXAM ===================== -->
 <section class="screen hidden" data-screen="exam">
   <div id="exSetup">
-    <p class="lead">Play your pieces one after another, like the real exam. Each piece is recorded once, then TuneTwin scores them all at the end.</p>
-    <div class="panel">
-      <h2>Choose your pieces</h2>
-      <p class="small mute">Tap them in the order you’ll play them. Pieces with a saved original get a score.</p>
-      <div id="exList" class="exlist"></div>
-      <label class="f" style="margin-top:14px;max-width:16em">Get-ready countdown<select id="exCount"><option value="0">None</option><option value="5" selected>5 seconds</option><option value="10">10 seconds</option></select></label>
-      <div class="row" style="margin-top:16px"><button class="go" id="exStart" disabled>🎓 Start mock exam</button></div>
-      <div class="notice" id="exNote"></div>
+    <div class="tbar lwbar exbar">
+      <span class="ic" aria-hidden="true">🎓</span>
+      <div class="tbmid"><span class="kk">Mock exam</span><b id="exSel">Choose your pieces</b></div>
+      <div class="row lwbtns"><label class="exct">⏳<select id="exCount" aria-label="Get-ready countdown"><option value="0">No countdown</option><option value="5" selected>5 s countdown</option><option value="10">10 s countdown</option></select></label><button class="lwchg" id="exStart" disabled>▶ Start</button></div>
     </div>
-    <div class="panel sec"><h2>Past mock exams</h2><div id="exPast"></div></div>
+    <p class="small mute" style="margin:8px 4px 0">Play your pieces one after another, like the real exam. Each piece is recorded once, then TuneTwin scores them all at the end.</p>
+    <div class="notice" id="exNote"></div>
+    <div class="lhead"><h2>Your pieces</h2><span class="small mute">Tap them in the order you’ll play</span></div>
+    <div id="exList" class="lprows" role="list"></div>
+    <div class="lhead"><h2>Past mock exams</h2></div>
+    <div class="panel" style="padding-top:6px"><div id="exPast" class="lgrows"></div></div>
   </div>
   <div id="exRun" class="hidden">
-    <div class="panel exstage">
-      <div class="kicker" id="exProg">Piece 1 of 3</div>
-      <h2 id="exTitle"></h2>
+    <div class="tbar lwbar exbar">
+      <span class="ic" aria-hidden="true">🎓</span>
+      <div class="tbmid"><span class="kk" id="exProg">Piece 1 of 3</span><b id="exTitle"></b></div>
+      <div class="row lwbtns"><button class="lwchg ghost" id="exQuit">✕ End exam</button></div>
+    </div>
+    <div class="panel exstage sec">
+      <div class="exdots" id="exDots"></div>
       <div class="exbig" id="exBig">Ready?</div>
       <div class="small mute" id="exHint"></div>
       <div class="staffwrap hidden" id="exWrap" style="margin-top:16px;text-align:left"><svg id="exSvg" role="img" aria-label="Live notes"></svg></div>
       <div class="row" style="justify-content:center;margin-top:20px">
-        <button class="go" id="exGo">▶ Start this piece</button>
-        <button class="primary hidden" id="exDone">■ Finished this piece</button>
+        <button class="go exgo" id="exGo" data-nolab>▶ Start this piece</button>
+        <button class="exgo hidden" id="exDone" data-nolab>■ Finished this piece</button>
         <button class="hidden" id="exRedo">↺ Reset</button>
-        <button class="link" id="exQuit">End exam</button>
       </div>
     </div>
   </div>
   <div id="exResult" class="hidden">
-    <div class="panel">
-      <div class="kicker">Mock exam result</div>
-      <div class="big" id="exScore" style="margin-top:8px">–</div>
-      <div id="exVerdict" style="font-weight:600;margin-top:4px"></div>
-      <div id="exTable" style="margin-top:16px"></div>
-      <div class="row" style="margin-top:16px"><button class="primary" id="exAgain">New mock exam</button><button data-go="pieces">See my pieces</button></div>
+    <div class="tbar lwbar exbar">
+      <span class="ic" aria-hidden="true">🏅</span>
+      <div class="tbmid"><span class="kk">Mock exam result</span><b id="exVerdict"></b></div>
+      <div class="exscore"><span id="exScore">–</span><small>score</small></div>
+    </div>
+    <div class="panel sec">
+      <div id="exTable"></div>
+      <div class="row" style="margin-top:16px"><button class="exgo" id="exAgain" data-nolab>🎓 New mock exam</button><button data-go="pieces" data-nolab>See my pieces</button></div>
     </div>
   </div>
 </section>
@@ -895,6 +1049,12 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div class="panel sec" data-tab="profile">
     <h2>Appearance</h2>
     <div class="seg" id="themeSeg"><button data-v="system">Auto</button><button data-v="light">☀️ Light</button><button data-v="dark">🌙 Dark</button></div>
+    <h3 style="margin:16px 0 6px;font-size:15px">View</h3>
+    <div class="seg densSeg" role="group" aria-label="View"><button data-dens="compact" title="Compact">☰<span class="dl"> Compact</span></button><button data-dens="normal" title="Normal">▤<span class="dl"> Normal</span></button><button data-dens="cozy" title="Cozy">▢<span class="dl"> Cozy</span></button></div>
+    <h3 style="margin:16px 0 6px;font-size:15px">Buttons</h3>
+    <div class="seg" id="btnLabSeg"><button data-v="icons">Icons only</button><button data-v="text">Icons and text</button></div>
+    <p class="small mute" style="margin-top:8px">Icons only saves space, e.g. ● instead of “● Record”. Hold a finger on a button, or use VoiceOver, to hear its name.</p>
+    <p class="small mute" style="margin-top:8px">How roomy lists and tiles are on Home, Learn, Pieces and the practice log. Compact fits the most on screen; Cozy is bigger and easier to tap.</p>
     <p class="small mute" style="margin-top:8px">Auto follows your iPad’s setting. The ◐ button at the top switches between light and dark.</p>
   </div>
   <div class="panel sec" data-tab="practice">
@@ -906,7 +1066,12 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
   <div class="panel sec" data-tab="practice" id="pianoPanel">
     <h2>🎹 Digital piano</h2>
     <div id="pianoStatus" class="pianocard off"></div>
+    <div class="livekeys hidden" id="lkSet" aria-live="polite"></div>
     <p class="small mute" id="pianoHelp">Connect a digital piano with a USB cable, or by Bluetooth MIDI, and TuneTwin records exactly which keys you press.</p>
+    <div id="pianoOut" class="hidden" style="margin-top:8px">
+      <label class="chk"><input type="checkbox" id="playOnPiano"> <span><b style="color:var(--ink)">🎹 Play recordings on the piano</b>: takes and originals recorded from the piano play back through the piano’s own sound</span></label>
+      <div class="row"><button id="localOnBtn">🔊 Make sure the piano’s sound is on</button></div>
+    </div>
     <div class="row" style="margin-top:10px"><button id="btMidiBtn">🔵 Connect a Bluetooth piano</button><button class="link hidden" id="btMidiAny">Open the Bluetooth panel anyway</button></div>
     <p class="small hidden" id="btDiag" style="margin-top:10px;background:var(--sunk);border-radius:12px;padding:10px 12px"></p>
     <details id="btHelp" style="margin-top:10px">
@@ -1000,7 +1165,7 @@ new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:no
       <h3>Original recording</h3>
       <p class="small mute">The music you’re learning from: upload it, record it, or add a YouTube / Vimeo link. You can change it later on the Learn screen.</p>
       <div class="row">
-        <label class="btn">⤒ Upload file<input type="file" id="edRefFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
+        <label class="btn iconly" title="Upload file"><span class="bi">⤒</span><span class="bl"> Upload file</span><input type="file" id="edRefFile" accept="audio/*,video/*,.m4a,.mp3,.wav,.aac,.mp4,.mov"></label>
         <button class="rec" id="edRec">● Record</button>
         <button class="listen" id="edListen" disabled>▶ Listen</button>
         <button id="edLink">🔗 Video link</button>
@@ -1385,7 +1550,7 @@ const saveSettings = () => writeDoc('settings', S.settings);
 async function deletePiece(pid) { S.pieces = S.pieces.filter(p => p.id !== pid); delete S.takes[pid]; await removeDoc('p-' + pid); await removeDoc('t-' + pid); }
 function useLocal(why) { S.mode = 'local'; lsLoad(); note(why); afterLoad(); }
 let loadedOnce = false;
-function afterLoad() { applyTheme(); pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); setTimeout(checkForUpdate, 1500); syncSignup(); bkInit(); if (S.settings.welcomeDone || S.settings.profile) maybeTour(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
+function afterLoad() { applyTheme(); applyDensity(); applyBtnLabels(); pickCurrent(); renderAll(); if (!loadedOnce) { loadedOnce = true; loadCachedRef(); maybeWelcome(); setTimeout(checkForUpdate, 1500); syncSignup(); bkInit(); if (S.settings.welcomeDone || S.settings.profile) maybeTour(); if (T() && T().auto) { S.settings.timer = null; delete S.settings.autoLog; saveSettings(); syncTimerUI(); renderAll(); } onForeground(); } }
 async function initStore() {
   if (NATIVE && FS) {
     S.mode = 'local';
@@ -1608,15 +1773,123 @@ function renderPlayed() {
   $('played').innerHTML = rows.length ? `<p class="small mute">${fmtMin(tot)} in total · ${tot ? Math.round(100 * asg / tot) : 0}% on assigned pieces</p>` + rows.map(r => `<div class="bar wide"><span class="nm">${r.a ? '★ ' : ''}${esc(r.label)}</span><div class="track"><i style="width:${100 * r.mins / mx}%;background:${r.a ? 'var(--blue)' : 'var(--soft)'}"></i></div><span class="num">${esc(fmtMin(r.mins))}</span></div>`).join('')
     : '<p class="small mute">Nothing logged in the last 30 days. Start the timer above.</p>';
 }
+// Takes recorded during a logged session (same piece, inside its time window) can be played back from the log.
+function sessTakes(s) {
+  if (!s.pieceId) return [];
+  const st = new Date(s.at).getTime() - 60000, en = (s.endAt ? new Date(s.endAt).getTime() : new Date(s.at).getTime() + s.mins * 60000) + 180000;
+  return (S.takes[s.pieceId] || []).filter(t => { const x = new Date(t.at).getTime(); return x >= st && x <= en; }).sort((x, y) => x.at.localeCompare(y.at));
+}
+const SESS_IC = { piano: '🎹', ukulele: '🪕', guitar: '🎸', violin: '🎻', voice: '🎤', other: '🎵' };
+let logRange = '7';
+function logWindow() {
+  const t = isoDay(Date.now());
+  if (logRange === 'all') return [null, null];
+  if (logRange === 'custom') return [$('logFrom').value || null, $('logTo').value || null];
+  return [isoDay(Date.now() - (parseInt(logRange) - 1) * DAY), t];
+}
 function renderSessions() {
-  const ss = instSessions().slice().reverse(), sample = isSample();
-  if (!ss.length) { $('sessions').innerHTML = '<p class="small mute">No practice sessions yet.</p>'; return; }
-  $('sessions').innerHTML = `<table class="stack"><thead><tr><th>When</th><th>What</th><th class="n">Time</th><th class="n">Type</th><th></th></tr></thead><tbody>${ss.slice(0, 30).map(s => `<tr><td>${esc(fmtShort(s.at))}</td><td>${esc(s.pieceId ? (findPiece(s.pieceId) || { title: s.label }).title : s.label)}${S.inst === 'all' ? ' · ' + esc(instLabel(s.instrument)) : ''}${s.manual ? ' <span class="chip">manual</span>' : ''}${s.live ? ' <span class="chip star">live</span>' : ''}${s.exam ? ' <span class="chip goal">mock exam</span>' : ''}</td><td class="n">${esc(fmtMin(s.mins))}</td><td class="n">${s.assigned ? '★ Assigned' : 'Other'}</td><td class="n">${sample ? '' : `<button data-sdel="${esc(s.id)}">Delete</button>`}</td></tr>`).join('')}</tbody></table>`;
+  segSet('logRange', logRange);
+  $('logCustom').classList.toggle('hidden', logRange !== 'custom');
+  const [from, to] = logWindow(), sample = isSample();
+  const all = instSessions().slice().reverse();
+  const ss = all.filter(s => { const d = isoDay(s.at); return (!from || d >= from) && (!to || d <= to); });
+  const tot = ss.reduce((a, s) => a + s.mins, 0);
+  $('logSum').textContent = ss.length ? `${ss.length} session${ss.length === 1 ? '' : 's'} · ${fmtMin(tot)} in total` : '';
+  if (!ss.length) { $('sessions').innerHTML = `<p class="small mute" style="padding:12px">${all.length ? 'No practice in this period.' : 'No practice sessions yet.'}</p>`; return; }
+  const day = t => new Date(t).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' }) + (new Date(t).getFullYear() !== new Date().getFullYear() ? ' ' + new Date(t).getFullYear() : '');
+  const hm = t => new Date(t).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' });
+  $('sessions').innerHTML = ss.slice(0, 300).map(s => {
+    const title = s.pieceId ? (findPiece(s.pieceId) || { title: s.label }).title : s.label, tk = sessTakes(s);
+    return `<div class="lgrow" role="listitem" data-sid="${esc(s.id)}">
+      <span class="dt"><b>${esc(day(s.at))}</b><small>${esc(hm(s.at))}</small></span>
+      <span class="pc"><span class="tt">${s.exam ? '🎓 ' : s.assigned ? '★ ' : ''}${esc(title)}</span>
+        <span class="mt">${S.inst === 'all' ? esc(instLabel(s.instrument)) + ' · ' : ''}<span class="mins-sm">${esc(fmtMin(s.mins))} · </span>${tk.length ? tk.length + ' recording' + (tk.length === 1 ? '' : 's') : 'no recording'}${s.manual ? ' <span class="chip">timer</span>' : ''}${s.live ? ' <span class="chip">recorded / listened</span>' : ''}${s.exam ? ' <span class="chip goal">mock exam</span>' : ''}</span></span>
+      <span class="tm n">${esc(fmtMin(s.mins))}</span>
+      <span class="acts">
+        <button data-splay="${esc(s.id)}" aria-label="Play the recordings from this session" disabled>▶</button>
+        <button data-sstop="${esc(s.id)}" aria-label="Stop" disabled>■</button>
+        ${sample ? '' : `<button class="del" data-sdel="${esc(s.id)}" aria-label="Delete this log entry">🗑</button>`}
+      </span>
+    </div>`;
+  }).join('');
+  decorateSessions();
+}
+$('logRange').addEventListener('click', e => {
+  const b = e.target.closest('[data-v]'); if (!b) return; logRange = b.dataset.v;
+  if (logRange === 'custom' && !$('logFrom').value) { $('logFrom').value = isoDay(Date.now() - 29 * DAY); $('logTo').value = isoDay(Date.now()); }
+  renderSessions();
+});
+['logFrom', 'logTo'].forEach(id => $(id).addEventListener('change', renderSessions));
+let chartTab = 'days';
+function renderChartTabs() { segSet('chartTabs', chartTab); $('chDays').classList.toggle('hidden', chartTab !== 'days'); $('chPlayed').classList.toggle('hidden', chartTab !== 'played'); }
+$('chartTabs').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return; chartTab = b.dataset.v; renderChartTabs(); if (chartTab === 'days') renderDays(); });
+renderChartTabs();
+async function decorateSessions() {
+  const keys = new Set(await idb.keys());
+  document.querySelectorAll('#sessions [data-splay]').forEach(b => {
+    const s = realSessions().find(x => x.id === b.dataset.splay) || instSessions().find(x => x.id === b.dataset.splay);
+    const ids = s ? sessTakes(s).map(t => t.id).filter(id => keys.has('take-' + id)) : [];
+    b.dataset.takes = ids.join(','); b.disabled = !ids.length;
+    b.title = ids.length ? '' : 'No recording was saved in this session';
+  });
+  takeButtons();
 }
 $('sessions').addEventListener('click', async e => {
+  const pl = e.target.closest('[data-splay]'); if (pl && !pl.disabled) {
+    if (TP.sid === pl.dataset.splay && TP.el) { takePlay(TP.id); return; }
+    const ids = pl.dataset.takes.split(',').filter(Boolean); if (!ids.length) return;
+    await takePlay(ids[0], { sid: pl.dataset.splay, queue: ids.slice(1) }); return;
+  }
+  const st = e.target.closest('[data-sstop]'); if (st && !st.disabled) { takeStop(); return; }
   const b = e.target.closest('[data-sdel]'); if (!b) return;
-  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.textContent = 'Tap again'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Delete'; }, 3000); return; }
+  if (b.dataset.armed !== '1') { b.dataset.armed = '1'; b.classList.add('armed'); b.textContent = 'Tap again'; setTimeout(() => { b.dataset.armed = ''; b.classList.remove('armed'); b.textContent = '🗑'; }, 3000); return; }
+  if (TP.sid === b.dataset.sdel) takeStop();
   for (const m in S.logs) { const i = S.logs[m].findIndex(s => s.id === b.dataset.sdel); if (i >= 0) { S.logs[m].splice(i, 1); renderAll(); await saveLog(m); break; } }
+});
+
+
+// ================= button labels: icons only (default) or icons and text =================
+const BL_SKIP = '.seg, .tabbar, .tool, .tile, .pickcard, .welcome, .lprow, .tour, .appbar, .lwtools, .lwbar, .settabs, nav, [data-nolab]';
+const BL_RE = /^([^\p{L}\p{N}\s]{1,3})\s+(.+?)((?:\s+·\s+\d[\d:.]*.*)?)$/u;
+function blWrap(b) {
+  if (b.closest(BL_SKIP)) return;
+  const kids = [...b.childNodes];
+  if (kids.length && kids.every(n => n.nodeType === 1 && n.classList.contains('bi') || n.nodeType === 1 && n.classList.contains('bl') || n.nodeType === 1 && n.classList.contains('bt'))) return;   // already done
+  if (kids.some(n => n.nodeType === 1)) return;   // has markup of its own (icons, badges)
+  const txt = b.textContent.trim(), m = txt.match(BL_RE);
+  if (!m) { b.classList.remove('iconly'); if (b.dataset.blAria) { b.removeAttribute('aria-label'); b.removeAttribute('title'); delete b.dataset.blAria; } return; }
+  b.innerHTML = `<span class="bi">${esc(m[1])}</span><span class="bl"> ${esc(m[2])}</span>${m[3] ? `<span class="bt">${esc(m[3])}</span>` : ''}`;
+  b.classList.add('iconly');
+  if (!b.hasAttribute('aria-label') || b.dataset.blAria) { b.setAttribute('aria-label', m[2]); b.title = m[2]; b.dataset.blAria = '1'; }
+}
+function blScan(root) { (root.querySelectorAll ? root : document).querySelectorAll('button').forEach(blWrap); }
+const blObs = new MutationObserver(ms => {
+  const set = new Set();
+  ms.forEach(m => {
+    const t = m.target.nodeType === 3 ? m.target.parentElement : m.target;
+    if (!t) return;
+    const b = t.closest && t.closest('button'); if (b) set.add(b);
+    m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === 'BUTTON') set.add(n); else n.querySelectorAll && n.querySelectorAll('button').forEach(x => set.add(x)); } });
+  });
+  set.forEach(blWrap);
+});
+function applyBtnLabels() {
+  const v = S.settings.btnLabels || 'icons';
+  document.documentElement.dataset.btnlabels = v;
+  segSet('btnLabSeg', v);
+}
+$('btnLabSeg').addEventListener('click', async e => { const b = e.target.closest('[data-v]'); if (!b) return; S.settings.btnLabels = b.dataset.v; applyBtnLabels(); await saveSettings(); });
+blScan(document); blObs.observe(document.body, { subtree: true, childList: true, characterData: true });
+
+// ================= view density (compact / normal / cozy) =================
+function applyDensity() {
+  const d = S.settings.density || 'normal';
+  document.documentElement.dataset.density = d;
+  document.querySelectorAll('.densSeg [data-dens]').forEach(b => { b.classList.toggle('on', b.dataset.dens === d); b.setAttribute('aria-pressed', b.dataset.dens === d); });
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('.densSeg [data-dens]'); if (!b) return;
+  S.settings.density = b.dataset.dens; applyDensity(); await saveSettings();
 });
 
 // ================= report maths =================
@@ -1671,17 +1944,23 @@ function pieceSummary(p) {
   return { tk, est: est.length ? est[est.length - 1].score : null, st: pieceStatus(p, est) };
 }
 function renderPieces() {
-  const list = instPieces();
+  const list = instPieces(), IC = { piano: '🎹', ukulele: '🪕', guitar: '🎸', violin: '🎻', voice: '🎤', other: '🎵' };
   $('pieces').innerHTML = list.map(p => {
     const x = pieceSummary(p), target = p.targetScore || 85, td = parseDay(p.targetDate), cur = p.id === S.cur;
-    return `<button role="listitem" class="pcard${cur ? ' cur' : ''}" data-p="${esc(p.id)}" aria-pressed="${cur}">
-      ${cur ? '<span class="now">Preparing now</span>' : ''}
-      <div class="t"><span class="tt">${p.assigned ? '★ ' : ''}${esc(p.title)}</span>${p.goal && GOALS[p.goal] ? `<span class="chip goal">${esc(GOALS[p.goal])}</span>` : ''}</div>
-      <div class="mt">${esc(instLabel(p.instrument))} · Target ${target}${td ? ' by ' + esc(fmtShort(td)) : ''} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}${p.tempo && p.tempo !== 1 ? ' · Tempo ' + Math.round(p.tempo * 100) + '%' : ''}</div>
-      <div class="track"><i style="width:${x.est == null ? 0 : clamp(x.est, 0, 100)}%;background:${x.est == null ? 'var(--line)' : colourVs(x.est, target)}"></i><em style="left:${target}%"></em></div>
-      <div class="ft"><span class="status ${x.st.cls}" style="margin:0">${esc(x.st.label)}</span><span class="sc">${x.est == null ? '–' : Math.round(x.est)}</span></div>
+    return `<button role="listitem" class="lprow${cur ? ' cur' : ''}" data-p="${esc(p.id)}" aria-pressed="${cur}">
+      <span class="ic" aria-hidden="true">${IC[p.instrument] || IC.other}</span>
+      <span class="bd">
+        <span class="tt">${p.assigned ? '★ ' : ''}${esc(p.title)}</span>
+        <div class="mt">${esc(instLabel(p.instrument))} · Target ${target}${td ? ' by ' + esc(fmtShort(td)) : ''} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}${p.tempo && p.tempo !== 1 ? ' · Tempo ' + Math.round(p.tempo * 100) + '%' : ''}</div>
+        <div class="tg">${cur ? '<span class="now">Now</span>' : ''}<span class="status ${x.st.cls}">${esc(x.st.label)}</span>${p.goal && GOALS[p.goal] ? `<span class="chip goal">${esc(GOALS[p.goal])}</span>` : ''}</div>
+        <div class="track ptrack"><i style="width:${x.est == null ? 0 : clamp(x.est, 0, 100)}%;background:${x.est == null ? 'var(--line)' : colourVs(x.est, target)}"></i><em style="left:${target}%"></em></div>
+      </span>
+      <span class="sc">${x.est == null ? '–' : Math.round(x.est)}<small>score</small></span>
+      <span class="chev" aria-hidden="true">›</span>
     </button>`;
-  }).join('') + `<button class="addcard" data-new="1"><b>+</b>Add a piece</button>`;
+  }).join('') + `<button class="lprow addrow" data-new="1"><b>＋</b>Add a piece</button>`;
+  const cp = curPiece();
+  $('pcTitle').textContent = cp ? (cp.assigned ? '★ ' : '') + cp.title : 'No piece yet: add one below';
   $('editPiece').classList.toggle('hidden', !S.cur || S.cur === 'sample');
   $('report').classList.toggle('hidden', !S.cur);
 }
@@ -1734,7 +2013,7 @@ $('takes').addEventListener('click', async e => {
   S.takes[S.cur] = (S.takes[S.cur] || []).filter(t => t.id !== b.dataset.del); renderReport(); renderMail(); await saveTakes(S.cur);
 });
 // ---- listening to saved takes: ▶ play / ❚❚ pause / ▶ resume, ■ stop ----
-const TP = { el: null, id: null, url: null };
+const TP = { el: null, id: null, url: null, sid: null, queue: [] };
 async function decorateTakes() {
   const keys = new Set(await idb.keys());
   document.querySelectorAll('#takes [data-tp]').forEach(b => {
@@ -1747,9 +2026,16 @@ async function decorateTakes() {
   takeButtons();
 }
 function takeButtons() {
+  document.querySelectorAll('#sessions [data-splay]').forEach(b => {
+    if (b.disabled) return;
+    const mine = TP.sid === b.dataset.splay, playing = mine && TP.el && !TP.el.paused;
+    b.textContent = playing ? '❚❚' : '▶'; b.classList.toggle('on', mine);
+    b.setAttribute('aria-label', playing ? 'Pause' : mine ? 'Resume' : 'Play the recordings from this session');
+    const st = document.querySelector(`#sessions [data-sstop="${b.dataset.splay}"]`); if (st) st.disabled = !mine;
+  });
   document.querySelectorAll('#takes [data-tp]').forEach(b => {
     if (b.disabled && b.textContent === '–') return;
-    const mine = TP.id === b.dataset.tp, playing = mine && TP.el && !TP.el.paused;
+    const mine = TP.id === b.dataset.tp && !TP.sid, playing = mine && TP.el && !TP.el.paused;
     b.textContent = playing ? '❚❚' : '▶'; b.classList.toggle('on', mine);
     b.setAttribute('aria-label', playing ? 'Pause' : mine ? 'Resume' : 'Play this take');
     const st = document.querySelector(`#takes [data-tstop="${b.dataset.tp}"]`); if (st) st.disabled = !mine;
@@ -1759,10 +2045,10 @@ function takeStop() {
   if (TP.el) { TP.el.pause(); TP.el.removeAttribute('src'); try { TP.el.load(); } catch (e) {} }
   if (TP.url) { URL.revokeObjectURL(TP.url); TP.url = null; }
   if (TP.id) actEnd();
-  TP.id = null; takeButtons();
+  TP.id = null; TP.sid = null; TP.queue = []; takeButtons();
 }
-async function takePlay(id) {
-  if (TP.id === id && TP.el) {
+async function takePlay(id, opt) {
+  if (TP.id === id && TP.el && !opt) {
     if (TP.el.paused) { TP.el.play().catch(() => {}); actResume(); } else { TP.el.pause(); actPause(); }
     takeButtons(); return;
   }
@@ -1771,8 +2057,8 @@ async function takePlay(id) {
   let blob = hit.blob;
   if (!blob && hit.notes && hit.notes.length) { const x = renderPiano(hit.notes), buf = getCtx().createBuffer(1, x.length, SR); buf.getChannelData(0).set(x); blob = wavBlob(buf); }
   if (!blob) return;
-  if (!TP.el) { TP.el = new Audio(); TP.el.setAttribute('playsinline', ''); TP.el.onended = () => takeStop(); TP.el.onpause = TP.el.onplay = () => takeButtons(); }
-  TP.url = URL.createObjectURL(blob); TP.el.src = TP.url; TP.id = id; actBegin(S.cur);
+  if (!TP.el) { TP.el = new Audio(); TP.el.setAttribute('playsinline', ''); TP.el.onended = () => { if (TP.queue.length) { const n = TP.queue.shift(), sid = TP.sid, q = TP.queue; takePlay(n, { sid, queue: q }); } else takeStop(); }; TP.el.onpause = TP.el.onplay = () => takeButtons(); }
+  TP.url = URL.createObjectURL(blob); TP.el.src = TP.url; TP.id = id; TP.sid = opt ? opt.sid : null; TP.queue = opt ? opt.queue.slice() : []; actBegin(S.cur);
   TP.el.play().catch(() => { status2('Could not play this take.', true); takeStop(); });
   takeButtons();
 }
@@ -2479,7 +2765,7 @@ $('pRemove').addEventListener('click', async () => {
 function renderSettings() {
   $('sPause').checked = S.settings.pauseOnLeave !== false;
   $('sGems').checked = FEATURES.gems;
-  renderPianoPanel();
+  renderPianoPanel(); renderLiveKeys();
   $('sSample').checked = !S.settings.hideSample;
 }
 $('sPause').addEventListener('change', async e => { S.settings.pauseOnLeave = e.target.checked; await saveSettings(); });
@@ -2631,12 +2917,21 @@ function renderExamSetup() {
   $('exSetup').classList.remove('hidden'); $('exRun').classList.add('hidden'); $('exResult').classList.add('hidden');
   const list = instPieces();
   EX.order = EX.order.filter(id => list.some(p => p.id === id));
-  $('exList').innerHTML = list.length ? list.map(p => { const n = EX.order.indexOf(p.id); return `<button class="exitem${n >= 0 ? ' on' : ''}" data-ex="${esc(p.id)}" aria-pressed="${n >= 0}"><span class="exn">${n >= 0 ? n + 1 : ''}</span><span><b>${p.assigned ? '★ ' : ''}${esc(p.title)}</b><small>${esc(instLabel(p.instrument))}${p.goal && GOALS[p.goal] ? ' · ' + esc(GOALS[p.goal]) : ''}${p.sample ? ' · sample' : ''}</small></span></button>`; }).join('')
+  const IC = { piano: '🎹', ukulele: '🪕', guitar: '🎸', violin: '🎻', voice: '🎤', other: '🎵' };
+  $('exList').innerHTML = list.length ? list.map(p => { const n = EX.order.indexOf(p.id), has = p.refName || p.refLink || p.sample; return `<button class="lprow${n >= 0 ? ' exsel' : ''}" role="listitem" data-ex="${esc(p.id)}" aria-pressed="${n >= 0}">
+      <span class="exn">${n >= 0 ? n + 1 : ''}</span>
+      <span class="ic" aria-hidden="true">${IC[p.instrument] || IC.other}</span>
+      <span class="bd"><span class="tt">${p.assigned ? '★ ' : ''}${esc(p.title)}</span>
+        <div class="mt">${esc(instLabel(p.instrument))}${p.goal && GOALS[p.goal] ? ' · ' + esc(GOALS[p.goal]) : ''}${p.sample ? ' · sample' : ''} · ${has ? 'will be scored' : 'no original: recorded, not scored'}</div></span>
+    </button>`; }).join('')
     : '<p class="small mute">Add your pieces in My pieces first.</p>';
-  $('exStart').disabled = !EX.order.length;
-  $('exStart').textContent = EX.order.length ? `🎓 Start mock exam (${EX.order.length} piece${EX.order.length === 1 ? '' : 's'})` : '🎓 Start mock exam';
+  const k = EX.order.length;
+  $('exStart').disabled = !k;
+  $('exStart').textContent = k ? `▶ Start (${k})` : '▶ Start';
+  $('exSel').textContent = k ? `${k} piece${k === 1 ? '' : 's'} selected` : 'Choose your pieces';
   const past = (S.settings.exams || []).slice().reverse();
-  $('exPast').innerHTML = past.length ? `<table class="stack"><thead><tr><th>When</th><th>Pieces</th><th class="n">Score</th></tr></thead><tbody>${past.slice(0, 15).map(x => `<tr><td>${esc(fmtShort(x.at))}</td><td>${esc(x.items.map(i => i.title + (i.score != null ? ' ' + i.score : '')).join(' · '))}</td><td class="n"><b>${x.avg == null ? '–' : x.avg}</b></td></tr>`).join('')}</tbody></table>` : '<p class="small mute">No mock exams yet.</p>';
+  const day = t => new Date(t).toLocaleDateString('en-IE', { weekday: 'short', day: 'numeric', month: 'short' }), hm = t => new Date(t).toLocaleTimeString('en-IE', { hour: '2-digit', minute: '2-digit' });
+  $('exPast').innerHTML = past.length ? `<div class="lghead expast" aria-hidden="true"><span>Date</span><span>Pieces</span><span class="n">Score</span></div>` + past.slice(0, 30).map(x => `<div class="lgrow expast"><span class="dt"><b>${esc(day(x.at))}</b><small>${esc(hm(x.at))}</small></span><span class="pc"><span class="tt">${esc(x.items.map(i => i.title).join(' · '))}</span><span class="mt">${esc(x.items.map(i => i.score != null ? i.score : '–').join(' · '))}</span></span><span class="tm n">${x.avg == null ? '–' : x.avg}</span></div>`).join('') : '<p class="small mute" style="padding:8px 4px">No mock exams yet.</p>';
 }
 $('exList').addEventListener('click', e => {
   const b = e.target.closest('[data-ex]'); if (!b) return;
@@ -2653,6 +2948,7 @@ function exButtons(state) { // ready | count | rec
 function exPrep() {
   const p = findPiece(EX.order[EX.i]);
   $('exProg').textContent = `Piece ${EX.i + 1} of ${EX.order.length}`;
+  $('exDots').innerHTML = EX.order.map((_, i) => `<i class="${i < EX.i ? 'done' : i === EX.i ? 'cur' : ''}"></i>`).join('');
   $('exTitle').textContent = p ? p.title : '';
   $('exBig').textContent = EX.i ? 'Next' : 'Ready?';
   $('exHint').textContent = 'Press Start when you’re ready to play.';
@@ -2748,7 +3044,7 @@ async function exFinish() {
   }
   EX.res = items;
   const scored = items.filter(x => x.score != null), avg = scored.length ? Math.round(scored.reduce((a, x) => a + x.score, 0) / scored.length) : null;
-  $('exScore').innerHTML = avg == null ? '–' : avg + '<small>/100</small>';
+  $('exScore').textContent = avg == null ? '–' : avg;
   $('exVerdict').textContent = avg == null ? 'No scores: add an original for each piece (Learn a piece › Original piece) to get marks.' : avg >= 85 ? 'Exam ready! Keep it this way.' : avg >= 70 ? 'Nearly there. Polish the weaker piece.' : avg >= 55 ? 'Getting there. Practise the marked spots on each piece.' : 'Keep going: work piece by piece on the Learn screen.';
   $('exTable').innerHTML = `<table class="stack"><thead><tr><th>Piece</th><th class="n">Length</th><th class="n">Score</th><th class="n">Notes</th><th class="n">Timing</th><th></th></tr></thead><tbody>${items.map((x, i) => `<tr><td><b>${esc(x.title)}</b></td><td class="n">${fmtClock(x.secs)}</td><td class="n"><b>${x.score == null ? '–' : x.score}</b>${x.why ? `<div class="small mute">${esc(x.why)}</div>` : ''}</td><td class="n">${x.notes == null ? '' : x.notes + '%'}</td><td class="n">${x.timing == null ? '' : x.timing + '%'}</td><td class="n">${x.buf ? `<button class="listen" data-exl="${i}">▶ Listen</button>` : ''}</td></tr>`).join('')}</tbody></table>`;
   S.settings.exams = (S.settings.exams || []).concat({ at, avg, items: items.map(x => ({ title: x.title, score: x.score })) }).slice(-30);
@@ -3084,7 +3380,10 @@ function playTrack(which, o) {
   if (playing) { try { playing.stop(); } catch (e) {} playing = null; }
   playerFinish();
   const tr = tracks[which]; if (!tr) return Promise.resolve();
-  const el = player.el || (player.el = new Audio());
+  const onPiano = useMidiOut(tr);
+  const el = onPiano ? MP.load(tr.notes, tr.buf.duration) : (player.audio || (player.audio = new Audio()));
+  if (player.el && player.el !== el && !player.el.paused) player.el.pause();
+  player.el = el;
   el.preload = 'auto'; el.setAttribute('playsinline', '');
   const src = trackUrl(tr); if (el.getAttribute('src') !== src) el.src = src;
   el.preservesPitch = true; el.webkitPreservesPitch = true; el.mozPreservesPitch = true;
@@ -3145,7 +3444,7 @@ function metroStart() {
 function metroStop() { METRO.on = false; clearInterval(METRO.timer); METRO.timer = null; }
 function renderTempo() {
   const p = curPiece(), boxes = document.querySelectorAll('.tempoBox');
-  if (!p) { boxes.forEach(b => { b.innerHTML = ''; }); return; }
+  if (!p) { boxes.forEach(b => { b.innerHTML = ''; }); document.querySelectorAll('.lwtools').forEach(el => { el.innerHTML = ''; }); return; }
   const r = tempoRate(), ob = origBpm(), last = curTakes().slice(-1)[0];
   let lastTxt = '';
   if (last && last.speed) { const sp = Math.round(last.speed); lastTxt = `Your last take: ${sp}% of the original’s speed (${sp < 97 ? (100 - sp) + '% slower' : sp > 103 ? (sp - 100) + '% faster' : 'right on tempo'}).`; }
@@ -3155,6 +3454,10 @@ function renderTempo() {
     ${lastTxt ? `<div class="small" style="font-weight:600">${esc(lastTxt)}</div>` : ''}
   </div>`;
   boxes.forEach(b => { b.innerHTML = html; });
+  const toolsHtml = `<div class="grp" title="Playback speed of the original${ob ? ` (original ≈ ${ob} bpm)` : ''}"><span class="lb">Tempo</span><button data-tempo="-" aria-label="Slower">−</button><button class="val" data-tempo="1" aria-label="Tempo ${Math.round(r * 100)}%, tap for normal speed">${Math.round(r * 100)}%</button><button data-tempo="+" aria-label="Faster">+</button></div>
+    <div class="grp"><button class="metro${METRO.on ? ' on' : ''}" data-tempo="metro" aria-label="${METRO.on ? 'Stop metronome' : 'Start metronome'}">${METRO.on ? '■' : '🔔'}</button><button data-tempo="b-" aria-label="Fewer beats per minute">−</button><span class="val">♩${metroBpm()}</span><button data-tempo="b+" aria-label="More beats per minute">+</button></div>`;
+  document.querySelectorAll('.lwtools').forEach(el => { el.innerHTML = toolsHtml; });
+  $('lwNote').textContent = lastTxt || 'Record yourself, and TuneTwin shows where your notes and timing differ from the original.';
 }
 document.addEventListener('click', async e => {
   const b = e.target.closest('[data-tempo]'); if (!b) return;
@@ -3245,13 +3548,18 @@ function renderLearnMode() {
   if (screen === 'learn') $('appTitle').textContent = learnMode === 'pick' ? 'Learn' : 'Learn a piece';
   if (p) $('lwTitle').textContent = (p.assigned ? '★ ' : '') + p.title;
   const list = instPieces();
+  const IC = { piano: '🎹', ukulele: '🪕', guitar: '🎸', violin: '🎻', voice: '🎤', other: '🎵' };
   $('lpList').innerHTML = list.length ? list.map(q => {
-    const x = pieceSummary(q), has = q.refName || q.refLink;
-    return `<button class="pcard${q.id === S.cur ? ' cur' : ''}" data-lp="${esc(q.id)}">
-      ${q.id === S.cur ? '<span class="now">Preparing now</span>' : ''}
-      <div class="t"><span class="tt">${q.assigned ? '★ ' : ''}${esc(q.title)}</span>${q.goal && GOALS[q.goal] ? `<span class="chip goal">${esc(GOALS[q.goal])}</span>` : ''}</div>
-      <div class="mt">${esc(instLabel(q.instrument))} · ${q.sample ? 'Sample piece (try Load demo take)' : has ? (q.refLink && !q.refName ? 'Video link saved' : 'Original saved') : 'No original yet'} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}</div>
-      <div class="ft"><span class="status ${x.st.cls}" style="margin:0">${esc(x.st.label)}</span><span class="sc">${x.est == null ? '–' : Math.round(x.est)}</span></div>
+    const x = pieceSummary(q), has = q.refName || q.refLink, cur = q.id === S.cur;
+    return `<button class="lprow${cur ? ' cur' : ''}" role="listitem" data-lp="${esc(q.id)}">
+      <span class="ic" aria-hidden="true">${IC[q.instrument] || IC.other}</span>
+      <span class="bd">
+        <span class="tt">${q.assigned ? '★ ' : ''}${esc(q.title)}</span>
+        <div class="mt">${esc(instLabel(q.instrument))} · ${q.sample ? 'Sample piece' : has ? (q.refLink && !q.refName ? 'Video link saved' : 'Original saved') : 'No original yet'} · ${x.tk.length} take${x.tk.length === 1 ? '' : 's'}</div>
+        <div class="tg">${cur ? '<span class="now">Now</span>' : ''}<span class="status ${x.st.cls}">${esc(x.st.label)}</span>${q.goal && GOALS[q.goal] ? `<span class="chip goal">${esc(GOALS[q.goal])}</span>` : ''}</div>
+      </span>
+      <span class="sc">${x.est == null ? '–' : Math.round(x.est)}<small>score</small></span>
+      <span class="chev" aria-hidden="true">›</span>
     </button>`;
   }).join('') : '<p class="small mute">No pieces yet. Tap “Learn a new piece” to add your first one.</p>';
 }
@@ -4004,7 +4312,7 @@ function renderNqStats() {
 
 // ================= MIDI keyboard input (native CoreMIDI plugin TTMidi) =================
 // With a digital piano on USB, recordings capture exactly which keys were pressed and when (plus the sustain pedal).
-const MIDI = { on: false, sources: [], plugin: null, active: {}, held: {}, sustain: false, rec: null, input: 'midi' };
+const MIDI = { lastAct: 0, playStart: 0, on: false, sources: [], plugin: null, active: {}, held: {}, sustain: false, rec: null, input: 'midi' };
 async function midiInit() {
   if (!(NATIVE && CAP.registerPlugin)) return;
   try {
@@ -4017,7 +4325,7 @@ async function midiInit() {
 function midiDevices(names) {
   const was = MIDI.on; MIDI.sources = names; MIDI.on = names.length > 0;
   MIDI.input = (S.settings.midiInput || 'midi');
-  if (MIDI.on && !was) toast('🎹 ' + names[0] + ' connected');
+  if (MIDI.on && !was) { toast('🎹 ' + names[0] + ' connected'); setTimeout(pianoLocalOn, 300); }
   renderMidiUI();
 }
 function renderMidiUI() {
@@ -4026,7 +4334,7 @@ function renderMidiUI() {
   if (on) { segSet('inputSeg', MIDI.input); const p = pianoInfo(MIDI.sources[0]); $('midiName').innerHTML = `<span class="pchip"><span class="pdot"></span>${esc(p.name)} ${p.bt ? BT_ICON : USB_ICON}</span>`; }
   $('nqMidi').classList.toggle('hidden', !on);
   if (on) $('nqMidi').textContent = `🎹 ${MIDI.sources[0]} is connected: press a key on your piano to answer, in any mode.`;
-  renderPianoPanel();
+  renderPianoPanel(); renderLiveKeys();
 }
 
 // Bluetooth MIDI: the native plugin opens Apple's "Bluetooth MIDI devices" panel. Once the piano is
@@ -4041,12 +4349,107 @@ function pianoCardHtml(src) {
   const p = pianoInfo(src);
   return `<div class="pianorow"><span class="picon">${PIANO_ICON}<span class="pdot"></span></span><span class="pmeta"><b>${esc(p.name)}</b><small><span class="pbadge ${p.bt ? 'bt' : 'usb'}">${p.bt ? BT_ICON + ' Bluetooth' : USB_ICON + ' USB'}</span> Connected</small></span></div>`;
 }
+// ---- live keyboard: shows the keys being played (incl. sustain pedal) with note and chord names ----
+const KB_LO = 21, KB_HI = 108, isBlackKey = m => [1, 3, 6, 8, 10].includes(m % 12);
+const CHORDS = [[[0, 4, 7], 'major'], [[0, 3, 7], 'minor'], [[0, 3, 6], 'diminished'], [[0, 4, 8], 'augmented'], [[0, 4, 7, 10], '7'], [[0, 4, 7, 11], 'major 7'], [[0, 3, 7, 10], 'minor 7'], [[0, 3, 6, 10], 'half-diminished 7'], [[0, 3, 6, 9], 'diminished 7'], [[0, 5, 7], 'sus4'], [[0, 2, 7], 'sus2'], [[0, 4, 7, 9], '6'], [[0, 3, 7, 9], 'minor 6']];
+const IV_NAMES = ['Unison', 'Minor 2nd', 'Major 2nd', 'Minor 3rd', 'Major 3rd', 'Perfect 4th', 'Tritone', 'Perfect 5th', 'Minor 6th', 'Major 6th', 'Minor 7th', 'Major 7th'];
+function chordName(notes) {
+  const pcs = [...new Set(notes.map(m => m % 12))];
+  if (notes.length === 2) { const iv = (notes[1] - notes[0]) % 12; return notes[1] - notes[0] === 12 ? 'Octave' : IV_NAMES[iv]; }
+  if (pcs.length < 3) return '';
+  for (const root of pcs) {
+    const set = pcs.map(p => (p - root + 12) % 12).sort((a, b) => a - b).join(',');
+    const hit = CHORDS.find(([iv]) => iv.join(',') === set);
+    if (hit) return NOTE[root] + (hit[1] === '7' || hit[1] === '6' ? hit[1] : ' ' + hit[1]) + (notes[0] % 12 !== root ? ' / ' + NOTE[notes[0] % 12] : '');
+  }
+  return '';
+}
+function keyboardSvg(active) {
+  const ww = 12, H = 66, whites = [], xi = {};
+  for (let m = KB_LO; m <= KB_HI; m++) if (!isBlackKey(m)) whites.push(m);
+  let g = '';
+  whites.forEach((m, i) => {
+    xi[m] = i * ww; const on = active.has(m);
+    g += `<rect x="${i * ww + 0.5}" y="0" width="${ww - 1}" height="${H}" rx="2" fill="${on ? '#6a6cff' : '#fafafa'}"/>`;
+    if (m % 12 === 0) g += `<text x="${i * ww + ww / 2}" y="${H - 5}" text-anchor="middle" font-size="6" font-weight="700" fill="${on ? '#fff' : '#8a8fa3'}">C${m / 12 - 1}</text>`;
+  });
+  for (let m = KB_LO; m <= KB_HI; m++) if (isBlackKey(m)) { const x = xi[m - 1] + ww - 3.7; g += `<rect x="${x}" y="0" width="7.4" height="${H * 0.62}" rx="1.6" fill="${active.has(m) ? '#4f8dff' : '#1b1d26'}" stroke="#000" stroke-width=".4"/>`; }
+  return `<svg viewBox="0 0 ${whites.length * ww} ${H}" role="img" aria-label="Piano keyboard">${g}</svg>`;
+}
+let lkRaf = 0;
+function renderLiveKeys() {
+  lkRaf = 0;
+  const notes = Object.keys(MIDI.active).map(Number).sort((a, b) => a - b), active = new Set(notes);
+  const ch = notes.length ? chordName(notes) : '';
+  const info = notes.length
+    ? `<div class="kbinfo"><b>${notes.slice(0, 6).map(midiName).join(' · ')}${notes.length > 6 ? ' …' : ''}</b><small>${esc(ch)}${MIDI.sustain ? (ch ? ' · ' : '') + 'pedal' : ''}</small></div>`
+    : `<div class="kbinfo idle"><b>${MIDI.on ? 'Play a key on your piano…' : ''}</b><small>${MIDI.sustain ? 'pedal' : ''}</small></div>`;
+  const html = info + keyboardSvg(active);
+  $('lkSet').classList.toggle('hidden', !MIDI.on); if (MIDI.on) $('lkSet').innerHTML = html;
+  const showLearn = MIDI.on && MIDI.input === 'midi'; $('lkLearn').classList.toggle('hidden', !showLearn); if (showLearn) $('lkLearn').innerHTML = html;
+  $('autoRecRow').classList.toggle('hidden', !showLearn); $('autoRec').checked = S.settings.autoRec !== false;
+}
+function queueLiveKeys() { if (!lkRaf) lkRaf = requestAnimationFrame(renderLiveKeys); }
+// ---- MIDI out: play recorded notes on the piano itself (two-way MIDI) ----
+function useMidiOut(tr) { return !!(MIDI.on && MIDI.plugin && S.settings.playOnPiano !== false && tr && tr.midiNotes && tr.notes && tr.notes.length); }
+function midiSend(events) { if (MIDI.plugin && MIDI.on) MIDI.plugin.send({ events }).catch(() => {}); }
+function pianoLocalOn() { midiSend([[0, 0xB0, 122, 127]]); }   // Local Control On: keys play the piano's own sound
+// An <audio>-like player whose "sound" is MIDI sent to the piano, so Listen / Pause / Loop / Tempo / the bar line all work.
+const MP = {
+  ev: [], idx: 0, pos: 0, base: 0, paused: true, rate: 1, dur: 0, timer: null, sounding: new Set(), onended: null, readyState: 4,
+  load(notes, dur) {
+    if (this.notes !== notes) {
+      this.notes = notes; this.dur = dur;
+      this.ev = notes.flatMap(n => [{ t: n.t0, on: 1, m: n.midi, v: Math.max(20, Math.min(127, Math.round((n.amp == null ? 0.6 : n.amp) * 127))) }, { t: n.t1, on: 0, m: n.midi }]).sort((a, b) => a.t - b.t || a.on - b.on);
+    }
+    return this;
+  },
+  get currentTime() { return this.paused ? this.pos : (performance.now() - this.base) / 1000 * this.rate; },
+  set currentTime(t) { const playing = !this.paused; this.silence(); this.pos = Math.max(0, t); this.idx = this.ev.findIndex(e => e.t >= this.pos); if (this.idx < 0) this.idx = this.ev.length; if (playing) this.base = performance.now() - this.pos * 1000 / this.rate; },
+  get playbackRate() { return this.rate; },
+  set playbackRate(r) { const t = this.currentTime; this.rate = r || 1; if (!this.paused) this.base = performance.now() - t * 1000 / this.rate; },
+  set defaultPlaybackRate(r) {}, set preservesPitch(v) {}, set webkitPreservesPitch(v) {}, set mozPreservesPitch(v) {}, set preload(v) {}, set src(v) {},
+  getAttribute() { return null; }, setAttribute() {}, addEventListener() {}, load() {},
+  play() {
+    if (!this.paused) return Promise.resolve();
+    this.paused = false; this.base = performance.now() - this.pos * 1000 / this.rate;
+    clearInterval(this.timer); this.timer = setInterval(() => this.tick(), 20); this.tick();
+    return Promise.resolve();
+  },
+  pause() { if (this.paused) return; this.pos = this.currentTime; this.paused = true; clearInterval(this.timer); this.timer = null; this.silence(); },
+  tick() {
+    const cur = this.currentTime, out = [];
+    while (this.idx < this.ev.length && this.ev[this.idx].t <= cur + 0.08) {
+      const e = this.ev[this.idx++], off = Math.max(0, (e.t - cur) * 1000 / this.rate);
+      if (e.on) { out.push([off, 0x90, e.m, e.v]); this.sounding.add(e.m); } else { out.push([off, 0x80, e.m, 0]); this.sounding.delete(e.m); }
+    }
+    if (out.length) midiSend(out);
+    if (this.idx >= this.ev.length && cur >= this.dur) { this.pause(); this.pos = 0; this.idx = 0; if (this.onended) this.onended(); }
+  },
+  silence() { const out = [...this.sounding].map(m => [0, 0x80, m, 0]); out.push([0, 0xB0, 64, 0], [0, 0xB0, 123, 0]); this.sounding.clear(); midiSend(out); }
+};
+$('playOnPiano').addEventListener('change', e => { S.settings.playOnPiano = e.target.checked; saveSettings(); });
+$('localOnBtn').addEventListener('click', () => { pianoLocalOn(); toast('🔊 Sent “piano sound on” to the piano'); });
+function renderPianoTop() {
+  const b = $('btTop'), ios = platformName() === 'ios';
+  b.classList.toggle('hidden', !(ios || MIDI.on));
+  const p = MIDI.on ? pianoInfo(MIDI.sources[0]) : null;
+  b.classList.toggle('on', !!p);
+  b.innerHTML = (p && !p.bt ? USB_ICON : BT_ICON) + (p ? '<span class="pdot"></span>' : '');
+  b.setAttribute('aria-label', p ? `Digital piano connected: ${p.name}` : 'Digital piano: not connected');
+}
+$('btTop').addEventListener('click', () => {
+  setTab = 'practice'; go('profile');
+  setTimeout(() => { const el = $('pianoPanel'); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
+});
 function renderPianoPanel() {
   const ios = platformName() === 'ios';
+  renderPianoTop();
   $('pianoStatus').className = 'pianocard' + (MIDI.on ? '' : ' off');
   $('pianoStatus').innerHTML = MIDI.on ? MIDI.sources.map(pianoCardHtml).join('') : pianoCardHtml(null);
   $('btMidiBtn').classList.toggle('hidden', !ios);
   $('btHelp').classList.toggle('hidden', !ios);
+  $('pianoOut').classList.toggle('hidden', !MIDI.on); $('playOnPiano').checked = S.settings.playOnPiano !== false;
   $('pianoHelp').innerHTML = ios
     ? 'Plug in a USB cable, or tap <b>Connect a Bluetooth piano</b> and choose your piano (for a Roland FP-90X: <b>FP-90X MIDI</b>). Connect it here, not in the iPhone or iPad Bluetooth settings.'
     : NATIVE ? 'Piano connection is coming to the Android app. For now TuneTwin listens with the microphone.'
@@ -4091,9 +4494,26 @@ $('btMidiBtn').addEventListener('click', async () => {
 $('btMidiAny').addEventListener('click', () => { $('btMidiAny').classList.add('hidden'); openBtPanel(); });
 $('inputSeg').addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b || rec) return; MIDI.input = b.dataset.v; S.settings.midiInput = MIDI.input; saveSettings(); renderMidiUI(); });
 const useMidi = () => MIDI.on && MIDI.input === 'midi';
+// ⚡ Play to record: on the Learn screen with a piece open, the first note starts a recording of "My playing"
+function autoRecReady() {
+  return useMidi() && S.settings.autoRec !== false && !rec && !MIDI.rec && screen === 'learn' && learnMode === 'work' && curPiece() && !EX.running;
+}
+$('autoRec').addEventListener('change', e => { S.settings.autoRec = e.target.checked; saveSettings(); });
+// practice time while playing the piano (not recording): from the first note until 8 s of quiet
+setInterval(() => {
+  if (!MIDI.playStart) return;
+  const now = performance.now();
+  if (Object.keys(MIDI.active).length || now - MIDI.lastAct < 8000) return;
+  const ms = MIDI.lastAct - MIDI.playStart + 1000; MIDI.playStart = 0;
+  if (!rec && !MIDI.rec && actDepth === 0) logActive(ms, S.cur);   // recordings and listening already count themselves
+}, 1000);
 function midiEvent(st, d1, d2) {
   const type = st & 0xF0, now = performance.now();
+  queueLiveKeys();
+  MIDI.lastAct = now;
   if (type === 0x90 && d2 > 0) {
+    if (!MIDI.playStart) MIDI.playStart = now;
+    if (autoRecReady()) midiRecStart($('recBtn'), 'user', true);
     if (MIDI.active[d1]) midiOff(d1, now, true);
     MIDI.active[d1] = { midi: d1, t0: now, vel: d2 };
     if (NQ.running) nqAnswer(d1 % 12, null);
@@ -4111,15 +4531,17 @@ function midiOff(key, now, force) {
   if (r && a.t0 >= r.t0) r.notes.push({ midi: key, t0: (a.t0 - r.t0) / 1000, t1: (now - r.t0) / 1000, amp: a.vel / 127 });
 }
 // recording from the piano: works with the same ● Record / ■ Stop / ↺ Reset buttons as the microphone
-function midiRecStart(b, which) {
-  const t0 = performance.now();
-  MIDI.active = {}; MIDI.held = {}; MIDI.rec = { which, t0, notes: [] };
+function midiRecStart(b, which, auto) {
+  const t0 = auto ? performance.now() - 150 : performance.now();
+  if (!auto) { MIDI.active = {}; MIDI.held = {}; }
+  MIDI.rec = { which, t0, notes: [], auto: !!auto };
   rec = { state: 'recording', stop: () => midiRecStop(b, which) };
   recBtn = b; b.classList.add('on'); actBegin(S.cur);
   NV.which = which; liveMidiStart();
   const tickRec = () => { const lab = '■ Stop · ' + fmtClock((performance.now() - t0) / 1000); b.textContent = lab; };
-  tickRec(); recClock = setInterval(tickRec, 500); syncRecUI();
-  status2('Recording from your piano… play now. Press Stop when you finish, or Reset to start again.');
+  const tickAuto = () => { tickRec(); if (auto && MIDI.rec && !Object.keys(MIDI.active).length && performance.now() - MIDI.lastAct > 4000) rec && rec.stop(); };
+  tickRec(); recClock = setInterval(tickAuto, 500); syncRecUI();
+  status2(auto ? '⚡ Recording your playing… it stops by itself after 4 seconds of quiet.' : 'Recording from your piano… play now. Press Stop when you finish, or Reset to start again.');
   if (which === 'user' && $('playAlong').checked && tracks.ref) playTrack('ref', { rate: tempoRate() });
   return true;
 }
@@ -4133,7 +4555,7 @@ function midiRecStop(b, which) {
   if (cancelled) { renderNotes(); status2('Recording reset. Press ● Record to start again.'); return; }
   if (!r || !r.notes.length) { renderNotes(); status2('No notes came from the piano. Check the USB cable and try again.', true); return; }
   const stamp = new Date().toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
-  midiToTrack(which, r.notes, (which === 'ref' ? 'Original played on piano ' : 'My playing (piano) ') + stamp);
+  midiToTrack(which, r.notes, (which === 'ref' ? 'Original played on piano ' : 'My playing (piano) ') + stamp).then(() => { if (r.auto) status2(`⚡ Captured ${r.notes.length} notes. ${tracks.ref ? 'Press Compare & save to score it, or just keep playing for a new take.' : 'Add the original to compare, or keep playing for a new take.'}`); });
 }
 function liveMidiStart() {
   liveStop();

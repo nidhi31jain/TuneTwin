@@ -9,6 +9,7 @@ import UIKit
 /// JS: Capacitor.registerPlugin('TTMidi'); start() -> { sources: [String] };
 /// bluetooth() opens Apple's Bluetooth MIDI panel and resolves with { sources } when it is closed;
 /// btCheck() reports Bluetooth permission/state and which Bluetooth MIDI pianos are advertising or already connected;
+/// send({ events: [[offsetMs, status, data1, data2], ...] }) plays MIDI on every connected destination (the piano);
 /// events: 'midi' { m: [[status, data1, data2], ...] }, 'devices' { sources: [String] }.
 @objc(TTMidiPlugin)
 public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate {
@@ -19,8 +20,10 @@ public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate
         CAPPluginMethod(name: "sources", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "bluetooth", returnType: CAPPluginReturnPromise),
         CAPPluginMethod(name: "btCheck", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "diag", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "diag", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "send", returnType: CAPPluginReturnPromise)
     ]
+    private var outPort = MIDIPortRef()
     // Bluetooth LE MIDI service UUID (from the BLE-MIDI specification)
     private let bleMidiService = CBUUID(string: "03B80E5A-EDE8-4B33-A751-6CE34EC4C700")
     private var central: CBCentralManager?
@@ -49,6 +52,7 @@ public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate
                 self?.handle(packetList)
             }
             guard status == noErr else { call.reject("Could not open MIDI input (\(status))"); return }
+            MIDIOutputPortCreate(client, "TuneTwin Output" as CFString, &outPort)
             started = true
         }
         connectAll()
@@ -153,6 +157,33 @@ public class TTMidiPlugin: CAPPlugin, CAPBridgedPlugin, CBCentralManagerDelegate
         let result: [String: Any] = ["started": started, "sources": sourceNames(), "devices": devices, "external": external]
         NSLog("TuneTwin MIDI diag: %@", String(describing: result))
         call.resolve(result)
+    }
+
+    /// Sends MIDI messages to every destination (e.g. the piano), each scheduled `offsetMs` from now.
+    @objc func send(_ call: CAPPluginCall) {
+        guard started, outPort != 0 else { call.reject("MIDI is not started"); return }
+        let raw = call.getArray("events") ?? []
+        var events: [(Double, [UInt8])] = []
+        for item in raw {
+            guard let a = item as? [Any], a.count >= 3 else { continue }
+            let nums = a.compactMap { ($0 as? NSNumber)?.doubleValue }
+            guard nums.count == a.count else { continue }
+            events.append((max(0, nums[0]), nums.dropFirst().map { UInt8(clamping: Int($0)) }))
+        }
+        if events.isEmpty { call.resolve(); return }
+        var tb = mach_timebase_info_data_t(); mach_timebase_info(&tb)
+        let now = mach_absolute_time()
+        let size = 64 + events.count * 32
+        let buffer = UnsafeMutableRawPointer.allocate(byteCount: size, alignment: MemoryLayout<MIDIPacketList>.alignment)
+        defer { buffer.deallocate() }
+        let list = buffer.bindMemory(to: MIDIPacketList.self, capacity: 1)
+        var packet = MIDIPacketListInit(list)
+        for (offset, bytes) in events {
+            let ticks = UInt64(offset * 1_000_000 * Double(tb.denom) / Double(tb.numer))
+            packet = bytes.withUnsafeBufferPointer { MIDIPacketListAdd(list, size, packet, now + ticks, bytes.count, $0.baseAddress!) }
+        }
+        for i in 0..<MIDIGetNumberOfDestinations() { MIDISend(outPort, MIDIGetDestination(i), list) }
+        call.resolve(["destinations": MIDIGetNumberOfDestinations()])
     }
 
     private func connectAll() {
